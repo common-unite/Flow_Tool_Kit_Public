@@ -57,7 +57,7 @@ plans:
                     apex: "FlowToolKit.FormCacheReset_Batch.resetFormCache();"
                 ui_options:
                     name: "Reset the Flow Tool Kit cache"
-                    description: "Resets Flow Tool Kit's cache of Form Themes, so themes this version adds or changes show on the next form load. To also clear every cached form, use Reset Form Cache in the Form Builder. Nothing else is changed. Safe to re-run."
+                    description: "Clears and rebuilds Flow Tool Kit's cache for every form, theme and flow, the same as Reset Form Cache in the Form Builder, so what this version adds or changes shows on the next form load. The rebuild runs in the background after the install finishes and re-saves each active form the way a Form Builder save does. Safe to re-run."
             3:
                 task: update_admin_profile
                 ui_options:
@@ -133,7 +133,7 @@ plans:
                     apex: "FlowToolKit.FormCacheReset_Batch.resetFormCache();"
                 ui_options:
                     name: "Reset the Flow Tool Kit cache"
-                    description: "Resets Flow Tool Kit's cache of Form Themes, so themes this version adds or changes show on the next form load. To also clear every cached form, use Reset Form Cache in the Form Builder. Nothing else is changed. Safe to re-run."
+                    description: "Clears and rebuilds Flow Tool Kit's cache for every form, theme and flow, the same as Reset Form Cache in the Form Builder, so what this version adds or changes shows on the next form load. The rebuild runs in the background after the install finishes and re-saves each active form the way a Form Builder save does. Safe to re-run."
             3:
                 task: update_admin_profile
                 ui_options:
@@ -235,7 +235,7 @@ plans:
                     apex: "FlowToolKit.FormCacheReset_Batch.resetFormCache();"
                 ui_options:
                     name: "Reset the Flow Tool Kit cache"
-                    description: "Resets Flow Tool Kit's cache of Form Themes, so themes this version adds or changes show on the next form load. To also clear every cached form, use Reset Form Cache in the Form Builder. Nothing else is changed. Safe to re-run."
+                    description: "Clears and rebuilds Flow Tool Kit's cache for every form, theme and flow, the same as Reset Form Cache in the Form Builder, so what this version adds or changes shows on the next form load. The rebuild runs in the background after the install finishes and re-saves each active form the way a Form Builder save does. Safe to re-run."
             3:
                 task: update_admin_profile
                 ui_options:
@@ -315,7 +315,7 @@ plans:
                     apex: "FlowToolKit.FormCacheReset_Batch.resetFormCache();"
                 ui_options:
                     name: "Reset the Flow Tool Kit cache"
-                    description: "Resets Flow Tool Kit's cache of Form Themes, so themes this version adds or changes show on the next form load. To also clear every cached form, use Reset Form Cache in the Form Builder. Nothing else is changed. Safe to re-run."
+                    description: "Clears and rebuilds Flow Tool Kit's cache for every form, theme and flow, the same as Reset Form Cache in the Form Builder, so what this version adds or changes shows on the next form load. The rebuild runs in the background after the install finishes and re-saves each active form the way a Form Builder save does. Safe to re-run."
 
 flows:
 
@@ -456,6 +456,12 @@ flows:
                 options:
                     path: scripts/seed-review-date-file-upload-1178.apex
                 ignore_failure: True
+            16.5:
+                task: execute_anon
+                description: Attestation alignment demo (#1278), a one-page Attestation Alignment Demo template with a one-line attestation (check centred) and a wrapping one (check level with the first line); needs a Newsletter Signup template to clone from
+                options:
+                    path: scripts/seed-attestation-alignment-1278.apex
+                ignore_failure: True
             17:
                 flow: regression_fixtures
             18:
@@ -496,6 +502,11 @@ flows:
                 options:
                     path: unpackaged/config/regression/data/qa-regression-survey-template.apex
             6:
+                task: execute_anon
+                description: QA Radio Width, the radio-small-width scenario's template (#1282)
+                options:
+                    path: unpackaged/config/regression/data/qa-radio-width-template.apex
+            7:
                 task: guest_override_off
                 description: The System Mode guest save override stays off (a Draft deploy leaves an already active version on); the guest resave check's --both-cases tests the guest without it, then switches it on for its second case
 
@@ -908,7 +919,7 @@ tasks:
             package_name: "Flow Tool Kit: NPC | Form Template Extension"
             package_path: force-app-npc-conversion
             dependencies:
-                - 04tRQ000000AjBxYAK
+                - 04tRQ000000C8cvYAC
             version_base: 1.0.0
             version_type: build
             skip_validation: False
@@ -928,19 +939,19 @@ tasks:
                 - 04t4w000001A00cAAC
                 - 04t4w000000tQ1HAAU
                 - 04tKd000000el3CIAQ
-                - 04tRQ000000AjBxYAK
-            version_base: 1.0.0
+                - 04tRQ000000C8cvYAC
+            version_base: 1.1.0
             version_type: build
             skip_validation: False
             force_upload: True
 
     install_npc_conversion:
-        description: Install the pinned NPC conversion extension package version into a subscriber-style org. PIN BUMP REQUIRED - after every package build, update the version option to the new SubscriberPackageVersionId. Current pin 1.5.0.1, RELEASED against base 4.33 (built with validation via the native sf CLI - see the force-app-npc-conversion entry in sfdx-project.json; cci's create_package_version cannot send unpackagedMetadata or apexTestAccess, so the validated build goes through sf package version create).
+        description: Install the pinned NPC conversion extension package version into a subscriber-style org. PIN BUMP REQUIRED - after every package build, update the version option to the new SubscriberPackageVersionId. Current pin 1.6.0.1, RELEASED against base 5.5.0.1 (built with validation via the native sf CLI - see the force-app-npc-conversion entry in sfdx-project.json; cci's create_package_version cannot send unpackagedMetadata or apexTestAccess, so the validated build goes through sf package version create).
         class_path: cumulusci.tasks.salesforce.InstallPackageVersion
         options:
             name: "Flow Tool Kit: NPC | Form Template Extension"
             namespace: FlowToolKit
-            version: 04tRQ000000AcFJYA0
+            version: 04tRQ000000C8eXYAS
 
     deploy_npc_matching_rule:
         description: Deploy the NPC_Person_Account_Match matching rule (force-app-npc) as subscriber-owned metadata. Kept out of the extension package on purpose - a packaged rule cannot be edited by the admin who has to tune matching. Deployed in its own step because matching-rule activation is asynchronous and the duplicate rule that references it must deploy after.
@@ -1128,7 +1139,7 @@ tasks:
         options:
             name: "Flow Tool Kit: NPSP | Form Template Extension"
             namespace: FlowToolKit
-            version: 04tRQ000000AwHFYA0
+            version: 04tRQ000000C8g9YAC
 
     check_npsp_conversion_installed:
         class_path: tasks.check_package_installed.CheckPackageInstalled
