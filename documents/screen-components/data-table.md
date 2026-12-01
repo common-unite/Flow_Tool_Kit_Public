@@ -6,7 +6,7 @@
 
 Data Table (also known as Flow Data Table) lets you display, edit, create, delete, and clone records in a table format, all within a Flow Screen. Like Flow Form, it uses the same Form metadata to define which columns appear and how they behave, giving you a consistent editing experience between forms and tables.
 
-Data Table is ideal for scenarios where users need to work with multiple records at once: line items on an order, contacts on an account, tasks in a project, or any parent-child relationship. It supports inline editing, bulk operations, hierarchy trees, row selection, search/filter, custom buttons, and column calculations.
+Data Table is ideal for scenarios where users need to work with multiple records at once: line items on an order, contacts on an account, tasks in a project, or any parent-child relationship. It supports row editing in a window, bulk operations, hierarchy trees, row selection, search/filter, custom buttons, and column calculations.
 
 The component tracks all changes in separate output collections (records to insert, update, and delete) so your Flow can perform the right DML operation for each record.
 

@@ -72,6 +72,11 @@ private class NPSP_Conversion_Test {
             System.assertEquals(1, [SELECT COUNT() FROM Account WHERE Id IN (SELECT AccountId FROM Contact WHERE LastName = 'Haddad')], 'Nobody got a Household of their own');
             for (Form_Submission__c row : [SELECT Conversion_Status__c, Conversion_Status_Contact_2__c FROM Form_Submission__c WHERE Parent_Form_Submission__c = :parentId]) assertStatusWithLogs('Complete', row.Conversion_Status__c, row.Id, 'Every repeater row must finish');
             System.assert(!hasLogWithStatus(parentId, 'Error'), 'A clean run writes no Error log');
+            List<Form_Submission_Conversion_Log__c> assignHouseholdLogs = [SELECT RecordId__c, Log_Message__c FROM Form_Submission_Conversion_Log__c WHERE Form_Submission__c = :parentId AND Event_Name__c = 'Assign Household'];
+            System.assertEquals(1, assignHouseholdLogs.size(), 'Writing the Household onto the submission is logged once, as Assign Household (#1312)');
+            System.assertEquals(null, assignHouseholdLogs[0].RecordId__c, 'The Assign Household row points at no record, so it never reads as a conversion (#1312)');
+            System.assert(assignHouseholdLogs[0].Log_Message__c.contains('Household ' + household.Id + ' assigned to the submission from Contact 1'), 'The row names the Household it assigned (#1312): ' + assignHouseholdLogs[0].Log_Message__c);
+            System.assertEquals(1, [SELECT COUNT() FROM Form_Submission_Conversion_Log__c WHERE Form_Submission__c = :parentId AND Event_Name__c = 'Convert Account'], 'Only the Account rule itself reads as an Account conversion (#1312)');
         }
     }
 

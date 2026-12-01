@@ -2,8 +2,8 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Table_Disable_Row_Action_Indicators__c</fullName>
     <defaultValue>false</defaultValue>
-    <description>Hides the small per-row indicators that flag which rows have actions available. Table sections only.</description>
-    <inlineHelpText>Turn on to hide the small per-row action indicators in the table. Applies to Table sections only.</inlineHelpText>
+    <description>Not used by page sections: a Table page section always hides its row action indicators (the marker column and deleted rows kept on screen until save), in the live form and the record-page preview. Leave as is.</description>
+    <inlineHelpText>Page sections always hide row action indicators, so this setting has no effect on a Table page section.</inlineHelpText>
     <label>Disable Row Indicator&apos;s</label>
     <trackTrending>false</trackTrending>
     <type>Checkbox</type>

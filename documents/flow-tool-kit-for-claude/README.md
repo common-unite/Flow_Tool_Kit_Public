@@ -88,6 +88,8 @@ Sources (Anthropic's official pages, read 2026-11-18 and 2026-11-19): [install p
 
 The plugin is published in the public repository [common-unite/flow-tool-kit-claude](https://github.com/common-unite/flow-tool-kit-claude), as the `flow-tool-kit` plugin in the `common-unite` marketplace.
 
+**Model:** we recommend Opus 5.5 whenever you design or convert a form. Choose it in the model menu in claude.ai, or with `/model` in Claude Code.
+
 ### Claude Code
 
 From your shell:
@@ -136,9 +138,11 @@ The kits are built for previews: minified, with only the files the canvases, rev
 **Check what you have:** ask Claude to "check my Flow Tool Kit design systems". ftk-start runs its status check and prints one line per kit, for example:
 
 ```text
-ftk-forms: plugin ships 2.1.0; bundled kit ok; design system installed 2.0.0, plugin ships 2.1.0: offer to install the new version
+ftk-forms: plugin ships 2.2.0; bundled kit ok; design system installed 2.1.0, plugin ships 2.2.0: offer to install the new version
 site-blocks: plugin ships 2.1.0; bundled kit ok; design system not installed
 ```
+
+A kit's version is the plugin release in which that kit last changed, so a kit can carry an earlier number than the plugin: in 2.2.0, Forms is 2.2.0 and Site Blocks is still 2.1.0.
 
 - **bundled kit damaged:** the plugin's own files do not match their checksum. Update or reinstall the plugin.
 - **design system not installed:** no design system link is saved in `flow-tool-kit.json` yet. ftk-start installs it when a request needs it.
@@ -183,7 +187,7 @@ Cloud sessions cannot run `/plugin`, and they do not load plugins enabled only i
 
 ## Update
 
-Every release raises `version` in `flow-tool-kit/.claude-plugin/plugin.json`, and the design-system kits inside the plugin come with it. Claude Code gives you a new copy only when that version changes.
+Every release raises `version` in `flow-tool-kit/.claude-plugin/plugin.json`, and the design-system kits inside the plugin come with it. Claude Code gives you a new copy only when that version changes. What each release changed: [Release notes](release-notes.md).
 
 | Where you installed it | How a new release reaches you |
 | :- | :- |
@@ -244,7 +248,7 @@ Claude Code (local or web) can do everything. claude.ai chat can read, plan and 
 | [`formassembly-capture`](skills/formassembly-capture.md) | Claude Code, local or web (add *.formassembly.com and *.tfaforms.com to the web environment's allowed domains). Default needs no browser. |
 | [`brand-kit`](skills/brand-kit.md) | Claude Code and claude.ai chat. The site crawl is plain Python with no browser. |
 | [`form-design`](skills/form-design.md) | Claude Code and claude.ai chat. The review canvas needs a claude.ai account with Design and the [FlowToolKit Forms design system](#the-design-systems); without them, plan.json alone still drives the build. |
-| [`build-template`](skills/build-template.md) | Records mode: claude.ai chat with a Salesforce connector, or Claude Code. Metadata mode: Claude Code. |
+| [`build-template`](skills/build-template.md) | Records mode: claude.ai chat with a Salesforce connector, or Claude Code. A draft that needs new fields builds in Claude Code: chat hands it over before writing anything. Metadata mode: Claude Code. |
 | [`convert-to-metadata`](skills/convert-to-metadata.md) | The dry run in chat with a Salesforce connector or in Claude Code; writing and deploying the metadata needs Claude Code. |
 | [`repeating-data`](skills/repeating-data.md) | Claude Code (local or web) and claude.ai chat. It writes a spec; the build skills it hands to say where they run. |
 | [`build-repeater`](skills/build-repeater.md) | Claude Code (local or web) for everything. claude.ai chat writes and checks the spec, and with a Salesforce connector updates an existing section record. |

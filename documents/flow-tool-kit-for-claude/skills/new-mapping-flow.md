@@ -17,6 +17,18 @@ The shared **mapping preference** applies: on a paid org the default is the pack
 3. **Always start from the package's templates.** Every new flow is a copy of a packaged template, so it carries the latest pattern: the controller template `Form_Submission_Convert_Process_Form_Submission_Template`, the Contact template `Form_Submission_Convert_Process_Contact_Template` and the Account template `Form_Submission_Convert_Process_Account_Template` (also the starting point for objects with no template of their own). Never a blank flow.
 4. **Wire a new flow through the picklists.** A new flow runs only where a Conversion Map Flow picklist names it. Add it as a picklist value whose **value is exactly the flow's API name**, with a **friendly label** with no underscores ("Primary Contact"). Then set the defaults: which flow each Form Template uses, and, where needed, a different flow for one Repeater or Table section. A label typed in as the value saves without complaint and stops every conversion that selects it, so Claude checks the wiring with a script before anyone types it into Setup.
 
+### Org type first: Add to Account means something different in each
+
+Before it plans any conversion, the skill reads the org type from the catalog and sets the people's conversion to match.
+
+| Org | What Add to Account means | What the skill sets |
+|---|---|---|
+| Regular Salesforce (Sales Cloud or a custom org) | Puts the Contact on that Account | Account conversion plus Contact 1 Add to Account (and Contact 2 for more people). No householding and no household name question: a household's meaning here is yours to define |
+| NPSP | A Household Account is the head's household; an organization is linked by an Affiliation, never by Account Id | With the Flow Tool Kit NPSP extension installed: a household or organization template, the matching rule and the member rows' rules. Without it: strongly recommends the extension and its install plan link, and sets nothing until you choose |
+| Nonprofit Cloud | People are Person Accounts and a household is an Account plus a Party Relationship Group plus a relation per member | With the Flow Tool Kit Nonprofit Cloud extension: the same, with the person record type, the person matching rule and the group flags. Without it: the same recommendation |
+
+If you decline the extension in an NPSP or Nonprofit Cloud org, the skill builds the Form Template, its pages and sections, sets no people conversion and says once that the conversion is yours to build. `mapping_plan.py <plan> --apply-conversion` writes the values into the plan for build-template to set.
+
 ### The fields that wire a flow
 
 **On Form Template** (record page, Data Conversion Settings, Advanced Data Mapping Overrides). Each picklist starts with one value, `Default`, which runs the flow named in that rule's record of the **Form Template Conversion Mapping Default** custom metadata type. The read-only FlowApiName field beside each one shows which flow will run.

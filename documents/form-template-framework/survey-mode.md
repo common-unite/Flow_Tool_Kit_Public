@@ -33,6 +33,10 @@ Completing the last question of a section brings the next survey section into vi
 
 The walkthrough above shows this moment: after the last question of About your training, the Looking ahead section comes into view whole, and clicking a question brings up its card.
 
+## Conditional questions
+
+A question with a conditional rule shows inside a survey section only while its rule is met, the same as on an ordinary form, and the question count ("Question 2 of 4") leaves it out while it is hidden. A follow-up such as "What would bring you back?" appears when the respondent answers Maybe or No, and hides again on Yes. This holds whether the section loads its Form Component by name or uses its own stored design.
+
 ## Required answers and returning to a question
 
 The **Required** indicator identifies questions that need an answer. Clicking the veil lets respondents return to the page and select an earlier question. **Answered** identifies completed questions when revisiting them.

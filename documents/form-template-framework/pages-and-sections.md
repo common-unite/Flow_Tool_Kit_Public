@@ -58,6 +58,34 @@ Each `Form_Template_Page_Section__c` record represents one component within a pa
 | **Position**           | Number | Display order within the page                    |
 | **Form**               | Text   | QualifiedApiName of the form component to render |
 
+### Repeater and Table Section Settings
+
+A Repeater or Table section behaves the same in the live form and in the section's record-page preview, so what you see while building is what respondents get.
+
+| Field | Applies to | What it does |
+| ----- | ---------- | ------------ |
+| **Edit Form** | Table, Repeater | The form in the row window. A Table opens it for **New**, **Edit** and **Clone**; blank means a Table shows no New, Edit or Clone, even when they are enabled. A Repeater opens it for **Edit**; a Repeater shows Edit only when **Enable Edit Action** is on and Edit Form is set. New and Clone on a Repeater add a row in place, with the section's own form. |
+| **Alternate Form** | (none) | Not used. Edit Form replaced it; leave it blank. |
+| **Max** | Table, Repeater | The most rows a respondent can add. Blank means no maximum. On a Repeater, the section settings refuse a Max of 0 or less, and a Repeater saved earlier with 0 or less is read as blank. A new section starts at 5. |
+| **Display Row Numbers**, **Hide Column Headers**, **Hide Footer**, **Row Style**, **Prevent Column Resize** | Table | How the table looks. Each one applies in the live form as well as the preview. |
+| **Disable Row Action Indicators** | (none) | Not used by page sections: a Table page section always hides row action indicators. |
+
+#### Choosing the Edit Form
+
+{% embed url="https://vimeo.com/1251102034" %}
+
+Pick the Edit Form in the Form Builder instead of typing its API name:
+
+1. Open the Repeater or Table section and click **Customize**, then **Actions**.
+2. **Edit Form** sits at the top of the panel, above the New, Edit and Clone settings, because one form serves all three. Click **Select Form Component** and choose a form.
+3. Click **Save**. The live form and the record-page preview open that form from then on.
+
+The list holds the regular forms on the section's own object, the object chosen in the section's **Component** settings (Form Submission unless the section was switched to a mapped object). Table components are not offered. Actions has no object setting of its own: to list another object's forms, change the section's object first, then reopen **Customize**.
+
+To take the row window away, clear the picker with its cross and click **Save**. A Table then shows its rows with no **New**, **Edit** or **Clone**, in the live form and the preview, and a Repeater shows no **Edit** button.
+
+If the saved Edit Form no longer exists, or you cannot read it, the picker still shows its name, marked **(not found)**, so you can see it and choose another. It is kept as it is until you change it.
+
 ### Multiple Sections Per Page
 
 When a page has multiple sections, each section renders its form component in order. This lets you combine form components for different objects on the same page:

@@ -49,7 +49,7 @@ It knows the package behavior that trips people up: the default page and section
 
 ## Where it runs
 
-Records mode runs entirely in claude.ai chat with a Salesforce connector, or in Claude Code. Metadata mode needs Claude Code, which deploys the metadata components through build-form-component. Anything that is metadata by nature (new fields, flows, Flow Sections, custom LWCs) is handed to Claude Code as a named next step.
+Records mode runs entirely in claude.ai chat with a Salesforce connector, or in Claude Code. Metadata mode needs Claude Code, which deploys the metadata components through build-form-component. Anything that is metadata by nature (flows, Flow Sections, custom LWCs) is handed to Claude Code as a named next step. New fields come first: in Claude Code, Claude lists them and asks once before creating them, so the draft has every question; in chat, which cannot create fields, Claude writes nothing and hands the whole draft to Claude Code, with the list of new fields and the questions that need them.
 
 ## Walkthrough demo
 

@@ -140,3 +140,4 @@ Use `IsNew` to show a "Welcome" section only for new record creation, and an "Ed
 * **Performance**: Conditional logic evaluation is client-side and fast. Even forms with many rules evaluate instantly.
 * **Testing**: Use Form Builder's preview to test conditional logic before deploying to your Flow. Change field values to verify sections/fields show and hide as expected.
 * **Operators in Config**: Operators (equals, not equals, contains, etc.) are stored in the `config__c` JSON field. Form Builder manages this automatically.
+* **Rules on a Missing Field**: A form copied from another org can carry a rule on a field this org does not have. The form skips that whole rule (its field or section shows as if it had no rule), keeps the section's other rules working, and logs a browser console warning naming the rule and the missing field. To fix it, open the form in Form Builder and point the rule at a field this org has, or create the missing field.

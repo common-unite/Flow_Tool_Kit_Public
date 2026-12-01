@@ -176,16 +176,20 @@ The email, Phone (US) and ZIP code patterns are documented with their samples in
 
 ## Patterns that break
 
+{% embed url="https://vimeo.com/1251101906" %}
+
 {% hint style="warning" %}
 **A hyphen in the wrong form breaks the whole pattern.** The browser's `v` flag rejects a pattern such as `[A-Za-z -]+` (a bare hyphen inside square brackets) or `\d{5}\-\d{4}` (an escaped hyphen outside them).
 
-**What you see today:** Form Builder saves the pattern. On the form, no message appears under the field, whatever is typed. When the person clicks Continue or Submit, the form stops them with a "Format Error" toast that names the field but not the fix. A fix is coming: Form Builder will check the pattern when you save it and say "This pattern is invalid".
+**What you see in Form Builder:** when you click away from Field Format, a pattern the browser cannot read shows "This pattern is invalid, so the form will skip it" right under the setting, with the fix. The message stays there until the pattern works. Form Builder still saves the component.
+
+**What the person filling in the form sees:** nothing changes for them. The form skips a pattern it cannot read, so no message appears under the field and nothing stops them on Continue or Submit. The browser console logs one warning naming the pattern, for you. In earlier versions, the form instead stopped the person with a "Format Error" toast that named the field but not the fix.
 
 **How to write it:**
 
 * Inside square brackets, escape the hyphen: `[A-Za-z \-]+`. Putting the hyphen first or last in the brackets does not work under the `v` flag.
 * Outside square brackets, leave the hyphen alone: `\d{5}-\d{4}`.
-* Test it in Form Builder's **Form Preview**: type a value that should fail and click away. No message means the pattern is broken.
+* Check Form Builder first: no "This pattern is invalid" under Field Format means the browser can read it. Then test it in the **Form Preview**: type a value that should fail and click away.
 {% endhint %}
 
 ## Gotchas
@@ -200,7 +204,7 @@ The email, Phone (US) and ZIP code patterns are documented with their samples in
 
 **Allow both apostrophes.** Phones and Macs often type a curly apostrophe (`’`) instead of a straight one (`'`). The name patterns above accept both.
 
-**Test the pattern before you publish.** In Form Builder's **Form Preview**, type a value that should fail and click away. If no message appears, the pattern is broken (see [Patterns that break](#patterns-that-break)) or does not match what you expect.
+**Test the pattern before you publish.** If Form Builder shows "This pattern is invalid" under Field Format, fix the pattern first (see [Patterns that break](#patterns-that-break)). Then, in Form Builder's **Form Preview**, type a value that should fail and click away. If no message appears, the pattern does not match what you expect.
 
 **Set it where the section's form lives.** A Form Template section either points at a Form Component or holds its own copy of a form configuration. When the section holds its own copy, the guest form uses that copy, and a Field Format set on the Form Component does not reach the page. Edit the format through the section's own form, or point the section at the Form Component.
 

@@ -911,7 +911,7 @@
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </actionCalls>
     <actionCalls>
-        <description>A log row only: the Account status stays as it is on purpose, so the Account rule still runs and updates the Household.</description>
+        <description>A log row only, named Assign Household and pointed at no record, so it never reads as a second Account conversion. The Account status stays as it is on purpose, so the Account rule still runs and updates the Household.</description>
         <name>Log_Success_Household</name>
         <label>Log Success (Household)</label>
         <locationX>0</locationX>
@@ -932,7 +932,7 @@
         <inputParameters>
             <name>flowLabel</name>
             <value>
-                <stringValue>(NPSP) Convert | Upsert | Contact | Overridable</stringValue>
+                <stringValue>(NPSP) Convert | Upsert | Contact | Assign Household</stringValue>
             </value>
         </inputParameters>
         <inputParameters>
@@ -944,7 +944,7 @@
         <inputParameters>
             <name>message</name>
             <value>
-                <stringValue>Household Assigned</stringValue>
+                <elementReference>AssignHouseholdLogMessage</elementReference>
             </value>
         </inputParameters>
         <inputParameters>
@@ -963,12 +963,6 @@
             <name>record</name>
             <value>
                 <elementReference>FormSubmission</elementReference>
-            </value>
-        </inputParameters>
-        <inputParameters>
-            <name>recordId</name>
-            <value>
-                <elementReference>Contact.AccountId</elementReference>
             </value>
         </inputParameters>
         <inputParameters>
@@ -2380,6 +2374,12 @@ HOW IT WORKS, STEP BY STEP:
 
 WHERE IT FITS: Installed through the NPSP Contact steps, which the Primary Contact and Alternate Contact records of Form Template Conversion Mapping Default point at. Organization links in NPSP are affiliations, never a change of the Contact&apos;s Account: only a Household is ever written onto a Contact.</description>
     <environments>Default</environments>
+    <formulas>
+        <description>The message on the Assign Household log row. It names the Household by Id, because the row itself points at no record: nothing is converted by this step.</description>
+        <name>AssignHouseholdLogMessage</name>
+        <dataType>String</dataType>
+        <expression>&quot;Household &quot; &amp; {!Contact.AccountId} &amp; &quot; assigned to the submission from Contact 1&quot;</expression>
+    </formulas>
     <formulas>
         <description>The Account for Add to Account: this submission&apos;s Account, falling back to the parent&apos;s, so related-row people parent to the household or organization the main submission established.</description>
         <name>AccountId</name>

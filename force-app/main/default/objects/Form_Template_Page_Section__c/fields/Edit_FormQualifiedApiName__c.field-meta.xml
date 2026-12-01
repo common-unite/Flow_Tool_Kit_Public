@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Edit_FormQualifiedApiName__c</fullName>
-    <description>API name of an edit form for a Table's single-row window, read only by older page sections. Current sections use Alternate Form instead; prefer it for new configurations.</description>
+    <description>API name of the Form Component used in the row window: New, Edit and Clone on a Table section, and Edit on a Repeater section. The live form and the record-page preview both read it. Blank on a Table means no New, Edit or Clone, whatever form the table component has of its own; the table itself still shows. Blank on a Repeater means no Edit button.</description>
     <externalId>true</externalId>
-    <inlineHelpText>Edit form for a Table's single-row window, read only by older page sections. For new templates set Alternate Form instead and leave this blank.</inlineHelpText>
-    <label>FormQualifiedApiName</label>
+    <inlineHelpText>The form used for New, Edit and Clone in this Table section&apos;s row window, and for Edit on a Repeater section. Required for those actions: leave it blank and a Table shows with no New, Edit or Clone, and a Repeater with no Edit.</inlineHelpText>
+    <label>Edit Form</label>
     <length>255</length>
     <required>false</required>
     <trackTrending>false</trackTrending>

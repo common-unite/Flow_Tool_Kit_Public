@@ -16,7 +16,7 @@ When a respondent ticks it:
 - Every save of the submission clears what names the respondent: first, middle and last names, email, phones, job title and profile photo for both people; both addresses; company, company email, company phone and website; and the Account, Contact 1, Contact 2 and Lead 2 lookups. Contact 1 Last Name, Contact 2 Last Name and Company read **Anonymous**.
 - Demographic answers (birthdate, age, gender, race and ethnicity, pronouns, preferred language, salutation), contact preferences and every other answer are kept.
 - **Submitted By** reads **Anonymous**.
-- The record's **Owner** follows the template's **Default Owner** setting, as for any submission. The default, Template Owner, keeps the respondent from owning it.
+- The record's **Owner** follows the template's **Default Owner** setting, as for any submission. The default, Template Owner, keeps the respondent from owning it. If that owner is an inactive user, a signed-in person cannot save a new anonymous submission, or check Anonymous on a draft they own, until the template, or the campaign when Default Owner is Campaign Owner, has an active owner.
 - Conversion skips Contact 1, Contact 2, Lead 1, Lead 2 and the Account. No confirmation email is sent.
 - If the template adds respondents to a campaign, the submission is linked to one shared Lead named **Anonymous** (Lead Source **FlowToolKit Anonymous**). That Lead is the campaign member, so the campaign still counts every response. Do not convert this Lead. If someone does, the next anonymous submission creates a fresh one.
 

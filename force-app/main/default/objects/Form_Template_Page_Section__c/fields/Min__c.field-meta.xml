@@ -2,9 +2,9 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Min__c</fullName>
     <defaultValue>1</defaultValue>
-    <description>Fewest rows a Repeater or Table section must keep. Delete is not offered at the minimum. Leave blank for no minimum.</description>
+    <description>Fewest rows a Repeater or Table section must keep. Delete is not offered at the minimum, and a Table section will not continue to the next page with fewer rows. Leave blank for no minimum.</description>
     <externalId>false</externalId>
-    <inlineHelpText>The fewest rows a user must have in this repeater or table. Users cannot delete below this count; leave blank to set no minimum.</inlineHelpText>
+    <inlineHelpText>The fewest rows a user must have in this repeater or table. Users cannot delete below this count, and a table will not continue with fewer rows; leave blank to set no minimum.</inlineHelpText>
     <label>Min</label>
     <precision>3</precision>
     <required>false</required>

@@ -156,14 +156,16 @@
 * [Configuration](nonprofit-cloud/configuration.md)
 * [Conversion Flows](nonprofit-cloud/conversion-flows.md)
 * [Customizing](nonprofit-cloud/customizing.md)
+* [Release Notes](nonprofit-cloud/release-notes.md)
 
 ## NPSP
 
+* [Overview](npsp/overview.md)
+* [Installation](npsp/installation.md)
 * [Configuration](npsp/configuration.md)
 * [Conversion Flows](npsp/conversion-flows.md)
 * [Customizing](npsp/customizing.md)
-* [Installation](npsp/installation.md)
-* [Overview](npsp/overview.md)
+* [Release Notes](npsp/release-notes.md)
 
 ## Duplicate Management
 
@@ -189,6 +191,7 @@
 
 * [Getting Started](flow-tool-kit-for-claude/getting-started.md)
 * [Overview](flow-tool-kit-for-claude/README.md)
+* [Release Notes](flow-tool-kit-for-claude/release-notes.md)
 
 ### Walkthroughs
 
@@ -323,9 +326,9 @@
 * [Release 4.9](release-notes/release-4.9.md)
 * [Release 5.3](release-notes/release-5.3.md)
 * [Release 5.4](release-notes/release-5.4.md)
+* [Release 5.5](release-notes/release-5.5.md)
 * [Sprint 2026 10 14 Unreleased](release-notes/sprint-2026-10-14-unreleased.md)
 * [Sprint 2026 10 26 Unreleased](release-notes/sprint-2026-10-26-unreleased.md)
-* [Sprint 2026 11 19 Unreleased](release-notes/sprint-2026-11-19-unreleased.md)
 * [Survey And Results Unreleased](release-notes/survey-and-results-unreleased.md)
 
 ## Platform

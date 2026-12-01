@@ -83,13 +83,13 @@ Phone masking is **enabled by default** with US standard format: `(XXX) XXX-XXXX
 | US Standard (default) | `(555) 555-5555`                        |
 | Dashes Only           | `555-555-5555`                          |
 | Additional formats    | Available in the Phone Masking picklist |
-| None                  | Disables masking; accepts any input    |
+| None                  | Disables masking; accepts any input, and the field shows no mask placeholder |
 
 ### Phone Validation
 
 * **With masking enabled**: Min/max length is enforced automatically. Users cannot submit a partial phone number.
 * **With masking disabled**: Use the **Field Format (Regular Expression)** field and **Custom Formatting Alert Message** for custom phone validation.
-* **Placeholder**: Set a placeholder matching the mask pattern (e.g., `(555) 555-5555`) so users know the expected format.
+* **Placeholder**: A masked field shows its mask as the placeholder, such as `(###) ###-####`, so users know the expected format. A field on mask **None** shows no placeholder unless you set one in **Placeholder**, such as `Any format, with country code`. Your own Placeholder always replaces the mask.
 
 {% hint style="info" %}
 If you need a phone format not in the list, contact Common Unite to request new masking formats in a future release.

@@ -42,7 +42,7 @@ Sections that need a Flow Section or custom LWC are marked for [build-flow-secti
 
 ## Why it's valuable
 
-It carries house design rules you could not guess: the form-type rules table (header, buttons, indicator, page headings, first page), page descriptions of at least two sentences, every section titled, counted time estimates, confirmation messages with real next steps, and drawing only what Flow Tool Kit can actually build, so the build matches the drawing.
+It carries house design rules you could not guess: the form-type rules table (header, buttons, indicator, page headings, first page), page descriptions of at least two sentences, every section titled, counted time estimates (the source's own time, word for word, when the form should look like its original), confirmation messages with real next steps (and no invented promise under the original look), a closed message on every form, and drawing only what Flow Tool Kit can actually build, so the build matches the drawing.
 
 ## Where it runs
 

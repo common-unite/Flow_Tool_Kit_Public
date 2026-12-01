@@ -26,9 +26,9 @@ The form's plan (fields, program, form type), optionally the brand kit for the l
 
 ## Outputs
 
-- A confirmation template per form, with a subject and body written for that form: a thank-you, what was received (key answers as merge fields), what happens next, and a contact. At least two paragraphs, a next step and a contact.
+- A confirmation template per form, with a subject and body written for that form: a thank-you, what was received (key answers as merge fields), what happens next, and a contact. At least two paragraphs, a next step and a contact. When the form should look like its original, the email says only what is known: thanks, what was received and who to ask, with no promise the source or the organization does not make.
 - One shared resume-link template with the resume button wired.
-- Both deployed, set on the Form Template's confirmation and resume fields, and proven with a test submission whose email is read back.
+- Both deployed, set on the Form Template's confirmation and resume fields, and proven with a test submission whose email is read back from the org. The test recipient is always a fake `example.org` address, never a real mailbox.
 
 ## How it connects
 
@@ -37,7 +37,7 @@ The form's plan (fields, program, form type), optionally the brand kit for the l
 
 ## Why it's valuable
 
-Every real form needs a confirmation, and merge syntax and deploy order are easy to get wrong (direct fields only, never a relationship; images referenced by asset name; the unfiled public folder). This is one step proven by a real email.
+Every real form needs a confirmation, and merge syntax and deploy order are easy to get wrong (direct fields only, never a relationship; images referenced by asset name; the unfiled public folder). This is one step proven by a test email read back from the org.
 
 ## Where it runs
 
@@ -51,7 +51,7 @@ All names and data below are invented. Read the lines aloud as a video script: y
 
 **Claude:** I used the saved brand kit for the letterhead: the teal button and the logo. Subject: 'We received your Riverbend grant application'. Body: a thank-you with their name, a line with the project title and amount they requested, what happens next (a program officer will reply within 10 business days) and a contact. I also made the shared resume email for people who save and come back.
 
-**Claude:** Deployed both, set them on the template, and submitted a test application. The email arrived with the name, project title and amount merged in, and the logo displayed.
+**Claude:** Deployed both, set them on the template, and created a test application for a fake recipient at example.org, so nothing reaches a real inbox. I read the sent email back from the org: the name, project title and amount merged in, and the logo is in place. I removed the test records. To see it in your own inbox, submit the form once yourself.
 
 **Result.** A confirmation and a resume email, attached to the form and proven by a test send.
 

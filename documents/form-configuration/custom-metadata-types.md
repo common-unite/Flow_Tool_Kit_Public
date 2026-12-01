@@ -97,7 +97,7 @@ Defines an individual field within a section.
 | `columnClassFieldReference__c` | EntityParticle | No | Field reference for dynamic CSS classes on table columns |
 | `columnIconNameFieldReference__c` | EntityParticle | No | Field reference for dynamic column icons |
 | `columnUrlLabelOverrideFieldReference__c` | EntityParticle | No | Field reference for dynamic URL label overrides |
-| `addressFieldType__c` | Picklist | No | Address sub-field type: Address, Street, City, State, PostalCode, Country |
+| `addressFieldType__c` | Picklist | No | Address sub-field type: Address, Street, City, State, PostalCode, Country. An address section needs Address, Street, City and PostalCode; State and Country are optional (with no State part the State box is hidden, with no Country part the Country box is locked) |
 | `Delete__c` | Checkbox | No | Soft delete marker |
 
 ### Form_Conditional_Logic__mdt: Conditional Logic Rules

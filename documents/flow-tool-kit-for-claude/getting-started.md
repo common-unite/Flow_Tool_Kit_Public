@@ -7,6 +7,7 @@ This page takes you from nothing installed to your first Flow Tool Kit form desi
 - **A Claude plan.** Free lets you read a form and see a design in chat. Pro or higher adds Claude Code, which every step that writes metadata to an org needs. [Which Claude plans work](README.md#which-claude-plans-work) has the details.
 - **A Salesforce org to practise in:** a Developer Edition, a scratch org or a sandbox, never a client's live org.
 - **Flow Tool Kit in that org,** version 5.3 or later (5.4.0.2 is current). Step 3 covers it.
+- **Opus 5.5 for designing forms.** We recommend it whenever you design or convert a form: choose it in the model menu in claude.ai, or with `/model` in Claude Code.
 
 ## 1. Install the plugin
 
@@ -29,6 +30,8 @@ From your shell:
 claude plugin marketplace add common-unite/flow-tool-kit-claude
 claude plugin install flow-tool-kit@common-unite
 ```
+
+If the install ends with "1 userConfig option not yet set", you can ignore it: that option is the optional FormAssembly access token, needed only to read forms from your own FormAssembly account through its API, and you can set it later with `/plugin configure flow-tool-kit@common-unite`.
 
 If your computer has no GitHub SSH key, set `CLAUDE_CODE_PLUGIN_PREFER_HTTPS=1` first so the install clones over HTTPS. Then turn on updates once: run `/plugin`, open **Marketplaces**, select `common-unite`, then **Enable auto-update**. More on updates: [Update](README.md#update).
 
@@ -95,27 +98,39 @@ Keep builds out of production. A build writes records and metadata, and during a
 
 Chat has no Salesforce CLI, so it reaches the org through a **connector**. Salesforce runs connectors for this, called **Hosted MCP Servers**, and you add one to Claude as a custom connector. Salesforce supports them on production, Developer Edition, sandbox and scratch orgs.
 
-**Which server.** Use Salesforce's **Headless 360** server. One connection gives Claude the org's objects and fields, SOQL queries and record changes, which is everything the Flow Tool Kit skills ask of a connector, and it reaches Setup too. It is a beta. If Headless 360 cannot be turned on in your org, use **SObject All** instead: a released server that runs SOQL queries and creates, updates and deletes records, and nothing more. The steps below are the same for both; only the server name changes (`headless-360` or `sobject-all`).
+**Which server.** Use Salesforce's **Headless360 (H360) MCP Server** (API name `platform.headless-360`). One connection gives Claude the org's objects and fields, SOQL queries and record changes, which is everything the Flow Tool Kit skills ask of a connector, and it reaches Setup too. It is a beta. If it cannot be turned on in your org, use **SObject All** instead: a released server that runs SOQL queries and creates, updates and deletes records, and nothing more. The steps below are the same for both.
 
-Claude's connector directory also lists Headless 360 as **Salesforce - Beta**. That listing belongs to Salesforce's own beta plugin for Sales Cloud Enterprise, open only to organizations Salesforce approves, so add the server as your own custom connector as shown here.
+Claude's connector directory also lists the H360 server as **Salesforce - Beta**. That listing belongs to Salesforce's own beta plugin for Sales Cloud Enterprise, open only to organizations Salesforce approves, so add the server as your own custom connector as shown here.
 
 **Check the cost first.** Salesforce says its hosted MCP servers are intended for customers with Flex Credits, and server use may be billed. Before you turn one on in a client's org, check with the client's Salesforce account team.
 
 **In Salesforce** (a System Administrator, once per org):
 
-1. In Setup, enter `MCP Servers` in Quick Find and open **MCP Servers** (under **API Catalog**). Activate **headless-360** (or **sobject-all**). It can take two minutes to become active.
-2. In Setup, open **External Client App Manager** and select **New External Client App**. Fill in the basic information, then:
+1. In Setup, enter `MCP Servers` in Quick Find and open **MCP Servers** (under **API Catalog**). Open **Headless360 (H360) MCP Server** (or SObject All) and select **Activate**. It is active at once. The H360 server is a Salesforce beta feature, so its use falls under Salesforce's Beta Services Terms. Activating it is one click with no terms dialog, so in a client's org agree it with the client first.
+2. On the same server page, copy the server's **URL**. That is the server address you give Claude below.
+3. In Setup, open **External Client App Manager** and select **New External Client App**. Fill in the basic information, then:
    - Under **API (Enable OAuth Settings)**, select **Enable OAuth**.
    - **Callback URL:** `https://claude.ai/api/mcp/auth_callback`
    - **OAuth Scopes:** **Access MCP servers (mcp_api)** and **Perform requests at any time (refresh_token)**.
    - Under **Security**, select **Issue JSON Web Token (JWT)-based access tokens for named users**, and leave the other options off.
+   - Turn **Require secret for Web Server Flow** off. The connector sends no secret, so with it on the connection fails.
    - Select **Create**. The app can take up to 30 minutes to start working.
-3. In the app's **Settings**, open **Consumer Key and Secret** and copy the **Consumer Key**. It is a public identifier, not a password.
-4. Recommended: in the app's **OAuth Policies**, set **Refresh Token Validity** to 30 days or less and turn on **Refresh Token Rotation**. To let only some people connect, require a permission set there and assign it to them.
+4. In the app's **Settings**, open **Consumer Key and Secret** and copy the **Consumer Key**. It is a public identifier, not a password.
+5. Recommended: in the app's **OAuth Policies**, set **Refresh Token Validity** to 30 days or less and turn on **Refresh Token Rotation**. To let only some people connect, require a permission set there and assign it to them.
 
-A scratch org cannot create the External Client App in Setup: Salesforce's route is to create it in your Dev Hub org, package it and install the package in the scratch org. For chat, a Developer Edition or a sandbox is simpler.
+**In a scratch org,** deploy the External Client App to it as metadata from your project with `sf project deploy start`; no Dev Hub package is needed. The app is five components, with the same settings as above:
 
-**The server address** depends on the org. Using the org's My Domain name ties the connector to that one org, which matters once you work with several (see [Working with several client orgs](#working-with-several-client-orgs)):
+| Metadata type | What it holds |
+| :- | :- |
+| `ExternalClientApplication` | The app: label, contact email, distribution state `Local` |
+| `ExtlClntAppOauthSettings` | OAuth scopes `RefreshToken, MCP` |
+| `ExtlClntAppGlobalOauthSettings` | Callback `https://claude.ai/api/mcp/auth_callback`, PKCE required, JWT tokens for named users on, refresh token rotation on, and no secret required anywhere: `isConsumerSecretOptional` true (Require secret for Web Server Flow off), `isSecretRequiredForRefreshToken` and `isSecretRequiredForTokenExchange` false |
+| `ExtlClntAppConfigurablePolicies` | The app enabled, with its OAuth plugin on |
+| `ExtlClntAppOauthConfigurablePolicies` | Who may connect, and the refresh token validity (30 days or less) |
+
+Leave the consumer key and secret out of the files: Salesforce generates them on deploy. To read the Consumer Key afterwards, retrieve `ExtlClntAppGlobalOauthSettings` with `sf project retrieve start`; no email verification code is needed. Keep the retrieved file out of any repository you share.
+
+**The server address** is the URL you copied from the server's page in Setup; copy it rather than building it by hand. It carries the org's My Domain name, which ties the connector to that one org and matters once you work with several (see [Working with several client orgs](#working-with-several-client-orgs)). As a check, an H360 address looks like this:
 
 | Org | Server address |
 | :- | :- |
@@ -124,19 +139,21 @@ A scratch org cannot create the External Client App in Setup: Salesforce's route
 | Sandbox | `https://api.salesforce.com/platform/mcp/v1/d/<my-domain>--<sandbox-name>/sandbox/platform/headless-360` |
 | Scratch | `https://api.salesforce.com/platform/mcp/v1/d/<my-domain>/scratch/platform/headless-360` |
 
-Find `<my-domain>` in Setup under **My Domain** (**My Domain Name**). For a sandbox, add two hyphens and the sandbox name after it. For SObject All, end the address with `platform/sobject-all` instead.
+`<my-domain>` is the org's **My Domain Name** (Setup, **My Domain**); a sandbox adds two hyphens and the sandbox name. An SObject All address ends in `platform/sobject-all` instead.
 
 **In Claude:**
 
 - **Pro, Max and Ultra:** open **Customize > Connectors**, select **Add**, then **Add custom connector**. Give it a name you will recognize (for example `Riverbend UAT`), paste the server address and select **Continue**. Under **OAuth client**, choose **Use your own OAuth client**, paste the Consumer Key as the **Client ID**, leave the secret blank and add it.
-- **Team:** only an Owner or Primary Owner can add a custom connector. The Owner opens **Organization settings > Connectors**, selects **Add**, then **Custom** and **Web**, and fills in the same name, address and Client ID. **Enterprise:** an Owner, or a custom role that can manage connectors, does the same.
+- **Team:** only an Owner or Primary Owner can add a custom connector. The Owner opens **Organization settings > Connectors**, selects **Add**, then **Custom** and **Web**, fills in the same name and address, chooses **Use your own OAuth client** and pastes the Consumer Key as the Client ID, with the secret blank. Each member then selects **Connect** in **Customize > Connectors**. **Enterprise:** an Owner, or a custom role that can manage connectors, does the same.
 - **Free:** one custom connector.
 
 **Connect.** In your default browser, sign out of every other Salesforce org and sign in to this one: the connector signs in through that browser, and an open session for another org can connect the wrong one. Then, in **Customize > Connectors**, select **Connect** next to the connector and approve the access. On Team and Enterprise every member connects with their own Salesforce login, and Claude sees only what that login can see.
 
+**If Connect approves in Salesforce but claude.ai says the connection stopped working,** open Setup, **Login History**, and look for "Missing Consumer Key Parameter". That means the app still requires a secret: turn **Require secret for Web Server Flow** off on the External Client App (in metadata, `isConsumerSecretOptional` true), then connect again.
+
 **Confirm before writing.** In the connector's tool settings, set the tools that create, update or delete records to ask you first. Turn the connector on in each chat where you want it, from the **+** menu, **Connectors**.
 
-**What works in chat.** With the connector on, chat maps what the org already has, audits where fields are used, reads an existing Form Template, and builds a draft form as records you can click through in the org. Chat does **not** deploy metadata: new custom fields, flows, Flow Sections, custom components, email templates, site pages and access fixes all need Claude Code. When a step needs it, Claude says so plainly and gives you `plan.json` and `flow-tool-kit.json`, which build in Claude Code without changes. The full list is in [Where each skill runs](README.md#where-each-skill-runs).
+**What works in chat.** With the connector on, chat maps what the org already has, audits where fields are used, reads an existing Form Template, and builds a draft form as records you can click through in the org. Chat does **not** deploy metadata: new custom fields, flows, Flow Sections, custom components, email templates, site pages and access fixes all need Claude Code. When a step needs it, Claude says so plainly and gives you `plan.json` and `flow-tool-kit.json`, which build in Claude Code without changes. A draft that needs new fields is not built in chat at all: Claude writes nothing, lists the fields and the questions that need them, and hands the build to Claude Code, so the draft has every question. The full list is in [Where each skill runs](README.md#where-each-skill-runs).
 
 Two smaller gaps in chat: the skills do not read flows, Lightning pages or site pages through a connector, so the map of where each form is used covers Form Templates and components only (Claude says so); and a shared form component built in chat goes in through Form Builder's **Import** button, one at a time, unless the connector can run Apex. Claude Code adds them for you.
 
@@ -223,3 +240,21 @@ Add `http://localhost:8080/callback` as a second callback URL on that External C
 - On Team, ask your Owner to add each client's connector. Every member sees it, but only people with a login in that client's org can connect.
 
 Claude saves each org's catalog and answers under the org's Id and never reuses one org's catalog for another, so a connector pointed at the wrong org shows up at once as a different org name and Id.
+
+## Keep your sessions lean
+
+Everything a session has loaded goes with every message: each connector's list of tools, each plugin's list of skills, and your instructions. The less a session carries, the more room it has for your form. The rule is simple: load only what the project in front of you uses.
+
+**In Claude Code, per project**
+
+- **Connectors and MCP servers:** run `/mcp`, select a server this project does not use, and turn it off. Claude Code remembers that for this project only and shows it as disabled for this project; turn it back on in `/mcp` any time. Connectors you added in claude.ai appear here too.
+- **The org connection:** keep each client's connection in that project's `.mcp.json` (see [Working with several client orgs](#working-with-several-client-orgs)) rather than adding it for every project.
+- **Plugins:** in the project folder, `claude plugin disable <plugin>@<marketplace> --scope local` turns a plugin off for you in this project only. It is saved in the project's `.claude/settings.local.json`, so your other projects keep it.
+- **Flow Tool Kit itself:** if you use it only in some folders, install it per project instead of for every project (the plain install in step 1 is for every project): in the project folder, `claude plugin install flow-tool-kit@common-unite --scope project` (shared with everyone who works in that repository) or `--scope local` (only you).
+- **See what a session carries:** `/context` shows it by category, with suggestions.
+- **One form, one session:** start a fresh session for each new form.
+
+**In claude.ai chat and Cowork**
+
+- **Per chat:** in a Flow Tool Kit chat, turn on only the Salesforce connector for the org you are working in (**+**, then **Connectors**, then each connector's toggle). Every connector that is on sends its whole tool list with every message.
+- **Account level:** remove connectors you never use in **Customize > Connectors** (on Team and Enterprise, an Owner removes shared ones in **Organization settings > Connectors**).

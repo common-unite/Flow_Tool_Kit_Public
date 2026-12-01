@@ -16,7 +16,7 @@ The Data Table component lets users view and manage multiple records at once: th
 
 ![Data table with records and action buttons](../.gitbook/assets/data-table-records.png)
 
-* Inline editing
+* Row editing in a window
 * Row creation, deletion, and cloning
 * Bulk selection
 * Search and filter
@@ -46,7 +46,7 @@ The Data Table component lets users view and manage multiple records at once: th
 | **Form**            | Your table form             | Defines the columns         |
 | **Prefill Records** | Record collection variable  | Existing records to display |
 | **Allow New**       | `true` or `false`           | Can users add rows?         |
-| **Allow Edit**      | `true` or `false`           | Can users edit cells?       |
+| **Allow Edit**      | `true` or `false`           | Edit opens the row window   |
 | **Allow Delete**    | `true` or `false`           | Can users remove rows?      |
 
 ## Step 3: Handle Table Output in Your Flow
@@ -68,10 +68,6 @@ Add the appropriate DML elements after the screen to process each collection.
 3. Verify the DML elements process correctly after the screen.
 
 ## Advanced Features
-
-### Inline Editing
-
-Enabled by default when `allowEdit` is true. Users click a cell to edit it. Validation rules from the form apply.
 
 ### Row Actions
 
@@ -97,10 +93,15 @@ Provide a **record template** with default values for new rows:
 
 ### Min/Max Rows
 
-Control how many records are required:
+Control how many rows the table holds. On a Form Template these are the Table section's **Min** and **Max**; on a Flow screen, the table's **Minimum Number of Records** and **Maximum Number of Records**.
 
-* **Min**: Minimum rows required to proceed (validation)
-* **Max**: Maximum rows allowed in the table
+* **Min**: the fewest rows the table must keep. At Min, **Delete** leaves the row menu (bulk delete too, when deleting the selected rows would go below Min), and the page will not continue with fewer rows: the respondent sees "This table needs at least 2 row(s). Add a row to continue."
+* **Max**: the most rows the table may hold. At Max, the **New** button is hidden and **Clone** leaves the row menu.
+* Leave either blank for no limit. Rows the respondent deleted do not count.
+
+{% hint style="info" %}
+Min and Max default to 1 and 5 on a new section. Set them to what your table needs, or clear them for no limit.
+{% endhint %}
 
 ## Common Patterns
 
@@ -121,7 +122,7 @@ Control how many records are required:
 
 * Object: `Task`
 * Columns: Subject, Status, Priority, Due Date
-* Allow Edit (inline status update), no new/delete
+* Allow Edit (status, in the row window), no new/delete
 
 ## Related Pages
 

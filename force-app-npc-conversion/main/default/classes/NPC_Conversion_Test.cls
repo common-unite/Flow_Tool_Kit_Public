@@ -107,6 +107,54 @@ private class NPC_Conversion_Test {
         System.assertEquals(1, pairs.get('Omar>Nour:Parent'), 'Head to daughter: Parent');
     }
 
+    /**#1306: a guest or embedded form sends repeater rows inside the parent's Additional Data, not as related submissions. The controller's Deserialize step creates the rows mid-run, and the next pass must convert them (the base bug #1271 left them unconverted until a reprocess). Until now every NPC test inserted its rows directly, the logged-in path, so this path had no NPC test.**/
+    @IsTest
+    static void additionalData_guestRows_convertOnTheFirstPassAndJoinTheHousehold() {
+        Id parentId;
+        System.runAs(testUser()) {
+            Form_Template__c template = [SELECT Id FROM Form_Template__c WHERE Name = 'NPC Household Intake'];
+            Form_Template_Page_Section__c section = [SELECT Id FROM Form_Template_Page_Section__c WHERE Form_Template_Page__r.Form_Template__c = :template.Id AND Conversion_Rule__c = 'Contact2' LIMIT 1];
+            parentId = submitFamily('Haddad', 'omar', new List<Relative>());
+            List<Map<String, Object>> rows = new List<Map<String, Object>>();
+            for (Relative relative : new List<Relative>{new Relative('Layla', 'Haddad', 'layla', 'Spouse or Partner'), new Relative('Sami', 'Haddad', 'sami', 'Child')}) {
+                rows.add(new Map<String, Object>{
+                    'FlowToolKit__UniqueId__c' => 'npc-additional-data-' + relative.emailKey,
+                    'FlowToolKit__Internal_Is_Related_Record__c' => true,
+                    'FlowToolKit__Internal_SectionId__c' => section.Id,
+                    'FlowToolKit__Form_Template__c' => template.Id,
+                    'FlowToolKit__Status__c' => 'Submitted',
+                    'FlowToolKit__Contact2_First_Name__c' => relative.firstName,
+                    'FlowToolKit__Contact2_Last_Name__c' => relative.lastName,
+                    'FlowToolKit__Contact2_Email__c' => relative.emailKey + '.haddad.test@example.com',
+                    'FlowToolKit__Contact2_Relationship_to_Contact1__c' => relative.relationship});
+            }
+            update new Form_Submission__c(Id = parentId, Internal_Additional_Data__c = JSON.serialize(rows));
+
+            Test.startTest();
+            runConversion();
+            Test.stopTest();
+
+            Form_Submission__c parent = reload(parentId);
+            assertStatusWithLogs('Complete', parent.Conversion_Status__c, parentId, 'The parent must finish with its guest rows');
+            List<Form_Submission__c> created = [SELECT Conversion_Status__c, Conversion_Status_Contact_2__c FROM Form_Submission__c WHERE Parent_Form_Submission__c = :parentId];
+            System.assertEquals(2, created.size(), 'Each Additional Data row becomes a related submission');
+            for (Form_Submission__c row : created) {
+                System.assertEquals('Complete', row.Conversion_Status__c, 'Every guest row must convert on the first pass, with no reprocess');
+                System.assertEquals('Created', row.Conversion_Status_Contact_2__c, 'Every guest relative must be created as Contact 2');
+            }
+            System.assert(!hasLogWithStatus(parentId, 'Error'), 'A clean run writes no Error log');
+        }
+
+        /**Read outside the test user's runAs. The Deserialize step creates the guest rows while the conversion runs from its platform event, so the rows, and the people converted from them, are owned by the Automated Process user, not by the submission's owner: with private Accounts the submitting user cannot see those Person Accounts (#1306 finding). Contact Contact Relations are private the same way.**/
+        Id householdId = [SELECT Account__c FROM Form_Submission__c WHERE Id = :parentId].Account__c;
+        System.assertEquals(3, [SELECT COUNT() FROM Account WHERE IsPersonAccount = true AND PersonEmail LIKE '%haddad.test@example.com'], 'Head, wife and son must each be a Person Account');
+        System.assertEquals(3, [SELECT COUNT() FROM AccountContactRelation WHERE AccountId = :householdId], 'All three people must be members of the Household');
+        Map<String, Integer> pairs = relationPairs();
+        System.assertEquals(4, relationCount(), 'Two relationships, both directions each');
+        System.assertEquals(1, pairs.get('Layla>Omar:Spouse'), 'Wife to head: Spouse');
+        System.assertEquals(1, pairs.get('Omar>Sami:Parent'), 'Head to son: Parent');
+    }
+
     /**A returning family, submitted again in full, matches every person, finds its Household through the head and records nothing twice. Since base 5.3 a test gets one conversion phase, so the second pass is a second submission rather than a Reprocess of the first.**/
     @IsTest
     static void returningFamily_sameMembers_createsNothingNew() {
@@ -158,6 +206,11 @@ private class NPC_Conversion_Test {
             System.assertEquals(householdId, reloaded.Account__c, 'The same Household, found through the head\'s email and membership');
             System.assertEquals(1, [SELECT COUNT() FROM Account WHERE IsPersonAccount = false AND Name = 'Haddad Household'], 'No second Household');
             System.assertEquals(2, [SELECT COUNT() FROM AccountContactRelation WHERE AccountId = :householdId], 'No duplicate membership for the head');
+            List<Form_Submission_Conversion_Log__c> assignHouseholdLogs = [SELECT RecordId__c, Log_Message__c FROM Form_Submission_Conversion_Log__c WHERE Form_Submission__c = :reloaded.Id AND Event_Name__c = 'Assign Household'];
+            System.assertEquals(1, assignHouseholdLogs.size(), 'Finding the family\'s Household is logged once, as Assign Household (#1312)');
+            System.assertEquals(null, assignHouseholdLogs[0].RecordId__c, 'The Assign Household row points at no record, so it never reads as a conversion (#1312)');
+            System.assert(assignHouseholdLogs[0].Log_Message__c.contains('Existing Household ' + householdId + ' matched and assigned to the submission'), 'The row names the Household it found (#1312): ' + assignHouseholdLogs[0].Log_Message__c);
+            System.assertEquals(1, [SELECT COUNT() FROM Form_Submission_Conversion_Log__c WHERE Form_Submission__c = :reloaded.Id AND Event_Name__c = 'Convert Account'], 'Only the Account rule itself reads as an Account conversion (#1312)');
         }
     }
 

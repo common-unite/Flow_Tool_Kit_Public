@@ -61,4 +61,8 @@ All names and data below are invented. Read the lines aloud as a video script: y
 
 **Result.** A catalog file saved in the project, with every component's shape, and the three choices and two shapes recorded per section in the design plan.
 
+### Org type and the conversion extension
+
+The catalog also records the org type (NPSP, Nonprofit Cloud, or regular Salesforce) and, for NPSP and Nonprofit Cloud, whether the matching Flow Tool Kit extension is installed and wired in. The skills that plan a conversion read it first, because adding a Contact to an Account means something different in each.
+
 [Back to all skills](../README.md)

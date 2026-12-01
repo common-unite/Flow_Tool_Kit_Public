@@ -11,9 +11,10 @@ Page conditional logic lets you create dynamic, branching form experiences. Inst
 ## How It Works
 
 1. Define conditions on a `Form_Template_Page__c` record
-2. When the user navigates to that page, the conditions are evaluated
+2. The conditions are checked as the person answers, not only when they move between pages
 3. If conditions are **not met**, the page is skipped and the user advances to the next qualifying page
 4. Backward navigation also respects conditions: hidden pages are skipped when going back
+5. The buttons follow the answer on the page the person is on: when an answer shows a later page, the forward button turns into **Continue**; when an answer hides every later page, it turns back into **Submit** (or your Submit Button Label, or the review screen's button when a review screen follows). The form does not scroll or leave the page when this happens
 
 ## Condition Rules
 

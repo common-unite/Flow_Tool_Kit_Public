@@ -349,6 +349,9 @@ flows:
                 flow: dependencies
             0.2:
                 task: install_managed
+            0.25:
+                task: allocate_scratch_cache
+                description: Give the installed FormComponents cache partition its 3 MB, as a customer org has (#1320)
             0.3:
                 task: deploy_post
             0.4:
@@ -429,7 +432,7 @@ flows:
                 ignore_failure: True
             10.5:
                 task: execute_anon
-                description: Demo of the Contact Add to Account conversion rule (Account, template, submission, converted Contact)
+                description: Demo of the Contact Add to Account conversion rule (Account, template, submission, converted Contact), plus the Household Sign-Up fixture (Rivera Household, its template and two unconverted submissions, create-only)
                 options:
                     path: scripts/seed-contact-add-to-account-demo.apex
                 ignore_failure: True
@@ -462,8 +465,104 @@ flows:
                 options:
                     path: scripts/seed-attestation-alignment-1278.apex
                 ignore_failure: True
+            16.6:
+                task: execute_anon
+                description: Page rule demo (#1251), a two-page Program Interest Demo template whose second page shows only when the page 1 answer is Yes, so the forward button must turn from Submit into Continue and back
+                options:
+                    path: scripts/seed-page-rule-forward-button-1251.apex
+                ignore_failure: True
+            16.7:
+                task: execute_anon
+                description: Missing field rule demo (#1245), a one-page Missing Field Rule Demo template whose custom JSON section has a rule on Gender_Identity__c, a field the org lacks, beside a working Marital Status rule
+                options:
+                    path: scripts/seed-missing-field-rule-1245.apex
+                ignore_failure: True
+            16.8:
+                task: execute_anon
+                description: Address without Country demo (#1246), a one-page Address Without Country Demo template whose address section maps Street, City, State and Zip code on Form Submission but no Country
+                options:
+                    path: scripts/seed-address-no-country-1246.apex
+                ignore_failure: True
+            16.9:
+                task: execute_anon
+                description: Form Builder by-name save demo (#1226), an Event sign-up Lead record component the Builder opens by its _v0 name; every run puts its First name label back
+                options:
+                    path: scripts/seed-builder-open-by-name-1226.apex
+                ignore_failure: True
+            16.95:
+                task: execute_anon
+                description: Integer field demo (#1190), an Integer Field Demo template copied with the package's Form Template clone from the first active template that opens with the catalog Company block, whose Employees field is the standard Integer field Account.NumberOfEmployees; needs a catalog Quote Request template to copy from
+                options:
+                    path: scripts/seed-integer-field-1190.apex
+                ignore_failure: True
+            16.96:
+                task: execute_anon
+                description: Character limit message demo (#1230), a one-page Volunteer Signup Demo template with a Number field and a Phone field with no mask, neither of which may announce "Limit reached"; built through Utilities.saveForm, rebuilt on each run
+                options:
+                    path: scripts/seed-limit-message-demo-1230.apex
+                ignore_failure: True
+            16.97:
+                task: execute_anon
+                description: Survey Section conditions demo (#1189), a one-page Survey Section Conditions QA template whose sections keep their stored designs, with Survey Section on the "Would you volunteer again?" question, whose follow-up shows only for Maybe or No, plus one Draft submission; needs the catalog pilot copy Volunteer Feedback Survey 4 to copy from
+                options:
+                    path: scripts/seed-survey-section-conditions-1189.apex
+                ignore_failure: True
+            16.98:
+                task: execute_anon
+                description: Repeater and table row probes, the ZREP_Row record Form Component (one Row text field on Form Submission) and its four ZREP probe templates, which the section settings demo builds on
+                options:
+                    path: scripts/seed-repeater-record-component.apex
+                ignore_failure: True
+            16.99:
+                task: execute_anon
+                description: Section settings demo (#1234, #1236, #1237, #1238), a Table Settings Demo (Edit Form and an unused Alternate Form, row numbers, hidden headers and footer, striped) and a Repeater Settings Demo (Edit on with an Edit Form, blank Min and Max) over ZREP_Row; also copies an Alternate-only Table section's form into Edit Form
+                options:
+                    path: scripts/seed-section-settings-1234.apex
+                ignore_failure: True
+            16.995:
+                task: execute_anon
+                description: Field Format check demo (#1228), a Field Format Check Form Component on Form Submission whose First name keeps a pattern the browser refuses ([A-Za-z -]+) and whose Last name has a working one, put back on every run, plus a one-page Field Format Check Demo template that shows it
+                options:
+                    path: scripts/seed-field-format-check-1228.apex
+                ignore_failure: True
+            16.996:
+                task: execute_anon
+                description: Edit Form picker demo (#1343), an Hours Entry (one row) record Form Component and an Edit Form Picker Demo template whose Table and Repeater sections start with no Edit Form, for Customize, Actions
+                options:
+                    path: scripts/seed-edit-form-picker-1343.apex
+                ignore_failure: True
+            16.997:
+                task: execute_anon
+                description: Row owner demo (#1310), two one-page Row Owner Demo templates (Default Owner Template Owner and User) whose Repeater rows convert to Contacts, to check that rows belong to whoever owns their submission
+                options:
+                    path: scripts/seed-row-owner-1310.apex
+                ignore_failure: True
+            16.998:
+                task: execute_anon
+                description: Guest resume demo (#1180), a one-page Household Sign-up template with a Household members Repeater over the Household_Member_Row record Form Component and Save Progress on; it names the org-only guest resume prefill flow only while that flow is active, else Bypass
+                options:
+                    path: scripts/seed-guest-resume-repeater-1180.apex
+                ignore_failure: True
+            16.9985:
+                task: execute_anon
+                description: Table Edit Form demo (#1181), a Supply List table and a Supply Request (one row) form, and a Table Edit Form Demo template whose three Table sections have no Edit Form, an Edit Form, and no Edit Form over a table with its own form
+                options:
+                    path: scripts/seed-table-edit-form-1181.apex
+                ignore_failure: True
+            16.999:
+                task: execute_anon
+                description: Record component survey demo (#1171, #1186), a Volunteer Readiness record Form Component with a Likert matrix whose total is stored in Total_Score_1__c and a question shown from a total of 12, plus a one-page Volunteer Readiness Survey template (Bypass conversion, Form Analytics on)
+                options:
+                    path: scripts/seed-record-component-survey-1171.apex
+                ignore_failure: True
             17:
                 flow: regression_fixtures
+            17.5:
+                task: execute_anon
+                description: Phone Mask demo (#1229), a one-page Phone Mask Demo template with a Phone field on Phone Mask none (no placeholder) and a Mobile phone on the standard mask; needs QA Guest Resave from regression_fixtures to clone from
+                options:
+                    path: scripts/seed-phone-mask-none-1229.apex
+                ignore_failure: True
             18:
                 task: activate_testing_sites
                 description: Testing Aura, Testing LWR and Testing CS Live with guest API access, their guests granted Form Flow User and the regression flows (never the System Mode guest save override), published (waits for each publish), and each home page opened as a guest; any failure fails the flow (#1211)
@@ -509,6 +608,11 @@ flows:
             7:
                 task: guest_override_off
                 description: The System Mode guest save override stays off (a Draft deploy leaves an already active version on); the guest resave check's --both-cases tests the guest without it, then switches it on for its second case
+            8:
+                task: execute_anon
+                description: The nested sheet fixture, the Esc1083_Account_Form record component the Esc1083_Guest_Form flow shows, and the QA_Esc1083_Guest permission set on the Testing Aura guest only (create-only)
+                options:
+                    path: unpackaged/config/regression/data/qa-escape-nested-sheet.apex
 
     # Reusable NPC platform layer. Deploys NO product source, so other repos can
     # consume it as a step:  flow: formbuilder:npc_org_setup
@@ -782,6 +886,9 @@ flows:
                         - github: https://github.com/SalesforceFoundation/NPSP
             3:
                 task: install_managed
+            3.5:
+                task: allocate_scratch_cache
+                description: Give the installed FormComponents cache partition its 3 MB, as a customer org has (#1320)
             4:
                 task: deploy_post
                 options:
@@ -878,6 +985,9 @@ flows:
                 flow: dependencies
             2:
                 task: install_managed
+            2.5:
+                task: allocate_scratch_cache
+                description: Give the installed FormComponents cache partition its 3 MB, as a customer org has (#1320)
             3:
                 task: deploy_post
                 options:
@@ -919,7 +1029,7 @@ tasks:
             package_name: "Flow Tool Kit: NPC | Form Template Extension"
             package_path: force-app-npc-conversion
             dependencies:
-                - 04tRQ000000C18PYAS
+                - 04tRQ000000C8cvYAC
             version_base: 1.0.0
             version_type: build
             skip_validation: False
@@ -939,19 +1049,19 @@ tasks:
                 - 04t4w000001A00cAAC
                 - 04t4w000000tQ1HAAU
                 - 04tKd000000el3CIAQ
-                - 04tRQ000000C18PYAS
+                - 04tRQ000000C8cvYAC
             version_base: 1.1.0
             version_type: build
             skip_validation: False
             force_upload: True
 
     install_npc_conversion:
-        description: Install the pinned NPC conversion extension package version into a subscriber-style org. PIN BUMP REQUIRED - after every package build, update the version option to the new SubscriberPackageVersionId. Current pin 1.5.0.1, RELEASED against base 4.33 (built with validation via the native sf CLI - see the force-app-npc-conversion entry in sfdx-project.json; cci's create_package_version cannot send unpackagedMetadata or apexTestAccess, so the validated build goes through sf package version create).
+        description: Install the pinned NPC conversion extension package version into a subscriber-style org. PIN BUMP REQUIRED - after every package build, update the version option to the new SubscriberPackageVersionId. Current pin 1.6.0.1, RELEASED against base 5.5.0.1 (built with validation via the native sf CLI - see the force-app-npc-conversion entry in sfdx-project.json; cci's create_package_version cannot send unpackagedMetadata or apexTestAccess, so the validated build goes through sf package version create).
         class_path: cumulusci.tasks.salesforce.InstallPackageVersion
         options:
             name: "Flow Tool Kit: NPC | Form Template Extension"
             namespace: FlowToolKit
-            version: 04tRQ000000AcFJYA0
+            version: 04tRQ000000C8eXYAS
 
     deploy_npc_matching_rule:
         description: Deploy the NPC_Person_Account_Match matching rule (force-app-npc) as subscriber-owned metadata. Kept out of the extension package on purpose - a packaged rule cannot be edited by the admin who has to tune matching. Deployed in its own step because matching-rule activation is asynchronous and the duplicate rule that references it must deploy after.
@@ -1127,6 +1237,12 @@ tasks:
         options:
             path: unpackaged/npsp-conversion-post
 
+    allocate_scratch_cache:
+        description: Give the installed Flow Tool Kit FormComponents cache partition its 3 MB of Organization cache in a scratch org (#1320). A managed install arrives in a scratch org with 0 MB, so every form load misses the cache and rebuilds; a customer org gets the 3 MB Provider Free capacity at install from the security review. Deploys a subscriber edit of the installed partition's allocation only. The ___NAMESPACE___ filename makes it FlowToolKit__FormComponents in a subscriber and resolves in the namespaced extension orgs too. Scratch-org flows only, never unpackaged/post or a MetaDeploy plan. Safe to re-run.
+        class_path: cumulusci.tasks.salesforce.Deploy
+        options:
+            path: unpackaged/scratch-cache-partition
+
     deploy_npsp_conversion:
         description: Deploy the NPSP conversion extension source (force-app-npsp-conversion, #676) - flows only; CMT repoints and picklist values are separate post-install steps.
         class_path: cumulusci.tasks.salesforce.Deploy
@@ -1139,7 +1255,7 @@ tasks:
         options:
             name: "Flow Tool Kit: NPSP | Form Template Extension"
             namespace: FlowToolKit
-            version: 04tRQ000000AwHFYA0
+            version: 04tRQ000000C8g9YAC
 
     check_npsp_conversion_installed:
         class_path: tasks.check_package_installed.CheckPackageInstalled

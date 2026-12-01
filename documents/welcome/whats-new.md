@@ -2,11 +2,28 @@
 
 > The latest features and improvements in Flow Tool Kit.
 
-## Latest Release: v5.4
+## Latest Release: v5.5
 
 {% hint style="info" %}
 **Install or upgrade:** get the latest release from the [Common-Unite install page](https://install.common-unite.com/products).
 {% endhint %}
+
+**New features**
+
+- **Attestation checks line up with the statement**: centred beside a one-line statement, and level with the first line when the statement wraps.
+- **A docs page for the Conversion Setup action**, the one read each conversion step starts with.
+
+**Bug fixes**
+
+- **On a phone, radio questions keep your form's choices**: radios stack, radio buttons wrap, and only the choices you set on the form show. Before, a phone could list every value of the picklist field.
+- **Repeater and table rows from guest and embedded forms convert on the first pass**, and rows now fill their mapped fields.
+- **A conversion that cannot reset its submission now says so**, with an Error row.
+- **Review Screen**: a section with errors stays readable on every host.
+- **The installer resets the whole Flow Tool Kit cache** after an install or upgrade.
+
+See the [5.5 release notes](../release-notes/release-5.5.md) for every new feature and fix.
+
+## v5.4
 
 **New features**
 
@@ -73,6 +90,7 @@ Key highlights from recent releases:
 
 | Version | Highlights |
 |---------|-----------|
+| [v5.5](../release-notes/release-5.5.md) | Radio questions keep the form's choices on a phone, repeater and table rows convert on the first pass and fill their mapped fields, attestation check alignment, installer resets the whole cache |
 | [v5.4](../release-notes/release-5.4.md) | Email address check, Banner logo and colors from the template, help links in the builders, review screen dates and uploads, installs without Orders |
 | [v5.3](../release-notes/release-5.3.md) | Typing keeps every character, Save Progress email, PDF on the confirmation email, picklist option descriptions, Header Tags, Form Component export and import |
 | [v4.0](../release-notes/release-4.0.md) | Cumulative milestone release: Stages Mode, Save & Resume, Survey Suite, number inputs, iframe embed, prefill flow, template sources, style sheets |

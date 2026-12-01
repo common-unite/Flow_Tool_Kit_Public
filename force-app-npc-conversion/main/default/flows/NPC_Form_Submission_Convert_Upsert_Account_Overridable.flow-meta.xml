@@ -1028,7 +1028,7 @@
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </actionCalls>
     <actionCalls>
-        <description>A log row only: the Account status stays Ready on purpose, so the Account rule still runs and updates the found Household.</description>
+        <description>A log row only, named Assign Household and pointed at no record, so it never reads as a second Account conversion. The Account status stays Ready on purpose, so the Account rule still runs and updates the found Household.</description>
         <name>Log_Success_Household_Assigned</name>
         <label>Log Success</label>
         <locationX>0</locationX>
@@ -1054,7 +1054,7 @@
         <inputParameters>
             <name>flowLabel</name>
             <value>
-                <stringValue>(NPC) Convert | Upsert | Account | Overridable</stringValue>
+                <stringValue>(NPC) Convert | Upsert | Account | Assign Household</stringValue>
             </value>
         </inputParameters>
         <inputParameters>
@@ -1066,7 +1066,7 @@
         <inputParameters>
             <name>message</name>
             <value>
-                <stringValue>Matched Existing Household</stringValue>
+                <elementReference>AssignHouseholdLogMessage</elementReference>
             </value>
         </inputParameters>
         <inputParameters>
@@ -1085,12 +1085,6 @@
             <name>record</name>
             <value>
                 <elementReference>FormSubmission</elementReference>
-            </value>
-        </inputParameters>
-        <inputParameters>
-            <name>recordId</name>
-            <value>
-                <elementReference>Find_Household.HouseholdAccountId</elementReference>
             </value>
         </inputParameters>
         <inputParameters>
@@ -2522,6 +2516,12 @@ HOW IT WORKS, STEP BY STEP:
 
 WHERE IT FITS: Installed by the Form Template framework&apos;s conversion mappings (Form Template Conversion Mapping Default custom metadata), dispatched one rule per pass by the conversion controller, re-run safely by Reprocess because every write is an upsert and every error leaves the slot&apos;s status non-terminal. The heavy lifting - groups, memberships, relationships, finding a family&apos;s Household - lives in the four NPC Utility flows, which admins can also call from automation that has nothing to do with forms. Change the field mapping in the calling steps; change matching, saving or logging here; change how the records themselves are written in the utilities.</description>
     <environments>Default</environments>
+    <formulas>
+        <description>The message on the Assign Household log row. It names the Household by Id, because the row itself points at no record: nothing is converted by this step.</description>
+        <name>AssignHouseholdLogMessage</name>
+        <dataType>String</dataType>
+        <expression>&quot;Existing Household &quot; &amp; {!Find_Household.HouseholdAccountId} &amp; &quot; matched and assigned to the submission&quot;</expression>
+    </formulas>
     <formulas>
         <description>The Account this conversion has settled on: the submission&apos;s own, or the parent&apos;s for a related row.</description>
         <name>Account_On_Submission</name>

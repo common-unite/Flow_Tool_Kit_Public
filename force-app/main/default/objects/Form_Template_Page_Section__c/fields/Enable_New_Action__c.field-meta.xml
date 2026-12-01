@@ -3,7 +3,7 @@
     <fullName>Enable_New_Action__c</fullName>
     <defaultValue>false</defaultValue>
     <description>Adds a New action that adds a row on Repeater and Table sections. Button text comes from New Action Button Label, and on Tables the add window uses the Table New Action Modal Title and Subtitle.</description>
-    <inlineHelpText>Turn on to let users add new rows to this repeater or table. Set the button wording with New Action Button Label, and (for tables) the add modal text with the Table New Action Modal fields.</inlineHelpText>
+    <inlineHelpText>Turn on to let users add new rows to this repeater or table. Set the button wording with New Action Button Label, and (for tables) the add modal text with the Table New Action Modal fields. A Table section needs an Edit Form for these to show.</inlineHelpText>
     <label>Enable New Action</label>
     <trackTrending>false</trackTrending>
     <type>Checkbox</type>
