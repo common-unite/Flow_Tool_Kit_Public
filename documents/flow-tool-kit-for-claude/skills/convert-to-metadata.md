@@ -6,7 +6,7 @@ Run it as `/flow-tool-kit:convert-to-metadata`, or just describe what you want a
 
 ## What it's for
 
-Records mode lets you design, review and change a Form Template fast, straight from claude.ai chat, with no deploy. When the client approves it, this skill makes it permanent: the new and extended components the build created as records, and the questions kept as JSON on a section, become metadata components that live in your project's source control and deploy to every org. Components the form only references (an existing metadata component, a packaged one, or a record component the catalog review chose to reuse) are left exactly as they are.
+Records mode lets you design, review and change a Form Template fast, with no deploy: from claude.ai chat, each change after your yes, until you want it as metadata. When the client approves it, this skill makes it permanent: the new and extended components the build created as records, and the questions kept as JSON on a section, become metadata components that live in your project's source control and deploy to every org. Components the form only references (an existing metadata component, a packaged one, or a record component the catalog review chose to reuse) are left exactly as they are.
 
 ## When it's used
 
@@ -26,7 +26,7 @@ The Form Template, form-design's plan.json (which records every reuse, extend an
 ## Outputs
 
 - A dry run to approve first: every component and section it would convert and why, the metadata names it would create (checked so nothing in the org is overwritten), every component it leaves alone and why, and every section it would point at the new component.
-- The metadata files in your project, deployed after a validation, then a check that the template now draws from them.
+- The metadata files in your project, deployed once on your yes, then a check that the template now draws from them.
 - A rollback script, written before anything changes.
 - The original records are deleted only in a separate step, after you have checked the converted template.
 
@@ -41,7 +41,7 @@ Prototyping as records is fast; shipping as metadata is safe. This skill is the 
 
 ## Where it runs
 
-The dry run runs in claude.ai chat with a Salesforce connector, or in Claude Code. Writing and deploying the metadata needs Claude Code (local or web).
+The dry run changes nothing. It works with a Salesforce connector in claude.ai chat, or in Claude Code. Writing and deploying the metadata needs Claude Code (local or web).
 
 ## Walkthrough demo
 

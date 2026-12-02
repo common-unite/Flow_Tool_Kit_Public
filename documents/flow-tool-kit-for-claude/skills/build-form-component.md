@@ -46,7 +46,7 @@ It is the Flow Tool Kit component encyclopedia: the keys, the patterns that work
 
 ## Where it runs
 
-Claude Code (all three shapes; a metadata component needs it to deploy) and claude.ai chat (record components and JSON; when you ask for metadata in chat, Claude asks whether to build a record component now or wait for Claude Code).
+claude.ai chat writes and checks the component, puts it on the form's section after a yes that names your org, and reuses the components your org has. A new reusable one goes in through Form Builder's Import. Claude Code does all three shapes, and a metadata component needs it to deploy.
 
 ## Walkthrough demo
 

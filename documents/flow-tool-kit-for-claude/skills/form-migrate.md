@@ -8,7 +8,7 @@ Run it as `/flow-tool-kit:form-migrate`, or just describe what you want and Clau
 
 Reads an existing form from any source and writes down what it really does, so it can be rebuilt on Flow Tool Kit. It is the read-the-source step of every conversion.
 
-FormAssembly (a live form, an export or the connector settings) and PDF forms (fillable or flat) are the featured paths. Brief mode needs no form at all: describe the form you are building and it produces the same description. It also reads Word documents, a custom HTML form on any website (by address or a saved page), Google Forms, Microsoft Forms, Jotform, Typeform, Wufoo, Cognito, Gravity Forms and other builders, screenshots or photos of a paper form, a spreadsheet listing the questions, an existing Form Template and a Claude Design canvas. For anything unfamiliar it falls back to a careful general read, then asks only what is still missing in one short round.
+FormAssembly (a live form, an export or the connector settings) and PDF forms (fillable or flat) are the featured paths. Brief mode needs no form at all: describe the form you are building and it produces the same description. It also reads Word documents, a custom HTML form on any website (by address or a saved page), Google Forms, Microsoft Forms, Jotform, Typeform, Wufoo, Cognito, Gravity Forms and other builders, screenshots or photos of a paper form, a spreadsheet listing the questions, an existing Form Template and a Claude Design canvas. For anything unfamiliar it falls back to a careful general read, then lists what is still missing under the draft, with a recommendation for each.
 
 ## When it's used
 
@@ -46,7 +46,7 @@ It is the hardest part of a conversion to get right. For every claim it records 
 
 ## Where it runs
 
-Claude Code and claude.ai chat. Plain Python, nothing to install; PDF forms need poppler (one install line). In chat, Claude extracts what the source will give it.
+Claude Code and claude.ai chat. Plain Python, nothing to install; PDF forms need poppler (one install line). In chat, a form link cannot be read, whatever the builder (FormAssembly, Google Forms, Microsoft Forms and the rest): save the page (Save Page As, Web Page HTML only) and attach it, or paste a copy of its questions. Claude Code reads a public link itself.
 
 ## Walkthrough demo
 

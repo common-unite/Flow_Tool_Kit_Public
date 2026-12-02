@@ -2,11 +2,30 @@
 
 > The latest features and improvements in Flow Tool Kit.
 
-## Latest Release: v5.5
+## Latest Release: v5.6
 
 {% hint style="info" %}
 **Install or upgrade:** get the latest release from the [Common-Unite install page](https://install.common-unite.com/products).
 {% endhint %}
+
+**New features**
+
+- **Choose a Repeater or Table section's Edit Form from a list** in the Form Builder, instead of typing the form's API name.
+
+**Bug fixes**
+
+- **A resume link brings back every Repeater and Table row**: before, the section showed one blank row, or none.
+- **Repeater and table rows belong to whoever owns the submission**, a queue included.
+- **Surveys on record Form Components** save their Likert Matrix total and report their answers.
+- **Table and Repeater sections match their preview**: Tables keep to their Min and Max, and show New, Edit and Clone only when their Edit Form is set.
+- **Rules**: the Continue button follows page rules on the page you are on, and a question with a show rule follows it inside a Survey Section.
+- **Fields**: Integer fields take numbers above 9, an address with no Country part shows its fields, and forms offer every gender and race choice.
+- **Form Builder**: it tells you when a Field Format will not work, and a Form Component opened by its name saves.
+- **Cache**: Form Templates cache every form, whatever its name, and an edited style sheet shows at once.
+
+See the [5.6 release notes](../release-notes/release-5.6.md) for every new feature and fix.
+
+## v5.5
 
 **New features**
 
@@ -90,6 +109,7 @@ Key highlights from recent releases:
 
 | Version | Highlights |
 |---------|-----------|
+| [v5.6](../release-notes/release-5.6.md) | Edit Form picker for Repeater and Table sections, resume links bring back every row, rows belong to the submission's owner, record component surveys save their total and answers, Table Min and Max |
 | [v5.5](../release-notes/release-5.5.md) | Radio questions keep the form's choices on a phone, repeater and table rows convert on the first pass and fill their mapped fields, attestation check alignment, installer resets the whole cache |
 | [v5.4](../release-notes/release-5.4.md) | Email address check, Banner logo and colors from the template, help links in the builders, review screen dates and uploads, installs without Orders |
 | [v5.3](../release-notes/release-5.3.md) | Typing keeps every character, Save Progress email, PDF on the confirmation email, picklist option descriptions, Header Tags, Form Component export and import |

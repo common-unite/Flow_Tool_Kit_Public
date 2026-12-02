@@ -145,11 +145,22 @@ Three objects in this package route to a purpose-built editor instead of a gener
 - **No default form assigned?** The override opens and shows a "no form assigned" illustration rather than an empty shell, so the cause is visible instead of looking broken.
 - **Loading.** The form's skeleton renders immediately and fills in as the form resolves, so users do not stare at a blank page.
 
-{% hint style="warning" %}
-**Objects with record types: test before you roll this out.** When a user picks a record type in the New dialog, that choice is **not currently passed through to the form**. The form is a single fixed layout, so it does not vary by record type, and the new record does not pick up the chosen type's defaults. This is a known gap. If your object relies on record types to drive different New layouts or defaults, validate the result in a sandbox before overriding the action in production.
+### Objects with Record Types
 
-Form Template is the exception: it does receive the selected record type.
+When the object has more than one record type, Salesforce first asks the user to pick one in its standard **New** window, then opens your form. The form follows that choice:
+
+- **The new record starts on the record type the user picked**, and it loads that record type's default field values.
+- **Add the Record Type field to your form** (a Radio Picklist works well) to show the choice and let the user change it. Its options are the record types the user is allowed to use. The Master record type is never listed.
+- **To offer only some record types**, open the Record Type question in the Form Builder and use **Override Available Picklist Options**: move a record type to **Excluded** and the form stops offering it, and the **Included** order is the order of the options. A user still sees only the Included record types they can use. With nothing saved, every record type the user can use is offered. The same list applies wherever the form runs: in a Flow screen (where you also pass the record types in), on a record form and on a Form Template.
+- **Conditional rules on Record Type work from the first moment.** A rule such as "show Amendment Reason when Record Type is Amendment" applies as soon as the form opens, and again whenever the user picks a different record type.
+
+The form is still one layout for every record type. To show different fields per record type, use conditional rules on Record Type, as above.
+
+{% hint style="info" %}
+A user sees a record type only if their profile or a permission set gives them access to it. If an option is missing from the Record Type question, check the user's record type access in Setup.
 {% endhint %}
+
+Form Template opens its own settings editor, which also receives the selected record type.
 
 ## Troubleshooting
 
@@ -161,7 +172,8 @@ Form Template is the exception: it does receive the selected record type.
 | The star does not appear in the form selector | The flag has not deployed yet. Click **Save** in Form Builder, then reload the page. |
 | Save does nothing and the modal stays open | The form failed validation. Scroll the modal for the field error. A required field on the object that is missing from your form will do this (see Step 1). |
 | It works in Lightning Experience but looks different in a community | Expected. Experience Cloud renders the form inline inside its own popup instead of a nested modal. |
-| A new record gets the wrong record type, or the wrong defaults | The record type picked in the New dialog is not passed to the form (see the warning above). Either add the Record Type field to the form, or keep the standard New page on objects that depend on record types. |
+| The Record Type question is missing a record type | The user cannot use that record type, or it is in the question's **Excluded** list in the Form Builder. Give them access in their profile or a permission set, or move it to **Included** (see [Objects with Record Types](#objects-with-record-types)). |
+| A rule on Record Type does not show or hide its field | Check that the rule compares Record Type with the record type you expect, and that the user can use that record type. |
 | Clone still opens the standard page | Expected, and not configurable. Salesforce does not allow Lightning components to override Clone. |
 
 ## Related

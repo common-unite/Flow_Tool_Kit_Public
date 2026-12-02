@@ -26,7 +26,7 @@ The form's name and the connected org.
 
 ## Outputs
 
-The form's full metadata in the project, ready to deploy elsewhere, with a list of what lies outside the form (pulled too when you ask). It also flags a Record Type Id in a condition, with how to find the matching Id in the target org, and an LWC section that needs a component on an LWR site to load it.
+The form's full metadata in the project, ready to deploy elsewhere, with a list of what lies outside the form (pulled too when you ask). It asks which org when none is saved for the project, and offers the FlowToolKit__ names when the form comes from the package's own development org. It also flags a Record Type Id in a condition, with how to find the matching Id in the target org, and an LWC section that needs a component on an LWR site to load it.
 
 ## How it connects
 
@@ -47,7 +47,7 @@ All names and data below are invented. Read the lines aloud as a video script: y
 
 **You:** Pull the Lakeside Library Friends membership form into the repo.
 
-**Claude:** Pulling 'Membership Signup' from the connected org. I found the form, 4 sections, 22 fields, 3 conditional logic records with 5 conditions, and 6 Form Labels. Retrieved all of it into the project under the forms folder. Outside the form it shows your library logo in its banner and runs the Renewal Reminder flow from a button.
+**Claude:** Pulling 'Membership Signup' from the connected org. I found the form, 4 sections, 22 fields, 3 conditional logic records with 5 conditions, and 6 Form Labels. Retrieved all of it into force-app/main/default/customMetadata. Outside the form it shows your library logo in its banner and runs the Renewal Reminder flow from a button.
 
 **You:** Will it deploy to another org as is?
 

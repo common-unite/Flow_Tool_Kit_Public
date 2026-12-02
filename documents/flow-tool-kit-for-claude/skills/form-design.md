@@ -8,9 +8,9 @@ Run it as `/flow-tool-kit:form-design`, or just describe what you want and Claud
 
 ## What it's for
 
-Turns what a form asks (from form-migrate or a brief) into a design ready to build, in two forms that always agree: plan.json, the design as data, which the build reads; and a review canvas drawn with Flow Tool Kit's Forms design system, one artboard per page, with every conditional field shown and marked, plus a field audit board. The design system ships in the plugin and is installed into your own Design workspace.
+Turns what a form asks (from form-migrate or a brief) into a design ready to build, in two forms that always agree: plan.json, the design as data, which the build reads; and a review canvas drawn with Flow Tool Kit's Forms design system, one artboard per page, with every conditional field shown and marked, plus a field audit board. A suggestion (a signature, an "I certify" statement or County that your form lacks) is drawn in its own marked box to approve or decline, and is not part of the form until you approve it. A sensitive question carries a mark on the review only. The design system ships in the plugin and is installed into your own Design workspace.
 
-Before it draws, it checks what a complete Form Template needs that the source did not say, and asks only that, in one short round with a default for each: the program the form serves (so it can write in that program's voice), whether to build as metadata or load as records for fast prototyping, the confirmation message's idea and tone, who the emails go to and come from, Save Progress and the resume link, the logo and banner, and who reviews submissions. When ftk-start already asked, it uses those answers and does not ask again.
+Before it draws, it checks what a complete Form Template needs that the source did not say, takes a recommendation for each and lists them under the draft for you to change: the program the form serves (so it can write in that program's voice), whether to build as metadata or load as records for fast prototyping, the confirmation message's idea and tone, who the emails go to and come from, Save Progress and the resume link, the logo and banner, and who reviews submissions. What you already told ftk-start is used as you said it.
 
 ## When it's used
 
@@ -26,11 +26,11 @@ After the source is read (and the optional brand kit), or directly: design this 
 
 ## Inputs
 
-The form-migrate description (or the brief), the org catalog, the optional brand kit, and Flow Tool Kit's form-type rules.
+The form-migrate description (or the brief), the org catalog, the optional brand kit (read from your Claude account), and Flow Tool Kit's form-type rules.
 
 ## Outputs
 
-- plan.json: pages, sections, components, every field with its control, width, copy and Salesforce field. Every section is marked reuse, extend or new, and every new or extended component records its shape (metadata component, record component or JSON), which Claude recommended with the reason and you chose. The gap round's answers, and every default it took, are recorded in it so the review can change them.
+- plan.json: pages, sections, components, every field with its control, width, copy and Salesforce field. Every section is marked reuse, extend or new, and every new or extended component records its shape (metadata component, record component or JSON), which Claude recommended with the reason. Every assumption it took for something the source did not say is recorded in it and listed under the draft, so the review can change it.
 - The review canvas.
 - The confirmation and resume emails, drawn on the canvas.
 Sections that need a Flow Section or custom LWC are marked for [build-flow-section](build-flow-section.md) or [build-custom-lwc](build-custom-lwc.md).

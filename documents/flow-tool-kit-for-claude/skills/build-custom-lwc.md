@@ -6,7 +6,7 @@ Run it as `/flow-tool-kit:build-custom-lwc`, or just describe what you want and 
 
 ## What it's for
 
-When something cannot be done well in Flow or a Form Template, Claude says so plainly, recommends a Lightning web component, and builds it on Flow Tool Kit's injection contract, placed in a Form Component section or a Form Template page section.
+When something cannot be done well in Flow or a Form Template, Claude says so plainly, recommends a Lightning web component, and builds it on Flow Tool Kit's injection contract, placed in a Form Component section or a Form Template page section. The reply says why a built-in control and a Flow Section cannot do the job before anything is built.
 
 Triggers that mean 'this needs an LWC': options that must be dynamic or come from a roster; a live calculation as the person types that reads a table; a custom interface for managing child rows; a widget Flow Tool Kit has no control for, such as a map or a calculator display.
 

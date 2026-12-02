@@ -146,7 +146,7 @@ A Form Template can carry its own CSS style sheet, applied to **that template on
 - The CSS text is read server-side and injected by the form: no cross-origin fetches, nothing added to `document.head`
 - **`@import` is not supported**: imported styles are not loaded; include the required CSS directly
 - Clearing the Style Sheet field removes the injected styles on the next load
-- Content is cached (Platform Cache); after editing a resource's body, allow a few minutes or rename the resource
+- Content is cached (Platform Cache); an edited resource shows on the next page load
 - Loads **in addition to** themes and org-wide style sheets; use it for template-specific branding on top of your standard theme
 
 ## Style Sheets (Form_Style_Sheet__mdt)

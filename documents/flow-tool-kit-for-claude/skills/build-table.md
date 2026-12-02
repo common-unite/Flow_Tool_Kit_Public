@@ -28,7 +28,7 @@ The decision from repeating-data or from you (rows, the key columns, every quest
 
 Two components, both built by build-form-component: the **table component** with three or four key columns, and the **row form** with every question, as a named record or metadata component (the window loads it by name, so it is never JSON). Then one checked spec per Table, written into plan.json, onto an existing section record, or as the flow screen component. The row form name goes in both fields that read it, so the form and the record page's Page Section Preview open the same window.
 
-The check fails New, Edit or Clone with no row form, a row form given as JSON or equal to the table component, an unknown row style, and bulk edit without a bulk form. It warns when the rule points to a Repeater instead, and names the settings a page section does not apply.
+The check fails New, Edit or Clone with no row form, a row form given as JSON or equal to the table component, an unknown row style, and bulk edit without a bulk form. It warns when the rule points to a Repeater instead, and names the settings a page section does not apply. It also fails a Table with no prefill decision or Section Tag, a blank column header, two name columns, a window with fewer questions than the row has, rows of people on Contact 1, and a maximum below the rows the request needs. Row indicators are off, rows are plain, and New, Edit and Delete are on unless you ask otherwise.
 
 ## How it connects
 
@@ -41,7 +41,7 @@ A Table has traps that only show once people use it: an empty edit window when t
 
 ## Where it runs
 
-Claude Code (local or web) does everything, including deploying a flow that carries the component. claude.ai chat writes and checks the spec, and with a Salesforce connector updates an existing section record.
+claude.ai chat writes and checks the spec and, with a Salesforce connector, puts it on the form's section after a yes that names your org, reads it back and compares it. A flow that carries the component is yours to build in Flow Builder, or Claude Code's. Claude Code (local or web) does everything, including deploying that flow.
 
 ## Walkthrough demo
 

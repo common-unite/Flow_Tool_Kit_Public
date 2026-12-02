@@ -2,10 +2,12 @@
 
 This page takes you from nothing installed to your first Flow Tool Kit form designed by Claude, in four steps: install the plugin, connect a Salesforce org, check the org is ready, and run a first prompt. Set aside about 30 minutes the first time. Most of it is the one-time org connection.
 
+**You can do all of it, up to a finished form, in claude.ai chat.** There is nothing to install on your computer, and no Claude Code or GitHub to learn. Claude Code is there when you want to grow into a fuller workflow: projects, deploys, Apex, site pages.
+
 **You need:**
 
-- **A Claude plan.** Free lets you read a form and see a design in chat. Pro or higher adds Claude Code, which every step that writes metadata to an org needs. [Which Claude plans work](README.md#which-claude-plans-work) has the details.
-- **A Salesforce org to practise in:** a Developer Edition, a scratch org or a sandbox, never a client's live org.
+- **A Claude plan.** Free lets you read a form and see a design in chat. Pro or higher runs the whole workflow: chat puts the form in your org through your Salesforce connector, after you say yes, and Claude Code adds deploys. [Which Claude plans work](README.md#which-claude-plans-work) has the details.
+- **A Salesforce org.** Start in a Developer Edition, a scratch org or a sandbox if you can. Claude changes any org, production included, only after you say yes to a question that names it.
 - **Flow Tool Kit in that org,** version 5.3 or later (5.4.0.2 is current). Step 3 covers it.
 - **Opus 5.5 for designing forms.** We recommend it whenever you design or convert a form: choose it in the model menu in claude.ai, or with `/model` in Claude Code.
 
@@ -20,7 +22,7 @@ Install it once on each surface where you work. A plugin added to your claude.ai
 3. Select the **flow-tool-kit** plugin and select **Install**. Open it to check that its 26 skills are listed.
 4. Check that **Code execution and file creation** is on in **Settings > Capabilities** (called **Create and edit files** in the newer settings layout). Skills do not run without it. On Team and Enterprise an Owner manages it in **Organization settings > Plugins & skills**.
 
-**Team and Enterprise:** members see **Add marketplace** only while an Owner has **User-created skills** turned on in **Organization settings > Plugins & skills > Policy**. An Owner can also install the plugin for everyone: **Organization settings > Plugins & skills > Add > Sync from GitHub**, choose `common-unite/flow-tool-kit-claude`, and pick who gets it. If you are a member and cannot see the option, ask your Owner for either one.
+**Team and Enterprise:** members see **Add marketplace** only while an Owner has **User-created skills** turned on in **Organization settings > Plugins & skills > Policy**. An Owner can also give the plugin to everyone, in one of two ways: sync a private copy of the repository kept in your own GitHub organization (claude.ai does not sync a public one), or upload the plugin as a `.zip`. [Team and Enterprise Owners](README.md#team-and-enterprise-owners-optional) has the steps. If you are a member and cannot see the option, ask your Owner for either one.
 
 ### Claude Code
 
@@ -41,66 +43,20 @@ Where you work decides how Claude reaches the org:
 
 | Where you work | How Claude reaches the org | What it can do there |
 | :- | :- | :- |
-| Claude Code (on your computer or on the web) | The Salesforce CLI (`sf`), signed in as you | Everything: reads, record builds and metadata deploys |
-| claude.ai chat or Cowork | A Salesforce connector added to your claude.ai account | Reads, designs and record builds. **No metadata deploys** |
+| claude.ai chat | A Salesforce connector added to your claude.ai account | Reads, designs, and builds the form, its fields, the access to them and its email templates, each after your own yes. **Not deploys** |
+| Claude Code (on your computer or on the web) | The Salesforce CLI (`sf`), signed in as you | Everything chat does, and deploys |
 
-If you will build into the org, set up Claude Code. Chat is good for reading a form, designing it, reviewing it with a client and building draft records, and it hands the files over to Claude Code for the rest.
-
-### In Claude Code
-
-1. **Install the Salesforce CLI** (needs Node.js), then check it:
-
-   ```bash
-   npm install --global @salesforce/cli
-   sf --version
-   ```
-
-   Salesforce also publishes installers for macOS and Windows on its Salesforce CLI page.
-
-2. **Sign in to the org** in a browser. Give each org a short alias you will recognize:
-
-   ```bash
-   # Developer Edition or production
-   sf org login web --alias riverbend-dev
-
-   # Sandbox
-   sf org login web --alias riverbend-uat --instance-url https://test.salesforce.com
-   ```
-
-   If the org blocks the shared login page, use its My Domain address instead, for example `--instance-url https://<your-domain>--<sandbox-name>.sandbox.my.salesforce.com`. A scratch org you create with `sf org create scratch` is signed in already.
-
-3. **Make it the default org for your project folder.** Claude Code works in a Salesforce DX project folder, the kind the CLI makes. If you have none yet, make one, then set the org inside it:
-
-   ```bash
-   sf template generate project --name riverbend-forms
-   cd riverbend-forms
-   sf config set target-org riverbend-uat
-   ```
-
-   Claude uses that org in this folder unless you name another. `sf org list` shows every org you are signed in to.
-
-4. **Start Claude Code in that folder** and ask for anything that needs the org (step 4 has a first prompt). The first time, Claude reads the org and saves what it learns, such as your Flow Tool Kit edition and who fills in your forms, in `flow-tool-kit.json` in the folder, keyed by the org's Id. It never asks those questions again for that org.
-
-Working in Claude Code on the web? A cloud session has no browser for the sign-in. Follow [Claude Code on the web](README.md#claude-code-on-the-web) to sign in from an environment variable instead.
-
-**Which org to use**
-
-| Org | Use it for |
-| :- | :- |
-| Developer Edition | Your own practice org: free, and nothing in it belongs to a client |
-| Scratch org | Short-lived orgs for trying a build from scratch, if you already use a Dev Hub |
-| Sandbox | Real client work: build and review here, with the client's own objects and data model |
-| Production | Read-only work only: mapping what the org has (org-catalog), a field audit (field-audit) and a guest exposure check (sf-guest-audit) |
-
-Keep builds out of production. A build writes records and metadata, and during a review Claude rebuilds a draft form in seconds, many times. Do that in a sandbox, then move the finished form to production the way you move any other change.
+Start in chat: it takes a form from your source to your org. Set up Claude Code when you want a project folder and deploys: metadata components, Form Labels, custom components, Apex, site pages.
 
 ### In claude.ai chat
 
 Chat has no Salesforce CLI, so it reaches the org through a **connector**. Salesforce runs connectors for this, called **Hosted MCP Servers**, and you add one to Claude as a custom connector. Salesforce supports them on production, Developer Edition, sandbox and scratch orgs.
 
-**Which server.** Use Salesforce's **Headless360 (H360) MCP Server** (API name `platform.headless-360`). One connection gives Claude the org's objects and fields, SOQL queries and record changes, which is everything the Flow Tool Kit skills ask of a connector, and it reaches Setup too. It is a beta. If it cannot be turned on in your org, use **SObject All** instead: a released server that runs SOQL queries and creates, updates and deletes records, and nothing more. The steps below are the same for both.
+**Which server.** Use Salesforce's **Headless360 (H360) MCP Server** (API name `platform.headless-360`). One connection gives Claude the org's objects and fields, SOQL queries and record changes, and it reaches Setup too: new fields and access. It is the server our chat tests ran on. It is a beta. If it cannot be turned on in your org, use **SObject All** instead: a released server that runs SOQL queries and creates, updates and deletes records, and nothing more. With it, a field the org lacks is added by hand or in Claude Code. The steps below are the same for both.
 
 Claude's connector directory also lists the H360 server as **Salesforce - Beta**. That listing belongs to Salesforce's own beta plugin for Sales Cloud Enterprise, open only to organizations Salesforce approves, so add the server as your own custom connector as shown here.
+
+**claude.ai may suggest that listing on its own.** When your request mentions Salesforce or names an org and no Salesforce connector is on in the chat, claude.ai can show a card titled **Salesforce** or **Salesforce - Beta**, above the reply or in place of it, and say it is turned off for this chat. It is not a connector you added, and most organizations cannot use it. Don't turn it on: turn on your own Headless 360 connector from the **+** menu, or reply **"no org"** and Claude reads and designs your form without one, with every Salesforce name marked to verify.
 
 **Check the cost first.** Salesforce says its hosted MCP servers are intended for customers with Flex Credits, and server use may be billed. Before you turn one on in a client's org, check with the client's Salesforce account team.
 
@@ -151,11 +107,122 @@ Leave the consumer key and secret out of the files: Salesforce generates them on
 
 **If Connect approves in Salesforce but claude.ai says the connection stopped working,** open Setup, **Login History**, and look for "Missing Consumer Key Parameter". That means the app still requires a secret: turn **Require secret for Web Server Flow** off on the External Client App (in metadata, `isConsumerSecretOptional` true), then connect again.
 
-**Confirm before writing.** In the connector's tool settings, set the tools that create, update or delete records to ask you first. Turn the connector on in each chat where you want it, from the **+** menu, **Connectors**.
+**Turn it on in each chat** where you want it, from the **+** menu, **Connectors**.
 
-**What works in chat.** With the connector on, chat maps what the org already has, audits where fields are used, reads an existing Form Template, and builds a draft form as records you can click through in the org. Chat does **not** deploy metadata: new custom fields, flows, Flow Sections, custom components, email templates, site pages and access fixes all need Claude Code. When a step needs it, Claude says so plainly and gives you `plan.json` and `flow-tool-kit.json`, which build in Claude Code without changes. A draft that needs new fields is not built in chat at all: Claude writes nothing, lists the fields and the questions that need them, and hands the build to Claude Code, so the draft has every question. The full list is in [Where each skill runs](README.md#where-each-skill-runs).
+**Asking before a write.** Claude asks you in the conversation before every change, whatever you set here. claude.ai can ask again for each call the connector makes, and that is yours to set:
 
-Two smaller gaps in chat: the skills do not read flows, Lightning pages or site pages through a connector, so the map of where each form is used covers Form Templates and components only (Claude says so); and a shared form component built in chat goes in through Form Builder's **Import** button, one at a time, unless the connector can run Apex. Claude Code adds them for you.
+- **The safe setting is to ask.** The connector's write tool covers deletes too. The Flow Tool Kit skills never delete from chat, but the tool could.
+- **One form is one write for every record:** the form, each page and each section, one at a time. A form with several pages can be 20 or more. While the tool is set to ask, claude.ai may show a permission card for each one, and you answer them.
+- **To allow the writes while you build,** on Team and Enterprise an Owner does two things: in **Organization settings > Capabilities > Tool approvals**, turns on the switch that allows **Always allow** for connector tools; and in **Organization settings > Connectors**, opens the connector's **Tools** and sets its write tool (Dispatch) to **Always allow**. You may also have a setting of your own for the connector, in **Customize > Connectors**. <!-- partner-clean: allow R4 (the name of a claude.ai settings page) -->
+- **If a write keeps asking after you allowed it, open a new chat.**
+- **Set the write tool back to ask when you are done.**
+
+A permission card is always yours to answer. Claude never answers one for you and never looks for a way around one.
+
+**What your Salesforce user needs.** Chat works with your own Salesforce permissions, no more. [Your own access](#3-get-the-org-ready) lists them by job. When your org refuses something, Claude stops, tells you what is there and what is missing, and goes on only when you say so.
+
+### What works in chat
+
+Everything up to a finished form. With the connector on, chat:
+
+- maps what the org already has, audits where fields are used and reads an existing Form Template;
+- asks where each answer goes. No form is created while a question has no field: chat creates the field, uses one of Form Submission's generic fields, or waits while you add it (by hand, or in Claude Code);
+- builds the form record by record, reads every one back and compares it before it says the form is built;
+- gives access, as separate questions: to the new fields, in a permission set of its own for that form; to a flow or an Apex class, in that set, saying who has it; and that set to the people you name, saying what it opens;
+- adds a choice to a list of your own, one at a time, on an object without record types;
+- plans the flows the form needs and writes each one out, for you to build in Flow Builder or for Claude Code to deploy;
+- writes the form's emails, creates each email template in your org and names it on the form, as two questions. It never turns sending on: you do, on the Form Template, when you are ready. It cannot check who your org sends from, so it sends no test email, and the answers filled into the email are not shown: check the Default Workflow User and Deliverability in Setup, and submit the form once yourself.
+
+**Each change is its own question, and the question names your org.** Nothing is deleted. Chat reads first whether your org has a namespace, and uses the names your org has. A request the org or the connector refuses is a stop: you hear what is in your org and what is missing.
+
+**What our tests covered**, in a scratch org through the Headless 360 connector: the form, its page and sections; fields of the kinds Text, Picklist, Multi-select picklist, Long text, Number, Currency, Percent, Date, Date and time, Email, Phone, URL and Checkbox; a choice added to a field's own list; a permission set with access to a field; access to a draft flow and to an Apex class; one person given a set; and an email template created and named on the form (nothing was sent, so no filled-in email was seen).
+
+**Not from chat yet**, until each has passed its own test. Claude says so plainly, and how it gets done:
+
+| Not from chat yet | How it gets done |
+| :- | :- |
+| Saving a flow in your org, even as a draft | You, in Flow Builder, from the plan chat writes, or Claude Code |
+| Turning a flow on | You, in Flow Builder, or Claude Code |
+| Turning a form's emails on (Send Confirmation Email, Send Save Progress Email, Recipients, Attach PDF) | You, on the Form Template, or Claude Code |
+| A new rich text field | You, in Setup, or Claude Code |
+| A new time field | You, in Setup, or Claude Code. A formula, lookup, roll-up, location, encrypted or auto number field too |
+| Anything for people who are not signed in (a site's guest user) | You, in Setup, with the steps chat gives you |
+| A change in a permission set that is inside a group | You, in Setup |
+| A choice added to a field whose object has record types | You, in Setup, or Claude Code. A standard field or a package's field too |
+| A choice in a global value set | Someone who can see every field that uses it, in Setup, or Claude Code |
+| A change to a permission set Claude did not make | You, in Setup, or Claude Code |
+| Requiring permission to run a flow | You, in Flow Builder with the steps chat gives you, or Claude Code |
+| A guest sharing rule | You, in Setup with the steps chat gives you, or Claude Code |
+| A test email | You, by submitting the form yourself, or Claude Code |
+| A new reusable form component | You, through Form Builder's **Import**. On the form its questions are there already |
+
+**A deploy needs Claude Code:** metadata components, Form Labels, custom components, Apex and site pages. Chat gives you `plan.json` and `flow-tool-kit.json`, which build there without changes. [Where each skill runs](README.md#where-each-skill-runs) has it skill by skill.
+
+Chat has no browser, so check the form in **Preview Form** before you share it.
+
+### Links and whole accounts in chat
+
+**Form links in chat.** Chat cannot open a form from its link, whatever the builder: FormAssembly, Google Forms, Microsoft Forms, Jotform and the rest. Open the form in your browser, choose **Save Page As**, **Web Page, HTML only**, and attach the file, or paste a copy of its questions and choices. Claude asks for that straight away. If claude.ai shows a **Choose a browser for Claude** card instead, choose **Continue without a browser** and attach the saved form. Claude Code reads a public link itself.
+
+**A whole FormAssembly account** is captured in Claude Code only, on your computer or on the web. Chat reads one saved form at a time, and never needs your FormAssembly token.
+
+### In Claude Code
+
+1. **Install the Salesforce CLI** (needs Node.js), then check it:
+
+   ```bash
+   npm install --global @salesforce/cli
+   sf --version
+   ```
+
+   Salesforce also publishes installers for macOS and Windows on its Salesforce CLI page.
+
+2. **Sign in to the org** in a browser. Give each org a short alias you will recognize:
+
+   ```bash
+   # Developer Edition or production
+   sf org login web --alias riverbend-dev
+
+   # Sandbox
+   sf org login web --alias riverbend-uat --instance-url https://test.salesforce.com
+   ```
+
+   If the org blocks the shared login page, use its My Domain address instead, for example `--instance-url https://<your-domain>--<sandbox-name>.sandbox.my.salesforce.com`. A scratch org you create with `sf org create scratch` is signed in already.
+
+3. **Make it the default org for your project folder.** Claude Code works in a Salesforce DX project folder, the kind the CLI makes. If you have none yet, make one, then set the org inside it:
+
+   ```bash
+   sf template generate project --name riverbend-forms
+   cd riverbend-forms
+   sf config set target-org riverbend-uat
+   ```
+
+   Claude uses that org in this folder unless you name another. `sf org list` shows every org you are signed in to.
+
+4. **Start Claude Code in that folder** and ask for anything that needs the org (step 4 has a first prompt). The first time, Claude reads the org and saves what it learns, such as your Flow Tool Kit edition and who fills in your forms, in `flow-tool-kit.json` in the folder, keyed by the org's Id. It never asks those questions again for that org.
+
+Working in Claude Code on the web? A cloud session has no browser for the sign-in. Follow [Claude Code on the web](README.md#claude-code-on-the-web) to sign in from an environment variable instead.
+
+### Which org to use
+
+| Org | Use it for |
+| :- | :- |
+| Developer Edition | Your own practice org: free, and nothing in it belongs to a client |
+| Scratch org | Short-lived orgs for trying a build from scratch, if you already use a Dev Hub |
+| Sandbox | Real client work: build and review here, with the client's own objects and data model |
+| Production | Anything, after you say yes to a question that names the org and says production |
+
+Claude never blocks an org because of what kind it is. Where you have the choice, design and review in a sandbox: a draft is rebuilt many times during a review, and real people see what is in production.
+
+### Never paste a login
+
+Claude never asks you for a login in a conversation, and never needs one there: no password, security token, session id, consumer key or secret, FormAssembly token, or Salesforce auth URL (what `sf org display --verbose` prints). An auth URL signs in as you until it is revoked. Chat reaches your org through the connector above; everything else is built in Claude Code, signed in on your own computer or from a secret you stored in your cloud environment's settings. If any reply offers to take one, decline it and tell us.
+
+Pasted one by mistake? Revoke it at once: in Salesforce Setup, open your user's detail page, find **OAuth Connected Apps** and select **Revoke** beside the app it came from (Salesforce CLI for an auth URL). Change a password; delete a FormAssembly token in FormAssembly.
+
+### Smaller gaps in chat
+
+Two smaller gaps in chat: the skills do not read flows, Lightning pages or site pages through a connector, so the map of where each form is used covers Form Templates and components only (Claude says so); and a new reusable form component goes in through Form Builder's **Import** button, one at a time. Claude Code adds them for you.
 
 ## 3. Get the org ready
 
@@ -176,7 +243,10 @@ Check these once per org, before your first build.
 | To | You need |
 | :- | :- |
 | Read the org (any surface) | API Enabled, and View Setup and Configuration |
-| Build draft forms as records | Form Builder (Administrator) |
+| Build draft forms as records, from chat (after your yes) or Claude Code | Form Builder (Administrator) |
+| Create fields and a permission set for them from chat | Customize Application, and Manage Profiles and Permission Sets. Salesforce's connector says a permission set also needs something your org may not include: if it is refused, Claude stops and says so |
+| Give access to a flow or an Apex class from chat | Manage Profiles and Permission Sets, or Modify All Data |
+| Give someone a permission set from chat | Assign Permission Sets |
 | Deploy from Claude Code (fields, flows, components, email templates, sites) | Modify Metadata Through Metadata API Functions and Customize Application, plus Author Apex for Apex and Manage Flow for flows. In practice, System Administrator in a sandbox or Developer Edition |
 | Set up a chat connector | System Administrator, to turn on the server and create the External Client App |
 

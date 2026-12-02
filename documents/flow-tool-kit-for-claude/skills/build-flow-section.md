@@ -49,7 +49,7 @@ It carries the recorded pitfalls: template inactive in tests, platform cache, Ba
 
 ## Where it runs
 
-Claude Code (it builds and deploys flows).
+claude.ai chat plans the flow and writes it out, screen by screen, for you to build in Flow Builder. Claude Code builds, deploys and checks it.
 
 ## Walkthrough demo
 

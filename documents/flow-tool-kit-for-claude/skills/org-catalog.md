@@ -8,6 +8,8 @@ Run it as `/flow-tool-kit:org-catalog`, or just describe what you want and Claud
 
 Reads every Form Component, every Form Template with its pages and sections, and the layers between them: which components are built from other components, and which sections repeat across templates. A Form Template is one whole form, end to end; what gets reused is the Form Components placed in it. The result is a reuse map of those components. It also holds the edition answer (free or paid) that ftk-start collects.
 
+Before any new field is planned, it looks for one that already means the same (standard, packaged or your own) and says which and why.
+
 Every component and section is reported with its shape, one of three ways Flow Tool Kit stores a form's questions:
 
 - **JSON on the section**: questions attached directly to one section, one form component inside a flow, or one dynamic form component on an Experience Cloud page. The default for a new section: the easiest to build and change, and it cannot conflict with a shared component. The trade-off: every edit is made in each place.
@@ -16,7 +18,7 @@ Every component and section is reported with its shape, one of three ways Flow T
 
 ## When it's used
 
-Always, first, before any design. ftk-start runs it every time. You can also ask it directly.
+Before any design, once per conversation. ftk-start runs it as soon as it knows what the form is for, never before its one question and never for a question that only asks advice. You can also ask it directly.
 
 ## What you say
 
@@ -32,7 +34,7 @@ The connected org.
 
 ## Outputs
 
-A catalog file: components with their shape, fields and layers, templates with their sections (each section's shape), repeated sections, existing mapped forms per object, and the edition answer. With no org connected it says so in one line instead of being silently empty. [form-design](form-design.md) refuses to start without a fresh catalog.
+A catalog file: components with their shape, fields and layers, templates with their sections (each section's shape), repeated sections, existing mapped forms per object, and the edition answer. Ask for one piece ("what do we already have for an address?") and it answers from that file: every component and built-in-place section that asks for it, copies grouped, with each one's shape, fields and where it is used. With no org connected it says so in one line instead of being silently empty. [form-design](form-design.md) refuses to start without a fresh catalog.
 
 ## How it connects
 
@@ -45,7 +47,7 @@ It is the step that stops duplicate building. Every section in the design is mar
 
 ## Where it runs
 
-Claude Code (reads metadata and records). In chat with a Salesforce connector it reads Form Template records only; chat without one says so in a line.
+Claude Code (reads metadata and records). In chat with a Salesforce connector it reads the components and Form Templates with queries, so where each is used covers those only; chat without one says so in a line.
 
 ## Walkthrough demo
 

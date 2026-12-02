@@ -12,13 +12,13 @@ This walkthrough follows one request from the first sentence to a form that save
 
 **You:** Riverbend Arts Fund has a grant application on FormAssembly. Move it to Flow Tool Kit. Here is the link.
 
-**Claude:** Happy to. Three questions I cannot find in the org. Is Riverbend on the free or the paid Flow Tool Kit edition? Who fills this in: the public, signed-in portal users or staff? And do you want a brand kit pulled from their website?
+**Claude:** Happy to. One question first, because it decides the whole design: should it look like your original, or be optimised for Flow Tool Kit? A. Look like your original (recommended) B. Optimised for Flow Tool Kit.
 
-**You:** Paid. The public applies, staff review. Yes to the brand kit.
+**You:** B. And pull a brand kit from their website.
 
-**Claude:** Noted. I will read the org first, then plan.
+**Claude:** Optimised, with a brand kit. I am assuming the paid edition, a public form and staff review; tell me if any is wrong. I will read the org first, then plan.
 
-*On screen: the three answers are stored with the org. Nothing has changed in the org yet.*
+*On screen: the answers are stored with the org. Nothing has changed in the org yet.*
 
 ## Scene 2. Look before building ([org-catalog](../skills/org-catalog.md))
 
@@ -42,7 +42,7 @@ This walkthrough follows one request from the first sentence to a form that save
 
 **You:** Logo 1, banner 4.
 
-**Claude:** Saved to the org: the colors and fonts in the Form Style defaults where blank, and the images filed in the Asset Library. Next time, I will offer to reuse this kit.
+**Claude:** Your "Riverbend Arts Fund brand kit" is in your Claude account, private to you until you share it. The logo and banner are in the org's Asset Library, and no other form changes. Next time, I will offer to reuse this kit.
 
 ## Scene 5. Design it ([form-design](../skills/form-design.md))
 
@@ -66,7 +66,7 @@ This walkthrough follows one request from the first sentence to a form that save
 
 ## Scene 8. The confirmation email ([build-email-templates](../skills/build-email-templates.md))
 
-**Claude:** I built the confirmation in the teal letterhead: a thank-you, the project title and requested amount merged in, what happens next and a contact. I also built the shared resume email for Save Progress. A test submission delivered both.
+**Claude:** I built the confirmation in the teal letterhead: a thank-you, the project title and requested amount merged in, what happens next and a contact. I also built the shared resume email for Save Progress. I asked before each change, and a test submission to a made-up example.org address delivered both.
 
 ## Scene 9. Where the answers land ([new-mapping-flow](../skills/new-mapping-flow.md))
 

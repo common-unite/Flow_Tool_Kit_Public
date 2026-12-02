@@ -22,11 +22,11 @@ After design-to-blocks, or whenever block JSON must reach an LWR site without pl
 
 ## Inputs
 
-page.json and site.json from design-to-blocks, the site, and the saved brand kit.
+page.json and site.json from design-to-blocks, the site, and the brand kit.
 
 ## Outputs
 
-The deployed bundle, a published site, and a report with a result per section at desktop and phone width, plus the guest check.
+The deployed bundle, a published site, and a report with a result per section at desktop (1440 px) and phone (390 px) width, plus the guest check. For an LWR site the report always gives the FlowToolKit LWR Support status and one reminder: Using an LWR site? Publish it again after every Flow Tool Kit upgrade so it picks up the latest package code from the LWR cache.
 
 ## How it connects
 
@@ -49,7 +49,7 @@ All names and data below are invented. Read the lines aloud as a video script: y
 
 **Claude:** Generating the site views from page.json and applying the forest green palette through the branding set. Deploying the bundle to your sandbox. Publishing the site now. The checks run headless against the live preview.
 
-**Claude:** Results: hero ok at 1280 and 390 wide; the Work Days Repeater shows 3 cards and says 'no results' correctly when filtered to a month with none; the HTML Editor safety notes render; the footer is on every page. As a guest, the page loads and the Work Day cards appear. One guest finding: Spots Left was blank because the guest cannot read that field, so I ran flow-access-fix and granted it.
+**Claude:** Results: hero ok at 1440 and 390 px wide; the Work Days Repeater shows 3 cards and says 'no results' correctly when filtered to a month with none; the HTML Editor safety notes render; the footer is on every page. As a guest, the page loads and the Work Day cards appear. One guest finding: Spots Left was blank because the guest cannot read that field, so I ran flow-access-fix and granted it.
 
 **Result.** A live, published page with a check report per section, and the guest able to see it.
 

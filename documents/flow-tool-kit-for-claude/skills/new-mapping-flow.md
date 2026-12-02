@@ -51,7 +51,7 @@ If you decline the extension in an NPSP or Nonprofit Cloud org, the skill builds
 
 | Field (label, API name) | What it does |
 |---|---|
-| Conversion Rule, `Conversion_Rule__c` | What each row becomes: Bypass (the default), Contact1, Contact2 (each with mailing or other address variants), Lead1, Lead2 or Case |
+| Conversion Rule, `Conversion_Rule__c` | What each row becomes (rows of people: Contact2, never Contact1): Bypass (the default), Contact1, Contact2 (each with mailing or other address variants), Lead1, Lead2 or Case |
 | Conversion Map Flow, `Conversion_Map_Flow__c` | The flow for this section's rows. It depends on Conversion Rule, so a new value must also be included under its rule in Field Dependencies |
 | FlowApiName (Related), `FlowApiName_Related__c` | Read-only: the flow the rows run. On Default it is the packaged default for the rule, not the template's own choice, so a repeater left on Default does not follow the template's custom Contact flow |
 
@@ -77,6 +77,7 @@ The built Form Template (or the formassembly-capture flow plan for a whole accou
 ## Outputs
 
 - Two decisions, each recommended with its reason and confirmed by you: override or new flow, and the packaged controller or a project controller.
+- How many of the form's fields reach the record ("10 of 23 fields reach the Contact") and which do not, even when a conversion rule is already there.
 - Each new flow cloned from the matching package template, built once and switched on per template or per Repeater or Table section through the Conversion Map Flow picklists, with the wiring checked (value equals the flow's API name, friendly label).
 - Hand-built Transform rows only where the mapping preference allows, with logs for each outcome and fault paths named `Fault_<Operation>`.
 - Prefill flows with their input and output contract.
@@ -94,7 +95,7 @@ Conversion is where Flow Tool Kit projects fail quietly: a mapping that saves bu
 
 ## Where it runs
 
-Claude Code (it deploys flows). In claude.ai chat it plans, drafts the flows and checks the wiring, then hands the deploy to Claude Code.
+claude.ai chat plans the flows, writes them out and checks the wiring, for you to build in Flow Builder. Claude Code deploys them.
 
 ## Walkthrough demo
 
@@ -108,14 +109,14 @@ All names and data below are invented. Read the lines aloud as a video script: y
 
 **Claude:** I cloned both from the package's Contact template. "(Form Submission) Convert | Process | Contact | Primary Contact" maps the parent's details and insurance. "(Form Submission) Convert | Process | Contact | Child Minor" maps only name, birthdate and the household link, so no health answers are stored on a child's Contact.
 
-**Claude:** Wiring. On Form Template I added a Conversion Map Flow (Contact1) value: value `Form_Submission_Convert_Process_Contact_Primary_Contact`, label "Primary Contact". On Form Template Page Section I added a Conversion Map Flow value: value `Form_Submission_Convert_Process_Contact_Child_Minor`, label "Child / Minor", included under the Contact1 rule in Field Dependencies. The wiring check passed: both values equal their flows' API names.
+**Claude:** Wiring. On Form Template I added a Conversion Map Flow (Contact1) value: value `Form_Submission_Convert_Process_Contact_Primary_Contact`, label "Primary Contact". On Form Template Page Section I added a Conversion Map Flow value: value `Form_Submission_Convert_Process_Contact_Child_Minor`, label "Child / Minor", included under the Contact2 rule in Field Dependencies. The wiring check passed: both values equal their flows' API names.
 
-**Claude:** Then the defaults. The Registration template's Conversion Map Flow (Contact1) is Primary Contact. Its Children repeater has Conversion Rule Contact1 and Conversion Map Flow Child / Minor. Left on Default, the children would have run the packaged Contact flow instead.
+**Claude:** Then the defaults. The Registration template's Conversion Map Flow (Contact1) is Primary Contact. Its Children repeater has Conversion Rule Contact2 and Conversion Map Flow Child / Minor. Left on Default, the children would have run the packaged Contact flow instead.
 
 **You:** Could I have typed "Child / Minor" as the value?
 
 **Claude:** That is the mistake the check catches: the package reads the value as the flow to run, so a label there stops the conversion. The label is only what you pick from the list.
 
-**Result.** Two flows in the org, two picklist values whose values match the flows exactly, the template and the repeater set, and a test submission that created the parent with full details and each child with only the minimum.
+**Result.** Two flows in the org, two picklist values whose values match the flows exactly, the template and the repeater set, and, once you submitted a test form yourself, a Contact for the parent with full details and each child with only the minimum.
 
 [Back to all skills](../README.md)

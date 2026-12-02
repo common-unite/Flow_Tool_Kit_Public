@@ -25,6 +25,7 @@ Automatically whenever that message appears near a flow; when build-flow-section
 - "The guest user cannot save progress on this form."
 - "Wire this new flow for portal users."
 - "Why can the public not see the events in this picker?"
+- "Give the form's permission set access to this flow."
 
 ## Inputs
 
@@ -32,7 +33,7 @@ The flow (or the Flow Section's flow name) and the running user (the site's gues
 
 ## Outputs
 
-The fixes applied, a deploy, a reload as the guest or portal user, and confirmation the message is gone, with a short list of what was changed and why.
+The fixes applied (from chat, or by a deploy from Claude Code), a reload as the guest or portal user, and confirmation the message is gone, with a short list of what was changed and why. The usual causes and what your org already rules out come first, with a check of the page as a logged-out visitor that changes nothing.
 
 ## How it connects
 
@@ -45,7 +46,7 @@ It is the most common Flow Tool Kit support question on sites. The fix is two sp
 
 ## Where it runs
 
-Claude Code (it deploys). In chat it can diagnose and give you the exact changes.
+claude.ai chat with a Salesforce connector finds the cause and makes two fixes, each after its own yes that names your org: access to a flow or an Apex class in the permission set chat made for that form (the question names the flow, the set and who has it), and giving that set to someone (the question names each person and what the set opens). Chat changes no set it did not make, a profile's and a package's among them, grants nothing that runs in system mode, and removes nothing. What is not from chat yet, such as anything for people who are not signed in, is in [What works in chat](../getting-started.md#what-works-in-chat): you do them in Setup with the steps Claude gives you, or Claude Code deploys them. Claude Code does everything, with a check as a logged-out visitor.
 
 ## Walkthrough demo
 

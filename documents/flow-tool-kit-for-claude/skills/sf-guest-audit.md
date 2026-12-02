@@ -45,7 +45,7 @@ From the interview, with defaults offered:
 - `findings.md`: the setup audit, each finding with its fix.
 - `guest-report.md`: one row per form or flow, what is exposed, how serious, and the first fix.
 
-Reports hold field names and the kind of each value, never the value, so they can go to the client. The raw captures stay in your project folder, out of version control.
+Reports hold field names and the kind of each value, never the value, so they can go to the client. The raw captures stay in your project folder, out of version control. A run with a failed query says incomplete instead of showing no findings, and a sensitive-sounding field with a default or empty value is LOW.
 
 ## Safety rules
 

@@ -563,6 +563,47 @@ flows:
                 options:
                     path: scripts/seed-phone-mask-none-1229.apex
                 ignore_failure: True
+            17.6:
+                task: deploy
+                description: Review Form Demo (#1381), a Form Component on Form Submission with display type Review, so the Form Builder list test (FormBuilderList_Test) has a Review form to find in the Select Form Component window
+                options:
+                    path: unpackaged/config/review-form-demo
+            17.61:
+                task: deploy
+                description: Record type override demo (#1382), the Vendor Contract object with record types Amendment and Contract, New and Edit overridden with formRecordActionOverride, and its permission set; the form in 17.7 names its fields, so the object goes first
+                options:
+                    path: unpackaged/config/demo-record-type-override/object
+                ignore_failure: True
+            17.62:
+                task: deploy
+                description: Record type override demo (#1382), the Vendor Contract (Record Type Demo) form, the object's Default Override Form with Record Type as a radio and one rule per record type
+                options:
+                    path: unpackaged/config/demo-record-type-override/form
+                ignore_failure: True
+            17.63:
+                task: execute_anon
+                description: Record type override demo (#1382), the Vendor Contract Demo permission set for the admin; its own transaction, since a new assignment's record types apply only from the next one
+                options:
+                    path: unpackaged/config/demo-record-type-override/assign-demo-permission-set.apex
+                ignore_failure: True
+            17.64:
+                task: execute_anon
+                description: Record type override demo (#1382), one Contract record, Harbor Linen Supply 2027
+                options:
+                    path: unpackaged/config/demo-record-type-override/seed.apex
+                ignore_failure: True
+            17.65:
+                task: execute_anon
+                description: Record type question on a Form Template (#1382), a one-page Visit Check-in template whose Form Submission section asks for the record type as a radio and shows a note only for Survey; the guest check is scripts/qa/record-type-question-1382.cjs
+                options:
+                    path: scripts/seed-record-type-question-1382.apex
+                ignore_failure: True
+            17.66:
+                task: execute_anon
+                description: Record type Included list on a Form Template (#1383), a one-page Survey Check-in template whose record type question includes only Survey (Default excluded in the Form Builder's Excluded / Included lists) and shows a note only for Survey; the guest check is scripts/qa/record-type-included-1383.cjs
+                options:
+                    path: scripts/seed-record-type-included-1383.apex
+                ignore_failure: True
             18:
                 task: activate_testing_sites
                 description: Testing Aura, Testing LWR and Testing CS Live with guest API access, their guests granted Form Flow User and the regression flows (never the System Mode guest save override), published (waits for each publish), and each home page opened as a guest; any failure fails the flow (#1211)

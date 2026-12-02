@@ -55,6 +55,7 @@ Form Flow User gives guests Read and Create on the form objects and access to th
 External users see no records by default. Create guest user sharing rules in **Setup → Sharing Settings**, in each object's **Sharing Rules** list, with **New** and the rule type **Guest user access, based on criteria**. Set each one to **Read Only**.
 
 - [ ] **Form Template**: criteria **IsActive equals True**. Without it the form does not load for guests.
+- [ ] **Form Component**, only if a section of your form points at a [Form Component](../form-configuration/form-components-system.md) record: criteria **Active equals True**. Without it that section is empty for guests, with no error.
 - [ ] **Form Submission**, only if your templates use a [Pre-fill Template](../form-template-framework/prefill-templates.md#who-can-read-the-pre-fill-template): criteria **Is Pre-fill Template equals True**. Key the rule on that checkbox, never on the record type. Without it the form opens without its default answers and shows a notice saying so.
 - [ ] Any other records the form shows or searches, for example Accounts in a [Record Picker](use-the-record-picker.md). Share only what the form needs, with criteria. A guest sharing rule makes those records visible to anyone on the internet.
 

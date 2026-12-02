@@ -6,11 +6,13 @@ These are the skills we use ourselves. As the makers of Flow Tool Kit, we curate
 
 No hand-built flows. No need to know how to build them. No hours spent wiring long components. Claude and Flow Tool Kit do the building, and you deliver.
 
+By Common-Unite. **Support:** ask in our Slack community first, [https://common-unite.my.site.com/slack](https://common-unite.my.site.com/slack), or email support@common-unite.com.
+
 ## What it does
 
 - Reads any form: FormAssembly, a PDF, a Word document, a web page, Google or Microsoft Forms, a photo of a paper form, a spreadsheet of questions, or a plain description.
-- Asks only what the form didn't say, in one short round, with a sensible default for each.
-- Designs it in the Flow Tool Kit design system, then builds the Form Template, its components, sections and emails. It prototypes as records straight from chat, and turns the result into metadata when it's final.
+- Drafts first: a sensible default for whatever the form didn't say, listed under the draft for you to change. Only what stops the build is asked.
+- Designs it in the Flow Tool Kit design system, then builds the Form Template, its components, sections and emails. Chat puts it in your org once you say yes, one record at a time, and reads every one back; Claude Code can turn it into metadata when it's final.
 - Builds the flows that save each submission to the right records, and the ones that prefill a form from them.
 - Opens forms safely to guests, portal users and staff, and checks what an anonymous visitor's browser actually receives.
 - Builds Experience Cloud pages, simple site forms and record displays.
@@ -41,9 +43,9 @@ Start with the [end-to-end walkthrough](walkthroughs/end-to-end.md) to watch a w
 | [`org-catalog`](skills/org-catalog.md) | Maps the org's existing Flow Tool Kit components and templates so nothing is rebuilt by accident. |
 | [`form-migrate`](skills/form-migrate.md) | Reads an existing form and records exactly what it asks, does and where its answers go. |
 | [`formassembly-capture`](skills/formassembly-capture.md) | Archives and reads a whole FormAssembly account at once, connectors included. |
-| [`brand-kit`](skills/brand-kit.md) | Optional: pulls an organization's colors, fonts, images and voice from its website, saved in the org for reuse. |
+| [`brand-kit`](skills/brand-kit.md) | Optional: pulls an organization's colors, fonts, images and voice from its website, kept as an artifact in your Claude account for reuse. |
 | [`form-design`](skills/form-design.md) | Turns what a form asks into a build-ready design: plan.json plus a review canvas. |
-| [`build-template`](skills/build-template.md) | Builds the approved design as a working draft Form Template: as records for fast prototyping from chat, or as metadata through Claude Code. |
+| [`build-template`](skills/build-template.md) | Builds the approved design as a working draft Form Template: as records, from chat or Claude Code, after you say yes, or as metadata through Claude Code. |
 | [`convert-to-metadata`](skills/convert-to-metadata.md) | Turns an approved records-mode prototype into metadata: converts only the components and JSON sections it created. |
 | [`repeating-data`](skills/repeating-data.md) | Listens to the outcome and decides Repeater or Table, then hands off. |
 | [`build-repeater`](skills/build-repeater.md) | Builds a Repeater page section or repeating flow screen component. |
@@ -135,14 +137,14 @@ The kits are built for previews: minified, with only the files the canvases, rev
 
 **Your own copy in claude.ai.** The canvases draw with your own copy of each design system, a Design System artifact in your claude.ai account. The first time a request needs one, ftk-start installs it from the plugin's files and saves its link in your project's `flow-tool-kit.json`. To do it up front, ask Claude: "Install the Flow Tool Kit design systems." On Team and Enterprise, each person installs their own copy into their own account; an Owner syncing the plugin for the organization does not install the design systems for anyone. form-design and design-to-blocks read the bundled kits directly for the review page and the render checks, so those work before your copy is installed; the canvases also need Design on your claude.ai account (see the requirement above).
 
-**Check what you have:** ask Claude to "check my Flow Tool Kit design systems". ftk-start runs its status check and prints one line per kit, for example:
+**Check what you have:** to check your own copy, ask Claude to "check my Flow Tool Kit design systems". When the session can't see your claude.ai artifacts and no link to your copy is saved, Claude asks you for the link instead of a report. To check the files the plugin ships, ask "Which Flow Tool Kit design systems does this plugin ship, and are their files intact?" ftk-start's status check prints one line per kit, for example:
 
 ```text
-ftk-forms: plugin ships 2.2.0; bundled kit ok; design system installed 2.1.0, plugin ships 2.2.0: offer to install the new version
-site-blocks: plugin ships 2.1.0; bundled kit ok; design system not installed
+ftk-forms: plugin ships 2.2.2; bundled kit ok; design system installed 2.2.0, plugin ships 2.2.2: offer to install the new version
+site-blocks: plugin ships 2.2.2; bundled kit ok; design system not installed
 ```
 
-A kit's version is the plugin release in which that kit last changed, so a kit can carry an earlier number than the plugin: in 2.2.0, Forms is 2.2.0 and Site Blocks is still 2.1.0.
+A kit's version is the plugin release in which that kit last changed, so a kit can carry an earlier number than the plugin. In 2.2.2 both kits changed, so Forms and Site Blocks are both 2.2.2; in 2.2.1 Forms was 2.2.0 and Site Blocks 2.1.0.
 
 - **bundled kit damaged:** the plugin's own files do not match their checksum. Update or reinstall the plugin.
 - **design system not installed:** no design system link is saved in `flow-tool-kit.json` yet. ftk-start installs it when a request needs it.
@@ -177,13 +179,13 @@ Cloud sessions cannot run `/plugin`, and they do not load plugins enabled only i
    npm install -g @salesforce/cli || true
    ```
 
-3. **Sign in to your org from an environment variable.** A cloud session has no browser for the usual Salesforce login. On a computer where you are already signed in, run `sf org display --target-org <org-alias> --verbose --json` and copy its `sfdxAuthUrl`. Put it in the environment's **Environment variables** as `SFDX_AUTH_URL=<the URL>`, then ask Claude to run:
+3. **Sign in to your org from an environment variable.** A cloud session has no browser for the usual Salesforce login. In your own terminal, on a computer where you are already signed in, run (yourself, never through Claude) `sf org display --target-org <org-alias> --verbose --json` and copy its `sfdxAuthUrl`. Put it in the environment's **Environment variables** as `SFDX_AUTH_URL=<the URL>`, then ask Claude to run:
 
    ```bash
    echo "$SFDX_AUTH_URL" | sf org login sfdx-url --sfdx-url-stdin --alias <org-alias> --set-default
    ```
 
-   Anyone who uses an environment can read its variables, so keep this in your own environment, never a shared one, never paste it into the chat or a project file, and sign in again when it is revoked.
+   Anyone who uses an environment can read its variables, so keep this in your own environment, never a shared one, never paste it into a conversation or a project file, and sign in again when it is revoked. Claude never asks for it: [no skill asks for a login](getting-started.md#never-paste-a-login).
 
 ## Update
 
@@ -238,33 +240,33 @@ The kits update with the plugin. When a release changes a kit, ftk-start's statu
 
 ## Where each skill runs
 
-Claude Code (local or web) can do everything. claude.ai chat can read, plan and design, and can write records through a Salesforce connector, but metadata deploys, flows and Apex need Claude Code. Chat skips hooks, agents and local tools. No skill needs a page served from your own computer or a particular operating system; review files live in your project, with an optional claude.ai artifact where available, and browser checks run headless.
+claude.ai chat does everything up to a finished form through your Salesforce connector, in any org, each change after your own yes that names it: the form, its fields, the access to them and its email templates. A deploy needs Claude Code (local or web), which does everything. What is not from chat yet is listed once, in [What works in chat](getting-started.md#what-works-in-chat). Chat skips hooks, agents and local tools. No skill needs a page served from your own computer or a particular operating system; review files live in your project, with an optional claude.ai artifact where available, and browser checks run headless.
 
 | Skill | Runs in |
 | :- | :- |
 | [`ftk-start`](skills/ftk-start.md) | Claude Code (local or web) and claude.ai chat. It plans and asks; the skills it calls say where they run. |
-| [`org-catalog`](skills/org-catalog.md) | Claude Code (reads metadata and records). In chat with a Salesforce connector it reads Form Template records only; chat without one says so in a line. |
-| [`form-migrate`](skills/form-migrate.md) | Claude Code and claude.ai chat. Plain Python, nothing to install; PDF forms need poppler (one install line). In chat, Claude extracts what the source will give it. |
-| [`formassembly-capture`](skills/formassembly-capture.md) | Claude Code, local or web (add *.formassembly.com and *.tfaforms.com to the web environment's allowed domains). Default needs no browser. |
-| [`brand-kit`](skills/brand-kit.md) | Claude Code and claude.ai chat. The site crawl is plain Python with no browser. |
+| [`org-catalog`](skills/org-catalog.md) | Claude Code (reads metadata and records). In chat with a Salesforce connector it reads the components and Form Templates with queries, so where each is used covers those only; chat without one says so first, with what it can still do. |
+| [`form-migrate`](skills/form-migrate.md) | Claude Code and claude.ai chat. Plain Python, nothing to install; PDF forms need poppler (one install line). In chat, a form link cannot be read, whatever the builder (FormAssembly, Google Forms, Microsoft Forms and the rest): save the page (Save Page As, Web Page HTML only) and attach it, or paste a copy of its questions. Claude Code reads a public link itself. |
+| [`formassembly-capture`](skills/formassembly-capture.md) | Claude Code, local or web (add *.formassembly.com and *.tfaforms.com to the web environment's allowed domains). Default needs no browser. In claude.ai chat Claude says so and reads one saved form at a time instead. |
+| [`brand-kit`](skills/brand-kit.md) | Claude Code and claude.ai chat. The kit is an artifact in the Claude organization you are logged in to; Claude Code reads it only in that same one. Cowork: not tried. |
 | [`form-design`](skills/form-design.md) | Claude Code and claude.ai chat. The review canvas needs a claude.ai account with Design and the [FlowToolKit Forms design system](#the-design-systems); without them, plan.json alone still drives the build. |
-| [`build-template`](skills/build-template.md) | Records mode: claude.ai chat with a Salesforce connector, or Claude Code. A draft that needs new fields builds in Claude Code: chat hands it over before writing anything. Metadata mode: Claude Code. |
-| [`convert-to-metadata`](skills/convert-to-metadata.md) | The dry run in chat with a Salesforce connector or in Claude Code; writing and deploying the metadata needs Claude Code. |
+| [`build-template`](skills/build-template.md) | Records mode: claude.ai chat with a Salesforce connector, or Claude Code. Every question has a field before the form is created: chat asks where the answer goes. Metadata mode: Claude Code. |
+| [`convert-to-metadata`](skills/convert-to-metadata.md) | The dry run, which changes nothing: claude.ai chat with a Salesforce connector, or Claude Code; writing and deploying the metadata needs Claude Code. |
 | [`repeating-data`](skills/repeating-data.md) | Claude Code (local or web) and claude.ai chat. It writes a spec; the build skills it hands to say where they run. |
-| [`build-repeater`](skills/build-repeater.md) | Claude Code (local or web) for everything. claude.ai chat writes and checks the spec, and with a Salesforce connector updates an existing section record. |
-| [`build-table`](skills/build-table.md) | Claude Code (local or web) for everything. claude.ai chat writes and checks the spec, and with a Salesforce connector updates an existing section record. |
-| [`consolidate-sections`](skills/consolidate-sections.md) | claude.ai chat with a Salesforce connector, or Claude Code (which adds a shared component as metadata). |
-| [`build-form-component`](skills/build-form-component.md) | Claude Code (all three shapes; a metadata component needs it to deploy) and claude.ai chat (record components and JSON; when you ask for metadata in chat, Claude asks whether to build a record component now or wait for Claude Code). |
+| [`build-repeater`](skills/build-repeater.md) | claude.ai chat writes and checks the spec and, with a Salesforce connector, puts it on the form's section after a yes. A flow that carries it is yours to build, or Claude Code's. Claude Code (local or web) also deploys. |
+| [`build-table`](skills/build-table.md) | claude.ai chat writes and checks the spec and, with a Salesforce connector, puts it on the form's section after a yes. A flow that carries it is yours to build, or Claude Code's. Claude Code (local or web) also deploys. |
+| [`consolidate-sections`](skills/consolidate-sections.md) | claude.ai chat with a Salesforce connector finds and shows what repeats and points the sections at the shared component, each after a yes; you bring the new component in through Import, and the cleanup is yours or Claude Code's. Claude Code does it all, as records or metadata. |
+| [`build-form-component`](skills/build-form-component.md) | claude.ai chat writes and checks the component, puts it on the form's section after a yes, and reuses the components your org has; a new reusable one goes in through Form Builder's Import. Claude Code does all three shapes and deploys a metadata component. |
 | [`pull-form`](skills/pull-form.md) | Claude Code (it writes files and runs the sf CLI). |
 | [`field-audit`](skills/field-audit.md) | Claude Code, or claude.ai chat with a Salesforce connector that can run queries. |
-| [`new-mapping-flow`](skills/new-mapping-flow.md) | Claude Code (it deploys flows). |
-| [`flow-access-fix`](skills/flow-access-fix.md) | Claude Code (it deploys). In chat it can diagnose and give you the exact changes. |
+| [`new-mapping-flow`](skills/new-mapping-flow.md) | claude.ai chat plans the flow and writes it out, for you to build in Flow Builder. Claude Code deploys it. |
+| [`flow-access-fix`](skills/flow-access-fix.md) | claude.ai chat with a Salesforce connector finds the cause and, each after its own yes, gives access to a flow or class, and gives someone the set, in the permission set chat made for the form. The rest is Setup, with the steps, or a deploy from Claude Code. |
 | [`new-invocable`](skills/new-invocable.md) | Claude Code. |
-| [`build-flow-section`](skills/build-flow-section.md) | Claude Code (it builds and deploys flows). |
+| [`build-flow-section`](skills/build-flow-section.md) | claude.ai chat plans the flow and writes it out, for you to build in Flow Builder. Claude Code builds, deploys and checks it. |
 | [`build-custom-lwc`](skills/build-custom-lwc.md) | Claude Code. |
 | [`design-to-blocks`](skills/design-to-blocks.md) | Claude Code and claude.ai chat. The review canvas needs a claude.ai account with Design and the [FlowToolKit Site Blocks design system](#the-design-systems). |
 | [`build-site-pages`](skills/build-site-pages.md) | Claude Code. It deploys and runs headless browser checks, so it works in the web environment too. |
 | [`sf-guest-audit`](skills/sf-guest-audit.md) | Claude Code. |
 | [`new-record-page-form`](skills/new-record-page-form.md) | Claude Code. In claude.ai chat it gives the click-by-click setup. |
-| [`build-email-templates`](skills/build-email-templates.md) | Claude Code. |
+| [`build-email-templates`](skills/build-email-templates.md) | claude.ai chat writes and previews every email and, with a Salesforce connector, creates the template and names it on the form, each after its own yes; you turn sending on, and there is no test email. Claude Code does it all, with the test. |
 | `ftk-design-system` | Everywhere the plugin is installed. Nothing to run: form-design, design-to-blocks and ftk-start read it. |

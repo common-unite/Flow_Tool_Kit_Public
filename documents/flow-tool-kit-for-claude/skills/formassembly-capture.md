@@ -22,7 +22,7 @@ You say 'we are leaving FormAssembly, convert the whole account', or you want an
 
 ## Inputs
 
-By default, an export file or your FormAssembly API key (read from your environment, never written to a file). Then Claude asks: 'Do you also want to review the Salesforce connectors (prefill and post)? That needs Chrome access so Claude Code can log in to FormAssembly as you.' Only on a yes does it open a browser, and you sign in yourself; Claude never types your password.
+By default, an export file or your FormAssembly API key (read from your environment, never written to a file and never pasted into the conversation). Then Claude asks: 'Do you also want to review the Salesforce connectors (prefill and post)? That needs Chrome access so Claude Code can log in to FormAssembly as you.' Only on a yes does it open a browser, and you sign in yourself; Claude never types your password.
 
 ## Outputs
 
@@ -44,7 +44,7 @@ A whole account in one pass instead of form by form. The flow plan is the part t
 
 ## Where it runs
 
-Claude Code, local or web (add *.formassembly.com and *.tfaforms.com to the web environment's allowed domains). Default needs no browser.
+Claude Code, local or web (add *.formassembly.com and *.tfaforms.com to the web environment's allowed domains). Default needs no browser. In claude.ai chat Claude says the capture runs in Claude Code, asks for no token, and offers to read one saved form at a time.
 
 ## Walkthrough demo
 

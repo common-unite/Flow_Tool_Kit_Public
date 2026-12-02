@@ -28,12 +28,12 @@ The form's plan (fields, program, form type), optionally the brand kit for the l
 
 - A confirmation template per form, with a subject and body written for that form: a thank-you, what was received (key answers as merge fields), what happens next, and a contact. At least two paragraphs, a next step and a contact. When the form should look like its original, the email says only what is known: thanks, what was received and who to ask, with no promise the source or the organization does not make.
 - One shared resume-link template with the resume button wired.
-- Both deployed, set on the Form Template's confirmation and resume fields, and proven with a test submission whose email is read back from the org. The test recipient is always a fake `example.org` address, never a real mailbox.
+- Each change asked on its own, with "list it as a follow-up" as a choice: the deploy, the Form Template's email fields, a test submission, and deleting that test. A test goes to a fake example.org address, never a real mailbox, and is read back from the org.
 
 ## How it connects
 
 - **Calls:** Nothing.
-- **Called by:** [build-template](build-template.md); [form-design](form-design.md) draws the emails first. Reads the saved [brand-kit](brand-kit.md).
+- **Called by:** [build-template](build-template.md); [form-design](form-design.md) draws the emails first. Reads the [brand-kit](brand-kit.md).
 
 ## Why it's valuable
 
@@ -41,7 +41,7 @@ Every real form needs a confirmation, and merge syntax and deploy order are easy
 
 ## Where it runs
 
-Claude Code.
+claude.ai chat writes the emails and shows you the preview. With a Salesforce connector it creates each email template and names it on the form: two questions, each naming your org. It never turns sending on: it tells you what to turn on, on the Form Template, when you are ready. A name your org already uses is never made twice, and every value is read back and compared. Two limits, which Claude says each time: it cannot check the Default Workflow User or Deliverability, so check them in Setup; and the answers filled into the email are not shown, because no test email is sent from chat. A staff notification and the answers PDF's user are a deploy, from Claude Code. Claude Code does everything: the deploy, the staff notification, the answers PDF's user, and the test.
 
 ## Walkthrough demo
 
@@ -49,9 +49,9 @@ All names and data below are invented. Read the lines aloud as a video script: y
 
 **You:** Add the confirmation email for the Riverbend Arts Fund grant application.
 
-**Claude:** I used the saved brand kit for the letterhead: the teal button and the logo. Subject: 'We received your Riverbend grant application'. Body: a thank-you with their name, a line with the project title and amount they requested, what happens next (a program officer will reply within 10 business days) and a contact. I also made the shared resume email for people who save and come back.
+**Claude:** I used your brand kit for the letterhead: the teal button and the logo. Subject: 'We received your Riverbend grant application'. Body: a thank-you with their name, a line with the project title and amount they requested, what happens next (a program officer will reply within 10 business days) and a contact. I also made the shared resume email for people who save and come back.
 
-**Claude:** Deployed both, set them on the template, and created a test application for a fake recipient at example.org, so nothing reaches a real inbox. I read the sent email back from the org: the name, project title and amount merged in, and the logo is in place. I removed the test records. To see it in your own inbox, submit the form once yourself.
+**Claude:** I asked before each change and you said yes, so I deployed both, set them on the template, and created a test application for a fake recipient at example.org, so nothing reaches a real inbox. I read the sent email back from the org: the name, project title and amount merged in, and the logo is in place. I removed the test records. To see it in your own inbox, submit the form once yourself.
 
 **Result.** A confirmation and a resume email, attached to the form and proven by a test send.
 

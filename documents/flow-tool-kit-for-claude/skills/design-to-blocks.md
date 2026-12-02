@@ -26,16 +26,16 @@ When a client needs a site page, landing page or portal designed, or when an out
 
 ## Inputs
 
-The organization, its pages and their audiences, the brand picks (or the saved brand kit), the objects and filters for any repeater, which pages are record pages, and who approves copy.
+The organization, its pages and their audiences, the brand picks (or the brand kit), the objects and filters for any repeater, which pages are record pages, and who approves copy.
 
 ## Outputs
 
-page.json per page plus site.json, and a review canvas with one artboard per page at desktop and phone width. A change goes into the JSON and only the affected artboards are redrawn, so what is approved is what is built.
+page.json per page plus site.json, and a review canvas with one artboard per page at desktop and phone width, drawn as your site's own type (LWR or Aura). In Claude Code every artboard is also measured at its real width, 390 px on the phone, and anything past the edge, cut off, side by side on a phone or not drawn is named and fixed first. A change goes into the JSON and only the affected artboards are redrawn, so what is approved is what is built.
 
 ## How it connects
 
 - **Calls:** Hands page.json to [build-site-pages](build-site-pages.md).
-- **Called by:** [ftk-start](ftk-start.md). Reads the saved [brand-kit](brand-kit.md).
+- **Called by:** [ftk-start](ftk-start.md). Reads the [brand-kit](brand-kit.md).
 
 ## Why it's valuable
 
@@ -51,7 +51,7 @@ All names and data below are invented. Read the lines aloud as a video script: y
 
 **You:** Willow Creek Land Trust wants a home page for their trail volunteer program, with a hero, three upcoming work days from the org, and a sign-up button.
 
-**Claude:** I used their saved brand kit: forest green and a rounded sans font. Plan: a hero with the trail photo and a Sign up button; a Repeater of upcoming Work Days showing date, trail and spots left, pulled from the Work Day object; a short rich section using the HTML Editor for the safety notes; a footer. Which Work Days should the Repeater show, and filtered how?
+**Claude:** I used their brand kit: forest green and a rounded sans font. Plan: a hero with the trail photo and a Sign up button; a Repeater of upcoming Work Days showing date, trail and spots left, pulled from the Work Day object; a short rich section using the HTML Editor for the safety notes; a footer. Which Work Days should the Repeater show, and filtered how?
 
 **You:** Open ones in the next 60 days, sorted by date.
 

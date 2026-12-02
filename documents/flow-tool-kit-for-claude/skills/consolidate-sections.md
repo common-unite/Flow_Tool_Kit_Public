@@ -42,7 +42,7 @@ One shared component means one change reaches every form that asks those questio
 
 ## Where it runs
 
-claude.ai chat with a Salesforce connector does it all in records mode. Claude Code adds a shared component built as metadata. Chat without a connector cannot read the templates, and says so.
+claude.ai chat with a Salesforce connector finds what repeats, shows you every difference and points the sections at the shared component, each after a yes that names your org. You bring the new component in through Form Builder's Import, and removing the old JSON afterwards is yours or Claude Code's, since chat deletes nothing. Claude Code does it all, as records or as metadata. Chat without a connector cannot read the templates, and says so.
 
 ## Walkthrough demo
 
