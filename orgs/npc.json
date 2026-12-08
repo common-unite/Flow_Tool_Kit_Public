@@ -33,8 +33,6 @@
     "PlatformCache",
     "ProgramManagement",
     "ProviderFreePlatformCache",
-    "PublicSector",
-    "PublicSectorAccess",
     "StateAndCountryPicklist"
   ],
   "settings": {

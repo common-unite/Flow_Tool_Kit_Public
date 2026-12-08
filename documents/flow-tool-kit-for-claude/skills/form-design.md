@@ -26,13 +26,14 @@ After the source is read (and the optional brand kit), or directly: design this 
 
 ## Inputs
 
-The form-migrate description (or the brief), the org catalog, the optional brand kit (read from your Claude account), and Flow Tool Kit's form-type rules.
+The form-migrate description (or the brief), the org catalog, the optional brand kit (read from your Claude account; when you name no brand, it looks there, names the kit it finds and asks whether to use it, with none, the brand is asked before the drawing and a website you gave is the kit's starting point, and a form with no kit has the plugin's own look, which it says), and Flow Tool Kit's form-type rules.
 
 ## Outputs
 
 - plan.json: pages, sections, components, every field with its control, width, copy and Salesforce field. Every section is marked reuse, extend or new, and every new or extended component records its shape (metadata component, record component or JSON), which Claude recommended with the reason. Every assumption it took for something the source did not say is recorded in it and listed under the draft, so the review can change it.
 - The review canvas.
 - The confirmation and resume emails, drawn on the canvas.
+- In claude.ai chat, the canvas also carries plan.json and a copy of your org's settings (its name, edition, audiences, brand kit link and platforms; never its alias or connector name). A chat ends with the canvas link, not a list of files: to pick the form up in a new chat, paste the link and say what you want. Ask whenever you want the files themselves.
 Sections that need a Flow Section or custom LWC are marked for [build-flow-section](build-flow-section.md) or [build-custom-lwc](build-custom-lwc.md).
 
 ## How it connects
@@ -46,7 +47,7 @@ It carries house design rules you could not guess: the form-type rules table (he
 
 ## Where it runs
 
-Claude Code and claude.ai chat. The review canvas needs a claude.ai account with Design; without it, plan.json alone still drives the build.
+Claude Code and claude.ai chat. The review canvas needs a claude.ai account with Design; without it, plan.json alone still drives the build. Each drawing says how large the canvas is and the zoom it opens at; if a canvas opens too small to see (1%, a speck), Claude reads it back and names the board or note that caused it, or says the places are not the cause.
 
 ## Walkthrough demo
 

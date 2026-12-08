@@ -19,6 +19,14 @@ This video adds a Hero section above a form on an LWR site, tries another design
 
 {% embed url="https://vimeo.com/1242892294" %}
 
+## Show a block to some people only
+
+A block's **Visibility** pane shows or hides it with a rule on the page's record, the device or the person viewing.
+
+* For site visitors who are not signed in, use **User.IsGuest**, or **User.Profile** or **User.Role** equals **Guest**: a site visitor's Profile and Role both read as Guest. Use the word Guest, not the site's guest user profile name.
+* For signed-in users, use **User.Profile** or **User.Role** with the real profile or role name.
+* To target people by profile, permission or user field across a whole site, Experience Cloud's own audiences and component visibility rules may suit better. Experience Builder sets them per component, and they are kept in the site rather than in the block.
+
 ## Brand every block from the Theme panel
 
 Set your site's colors and fonts in Experience Builder's **Theme** panel and every design block follows. The blocks read the values the site publishes as styling hooks, on Aura and LWR sites alike:

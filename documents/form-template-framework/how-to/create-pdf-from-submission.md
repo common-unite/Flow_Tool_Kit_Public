@@ -65,7 +65,9 @@ For custom PDF workflows, use the PDF Generation invocable action in any Flow:
 
 * **Branding**: customize the PDF header with your organization's logo and colors
 * **Distribution**: combine with [Email Notifications](set-up-email-notifications.md) to automatically email the PDF to the submitter or an internal team
+* **What prints**: each answer prints the way the form showed it. Long text keeps its line breaks, a choice question prints the option label the respondent chose (several choices, one per line; option descriptions do not print), and a field's prepend and append text print around its answer (not beside a blank one). Formatting in option labels and in prepend and append text prints as plain words. Answers always print as typed, never as formatting
 * **Archival**: PDFs provide a point-in-time snapshot of the submission data, even if the original records are later modified
+* **Likert matrices**: the full PDF draws each matrix as a table with the scale as columns and the chosen answers marked; the Simple PDF prints each question with its answer's scale label (see [Likert Matrix Sections](../../form-configuration/likert-matrix-sections.md#in-the-pdfs))
 
 ## Related Pages
 

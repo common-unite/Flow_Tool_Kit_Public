@@ -12,7 +12,7 @@ It also settles the few things only you can answer, once per organization. It do
 
 - Is this org on the **free** or the **paid** Flow Tool Kit edition? This decides whether forms are built on the source object (Contact, Account and so on) with Form Builder field mapping, or directly on Form Submission. The answer is stored with the org catalog and every skill reads it.
 - Which **audiences** will use the form: guest (public site), portal (signed-in site users) or internal staff? Access fixes are built per audience.
-- Do you want a **brand kit** (colors, fonts and voice pulled from the organization's website)? It is optional. If you already have one in your Claude account, it offers to reuse it, and asks which when there are several.
+- Do you want a **brand kit** (colors, fonts and voice pulled from the organization's website)? It is optional. If you already have one in your Claude account, it names it and asks whether this form should use it, and asks which when there are several. With none, it always asks: a website you gave is the kit's starting point, and otherwise it offers to make one from your website (recommended) or go on without one (your original's look, else the default). After an open request's one question, it asks this in the next reply, before drawing.
 
 If the request is open and comes with no form ("can we build a new form template?"), it asks one plain question about how the form will be used, best guess first, before it reads the org. Once you answer, it reads the org, states a short plan and starts. A request for advice ("should this be a repeater or a table?") is answered first, with no org read and no questions before the answer.
 

@@ -1,0 +1,267 @@
+{
+  "campaign": null,
+  "components": {
+    "AboutYou": {
+      "*__Active__c": true,
+      "*__Form_Object__r": {
+        "QualifiedApiName": "*__Form_Submission"
+      },
+      "*__ObjectApiName__c": "*__Form_Submission__c",
+      "*__VersionId__c": "T39_AboutYou_v0",
+      "*__Version__c": 0,
+      "*__sections__r": [
+        {
+          "*__fields__r": [
+            {
+              "*__customLabel__c": "Your age range",
+              "*__fieldName__c": "*__Age_Range__c",
+              "*__position__c": 1,
+              "QualifiedApiName": "T39_AboutYou_q1"
+            },
+            {
+              "*__customLabel__c": "How did you hear about us?",
+              "*__fieldName__c": "*__How_Did_You_Hear__c",
+              "*__position__c": 2,
+              "QualifiedApiName": "T39_AboutYou_q2"
+            }
+          ],
+          "*__position__c": 1,
+          "*__sectionType__c": "inputSection",
+          "QualifiedApiName": "T39_AboutYou_main"
+        }
+      ],
+      "*__type__c": "form",
+      "Label": "A little about you",
+      "QualifiedApiName": "T39_AboutYou"
+    },
+    "ContactPrefe": {
+      "*__Active__c": true,
+      "*__Form_Object__r": {
+        "QualifiedApiName": "*__Form_Submission"
+      },
+      "*__ObjectApiName__c": "*__Form_Submission__c",
+      "*__VersionId__c": "T39_ContactPrefe_v0",
+      "*__Version__c": 0,
+      "*__sections__r": [
+        {
+          "*__fields__r": [
+            {
+              "*__customLabel__c": "How would you like us to reach you?",
+              "*__fieldName__c": "*__Preferred_Contact_Method__c",
+              "*__position__c": 1,
+              "QualifiedApiName": "T39_ContactPrefe_q1"
+            },
+            {
+              "*__customLabel__c": "When is the best time to reach you?",
+              "*__fieldName__c": "*__Best_Time_To_Contact__c",
+              "*__position__c": 2,
+              "QualifiedApiName": "T39_ContactPrefe_q2"
+            },
+            {
+              "*__booleanType__c": "checkbox",
+              "*__customLabel__c": "Send me news and updates about your work",
+              "*__fieldName__c": "*__Newsletter_Opt_In__c",
+              "*__position__c": 3,
+              "QualifiedApiName": "T39_ContactPrefe_q3"
+            }
+          ],
+          "*__position__c": 1,
+          "*__sectionType__c": "inputSection",
+          "QualifiedApiName": "T39_ContactPrefe_main"
+        }
+      ],
+      "*__type__c": "form",
+      "Label": "Staying in touch",
+      "QualifiedApiName": "T39_ContactPrefe"
+    },
+    "Section1": {
+      "*__Active__c": true,
+      "*__Form_Object__r": {
+        "QualifiedApiName": "*__Form_Submission"
+      },
+      "*__ObjectApiName__c": "*__Form_Submission__c",
+      "*__VersionId__c": "T39_Section1_v0",
+      "*__Version__c": 0,
+      "*__sections__r": [
+        {
+          "*__fields__r": [
+            {
+              "*__customLabel__c": "Membership option of interest",
+              "*__fieldName__c": "*__Text_Question_1__c",
+              "*__position__c": 1,
+              "*__required__c": true,
+              "QualifiedApiName": "T39_Section1_q1"
+            },
+            {
+              "*__customLabel__c": "What brings you to our community?",
+              "*__fieldName__c": "*__Long_Text_Question_1__c",
+              "*__position__c": 2,
+              "QualifiedApiName": "T39_Section1_q2"
+            },
+            {
+              "*__customLabel__c": "Activities or benefits that interest you",
+              "*__fieldName__c": "*__Text_Question_2__c",
+              "*__position__c": 3,
+              "QualifiedApiName": "T39_Section1_q3"
+            }
+          ],
+          "*__position__c": 1,
+          "*__sectionType__c": "inputSection",
+          "QualifiedApiName": "T39_Section1_main"
+        }
+      ],
+      "*__type__c": "form",
+      "Label": "Your membership",
+      "QualifiedApiName": "T39_Section1"
+    }
+  },
+  "id": "T39",
+  "notes": [
+    "Creates an active template that is ready to share. Read the questions, the confirmation message and the offline message, and make them yours before you send the link.",
+    "The confirmation email is the package's built-in email with this template's wording: edit the wording in the form's settings, or choose your own email template on the Automated Emails tab."
+  ],
+  "packaged": {
+    "PrimaryConta": "form:Primary_Contact_Default"
+  },
+  "schemaVersion": 2,
+  "template": {
+    "formTemplate": {
+      "*__Button_Alignment__c": "spread",
+      "*__Buttons_Position__c": "Footer",
+      "*__Confirmation_Page_Label__c": "Thank you",
+      "*__Confirmation_Page_Message__c": "<p>Welcome. Your membership application has been received.</p><p><br></p><p>We will confirm your membership by email and send your welcome information.</p><p><br></p><p>We are glad to have you with us.</p>",
+      "*__Conversion_Rules__c": "Contact1",
+      "*__Conversion_Type__c": "Contact(s)",
+      "*__Email_Template_Body_Confirmation__c": "<p>Welcome. Your membership application has been received.</p><p><br></p><p>We will confirm your membership by email and send your welcome information.</p><p><br></p><p>We are glad to have you with us.</p>",
+      "*__Form_Template_Subtitle__c": "Become a member.",
+      "*__Offline_Message__c": "<p><strong>Individual Membership Application is not open right now.</strong></p><p><br></p><p>Thank you for your interest. We are not accepting applications at the moment.</p><p><br></p><p><strong>Opens:</strong> {{$datetime.$Template.*__Start_Date__c}}</p><p><strong>Closes:</strong> {{$datetime.$Template.*__Close_Date__c}}</p><p><br></p><p>If you have a question in the meantime, please contact our team and we will be glad to help.</p>",
+      "*__Prefill_Template__r": {
+        "*__Campaign_Member_Status__c": "Responded",
+        "RecordType": {
+          "DeveloperName": "Default"
+        }
+      },
+      "*__Recipients_Confirmation_Email__c": "Email",
+      "*__Send_Confirmation__c": true,
+      "*__Stage_Indicator_Type__c": "base",
+      "*__Submit_Button_Label__c": "Submit Application"
+    },
+    "formTemplatePages": [
+      {
+        "*__Button_Label__c": "Get Started",
+        "*__Form_Template_Page_Sections__r": {
+          "done": true,
+          "records": [
+            {
+              "*__Component_Section_Text__c": "<p><strong>We are delighted you want to join. Membership connects you with our community and supports everything we do.</strong></p><p><br></p><p>There are two short pages. You can go back and change an answer before you submit.</p><p><br></p><p>It takes about 5 minutes.</p>",
+              "*__Component_Type__c": "Display Text",
+              "*__Header_Icon_Name__c": "utility:identity",
+              "*__Header_Lead__c": "<p>Become a member.</p>",
+              "*__Header_Style__c": "hero",
+              "*__Header_Subtitle__c": "<p>Individual Membership Application</p>",
+              "*__Header_Title__c": "<p>Welcome</p>",
+              "*__Header_Top_Margin__c": "slds-m-top_none",
+              "*__Position__c": 1,
+              "*__Show_Header__c": true,
+              "*__Title__c": "Welcome"
+            }
+          ],
+          "totalSize": 1
+        },
+        "*__Page_Label__c": "Welcome",
+        "*__Position__c": 1,
+        "*__Visibility__c": "External Only"
+      },
+      {
+        "*__Form_Template_Page_Sections__r": {
+          "done": true,
+          "records": [
+            {
+              "*__Component_Type__c": "Display Text",
+              "*__Header_Icon_Name__c": "utility:identity",
+              "*__Header_Lead__c": "<p>Who you are and how we can reach you.</p>",
+              "*__Header_Style__c": "hero",
+              "*__Header_Subtitle__c": "<p>Page {{$Page.Number}} of {{$Page.Count}}</p>",
+              "*__Header_Title__c": "<p>About you</p>",
+              "*__Header_Top_Margin__c": "slds-m-top_none",
+              "*__Position__c": 1,
+              "*__Show_Header__c": true,
+              "*__Title__c": "Page Header"
+            },
+            {
+              "*__FormQualifiedApiName__c": "PrimaryConta",
+              "*__Header_Icon_Name__c": "utility:user",
+              "*__Header_Style__c": "outlined",
+              "*__Header_Subtitle__c": "<p>How we can reach you.</p>",
+              "*__Header_Title__c": "Your contact details",
+              "*__Position__c": 2,
+              "*__Section_Frame__c": "box",
+              "*__Show_Header__c": true,
+              "*__Title__c": "Your contact details"
+            },
+            {
+              "*__FormQualifiedApiName__c": "AboutYou",
+              "*__Header_Icon_Name__c": "utility:identity",
+              "*__Header_Style__c": "outlined",
+              "*__Header_Subtitle__c": "<p>Optional. It helps us understand who we are reaching.</p>",
+              "*__Header_Title__c": "A little about you",
+              "*__Position__c": 3,
+              "*__Section_Frame__c": "box",
+              "*__Show_Header__c": true,
+              "*__Title__c": "A little about you"
+            }
+          ],
+          "totalSize": 3
+        },
+        "*__Page_Label__c": "About you",
+        "*__Position__c": 2
+      },
+      {
+        "*__Form_Template_Page_Sections__r": {
+          "done": true,
+          "records": [
+            {
+              "*__Component_Type__c": "Display Text",
+              "*__Header_Icon_Name__c": "utility:identity",
+              "*__Header_Lead__c": "<p>The membership you want and how you would like to hear from us.</p>",
+              "*__Header_Style__c": "hero",
+              "*__Header_Subtitle__c": "<p>Page {{$Page.Number}} of {{$Page.Count}}</p>",
+              "*__Header_Title__c": "<p>Your membership</p>",
+              "*__Header_Top_Margin__c": "slds-m-top_none",
+              "*__Position__c": 1,
+              "*__Show_Header__c": true,
+              "*__Title__c": "Page Header"
+            },
+            {
+              "*__FormQualifiedApiName__c": "Section1",
+              "*__Header_Icon_Name__c": "utility:identity",
+              "*__Header_Style__c": "outlined",
+              "*__Header_Subtitle__c": "<p>Tell us what brings you to our community.</p>",
+              "*__Header_Title__c": "Your membership",
+              "*__Position__c": 2,
+              "*__Section_Frame__c": "box",
+              "*__Show_Header__c": true,
+              "*__Title__c": "Your membership"
+            },
+            {
+              "*__FormQualifiedApiName__c": "ContactPrefe",
+              "*__Header_Icon_Name__c": "utility:notification",
+              "*__Header_Style__c": "outlined",
+              "*__Header_Subtitle__c": "<p>How and when you would like to hear from us.</p>",
+              "*__Header_Title__c": "Staying in touch",
+              "*__Position__c": 3,
+              "*__Section_Frame__c": "box",
+              "*__Show_Header__c": true,
+              "*__Title__c": "Staying in touch"
+            }
+          ],
+          "totalSize": 3
+        },
+        "*__Page_Label__c": "Your membership",
+        "*__Position__c": 3
+      }
+    ]
+  },
+  "title": "Individual Membership Application",
+  "version": "3.0.2"
+}

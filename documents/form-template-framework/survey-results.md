@@ -45,7 +45,7 @@ When stored metrics are available, interpret each against the scale of its quest
 | Responses | Submissions with at least one answer |
 | Average Score | Average across the form's 1–5 questions |
 | Favorable | Share of answers scoring 4 or 5 on those 1–5 questions |
-| Net Promoter Score | Percentage answering 9 or 10 minus the percentage answering 0–6 on the form's 0–10 questions |
+| Net Promoter Score | Percentage answering 9 or 10 minus the percentage answering 0–6 on the form's 0–10 Scale questions, including those whose option scores are typed in as 0 to 10 or 1 to 10 |
 | Target Score | An administrator's expected average, on a 1–5 scale |
 | Score Gap | Average Score minus Target Score |
 

@@ -77,18 +77,18 @@ The walkthrough builds the three components, the page and the flow, then runs it
     <body>
         <!-- The starting record -->
         <h2>{!Contact.Name}</h2>
-        <FlowToolKit:DynamicPDF formComponentName="PDF_Contact_Details" relatedId="{!Contact.Id}"/>
+        <FlowToolKit:DynamicPDF formComponentName="PDF_Contact_Details" relatedId="{!Contact.Id}" escapeRichText="false"/>
 
         <!-- Reach up: the Contact's Account, only when there is one -->
         <apex:outputPanel layout="block" rendered="{!NOT(ISBLANK(Contact.AccountId))}">
             <h2>{!Contact.Account.Name}</h2>
-            <FlowToolKit:DynamicPDF formComponentName="PDF_Account_Card" relatedId="{!Contact.AccountId}"/>
+            <FlowToolKit:DynamicPDF formComponentName="PDF_Account_Card" relatedId="{!Contact.AccountId}" escapeRichText="false"/>
         </apex:outputPanel>
 
         <!-- Reach down: one block per related record -->
         <h2>Applications</h2>
         <apex:repeat value="{!Contact.FlowToolKit__Form_Submissions__r}" var="submission">
-            <FlowToolKit:DynamicPDF formComponentName="PDF_Submission_Row" relatedId="{!submission.Id}"/>
+            <FlowToolKit:DynamicPDF formComponentName="PDF_Submission_Row" relatedId="{!submission.Id}" escapeRichText="false"/>
         </apex:repeat>
     </body>
     </html>
@@ -116,7 +116,7 @@ What each part does:
 | `relatedRecord` | No | A record instead of an Id |
 | `themeName` | No | A Form Theme API name, for header colours |
 | `showPrompts` | No | Prints field and section prompts |
-| `escapeRichText` | No | `false` prints rich text fields as formatted text |
+| `escapeRichText` | No, but set it | `false` prints labels, section text and rich text fields as formatted text, as the example does. Left out, it is `true` and the PDF prints their HTML tags as typed. With `false`, rich text answers print as the HTML they were saved with. |
 
 Preview the page before building the flow: open `/apex/ContactSummaryPDF?id=` followed by a Contact Id. Give everyone who will make the PDF access to the page: in their permission set, **Visualforce Page Access**.
 

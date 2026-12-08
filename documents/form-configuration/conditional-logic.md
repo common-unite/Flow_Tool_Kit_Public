@@ -74,13 +74,15 @@ Evaluate properties of the current user instead of field values:
 
 | UserValidation\_\_c Value | What It Checks                                    |
 | ------------------------- | ------------------------------------------------- |
-| `DeviceSize`              | User's device size (phone, tablet, desktop)       |
+| `DeviceSize`              | The width the form has: Mobile (480 px or less), Tablet (up to 768 px) or Desktop. A Repeater row or a Table's New and Edit form reads the width of its Repeater or Table. Checked when the form loads and when answers change |
 | `LanguageLocaleKey`       | User's language locale                            |
 | `IsGuest`                 | Whether the user is a guest/unauthenticated user  |
 | `Profile`                 | User's Profile name                               |
 | `Role`                    | User's Role name                                  |
 | `IsNew`                   | Whether the record is new (no Id)                 |
 | `CustomPermission`        | Whether the user has a specific custom permission |
+
+For a site visitor who is not signed in, `Profile` and `Role` both read as `Guest`, so every rule compares normally: `Profile` equals `Guest` is true for a visitor, and `Profile` equals a staff profile is false. Use `Guest` as the value, not the site's guest user profile name. For a signed-in user, `Profile` and `Role` are the user's own profile and role names. `IsGuest` still works on its own for any rule about visitors.
 
 ### Logic Combinations
 
@@ -140,4 +142,4 @@ Use `IsNew` to show a "Welcome" section only for new record creation, and an "Ed
 * **Performance**: Conditional logic evaluation is client-side and fast. Even forms with many rules evaluate instantly.
 * **Testing**: Use Form Builder's preview to test conditional logic before deploying to your Flow. Change field values to verify sections/fields show and hide as expected.
 * **Operators in Config**: Operators (equals, not equals, contains, etc.) are stored in the `config__c` JSON field. Form Builder manages this automatically.
-* **Rules on a Missing Field**: A form copied from another org can carry a rule on a field this org does not have. The form skips that whole rule (its field or section shows as if it had no rule), keeps the section's other rules working, and logs a browser console warning naming the rule and the missing field. To fix it, open the form in Form Builder and point the rule at a field this org has, or create the missing field.
+* **Rules on a Missing Field**: A form copied from another org can carry a rule on a field this org does not have. The form skips that whole rule (its field or section shows as if it had no rule), keeps the section's other rules working, and logs a browser console warning naming the rule and the missing field. To fix it, open the form in Form Builder and point the rule at a field this org has, or create the missing field. Form Builder saves such a form as it is, so you can edit and save the rest of it first; the rule keeps its field name and stays skipped until that field exists here or the rule tests a field this org has.

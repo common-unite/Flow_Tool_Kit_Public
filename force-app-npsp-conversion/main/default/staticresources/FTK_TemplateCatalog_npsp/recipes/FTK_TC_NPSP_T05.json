@@ -1,0 +1,265 @@
+{
+  "campaign": null,
+  "components": {
+    "Section1": {
+      "*__Active__c": true,
+      "*__Form_Object__r": {
+        "QualifiedApiName": "*__Form_Submission"
+      },
+      "*__ObjectApiName__c": "*__Form_Submission__c",
+      "*__VersionId__c": "T05_Section1_v0",
+      "*__Version__c": 0,
+      "*__sections__r": [
+        {
+          "*__fields__r": [
+            {
+              "*__customLabel__c": "School or education program",
+              "*__fieldName__c": "*__Text_Question_1__c",
+              "*__position__c": 1,
+              "*__required__c": true,
+              "QualifiedApiName": "T05_Section1_q1"
+            },
+            {
+              "*__customLabel__c": "Intended area of study",
+              "*__fieldName__c": "*__Text_Question_2__c",
+              "*__position__c": 2,
+              "QualifiedApiName": "T05_Section1_q2"
+            },
+            {
+              "*__customLabel__c": "Highest level of education completed",
+              "*__fieldName__c": "*__Education_Level__c",
+              "*__position__c": 3,
+              "QualifiedApiName": "T05_Section1_q3"
+            },
+            {
+              "*__customLabel__c": "What are your education and career goals?",
+              "*__fieldName__c": "*__Long_Text_Question_1__c",
+              "*__position__c": 4,
+              "*__required__c": true,
+              "QualifiedApiName": "T05_Section1_q4"
+            },
+            {
+              "*__customLabel__c": "How would this scholarship help you pursue them?",
+              "*__fieldName__c": "*__Long_Text_Question_2__c",
+              "*__position__c": 5,
+              "*__required__c": true,
+              "QualifiedApiName": "T05_Section1_q5"
+            }
+          ],
+          "*__position__c": 1,
+          "*__sectionType__c": "inputSection",
+          "QualifiedApiName": "T05_Section1_main"
+        }
+      ],
+      "*__type__c": "form",
+      "Label": "Education and goals",
+      "QualifiedApiName": "T05_Section1"
+    },
+    "Section2": {
+      "*__Active__c": true,
+      "*__Form_Object__r": {
+        "QualifiedApiName": "*__Form_Submission"
+      },
+      "*__ObjectApiName__c": "*__Form_Submission__c",
+      "*__VersionId__c": "T05_Section2_v0",
+      "*__Version__c": 0,
+      "*__sections__r": [
+        {
+          "*__fields__r": [
+            {
+              "*__customLabel__c": "Describe an experience that shaped your goals.",
+              "*__fieldName__c": "*__Long_Text_Question_3__c",
+              "*__position__c": 1,
+              "QualifiedApiName": "T05_Section2_q1"
+            },
+            {
+              "*__customLabel__c": "Transcript or supporting document",
+              "*__fieldName__c": "*__File_Upload_1__c",
+              "*__position__c": 2,
+              "QualifiedApiName": "T05_Section2_q2"
+            }
+          ],
+          "*__position__c": 1,
+          "*__sectionType__c": "inputSection",
+          "QualifiedApiName": "T05_Section2_main"
+        }
+      ],
+      "*__type__c": "form",
+      "Label": "Supporting information",
+      "QualifiedApiName": "T05_Section2"
+    }
+  },
+  "id": "T05",
+  "notes": [
+    "Creates an active template that is ready to share. Read the questions, the confirmation message and the offline message, and make them yours before you send the link.",
+    "The confirmation email is the package's built-in email with this template's wording: edit the wording in the form's settings, or choose your own email template on the Automated Emails tab."
+  ],
+  "packaged": {
+    "Formb6hl1ekf": "form:Form_b6hl1ekf3_b6hl1em9e3h06o3l071d89YAA",
+    "PrimaryConta": "form:Primary_Contact_Default"
+  },
+  "schemaVersion": 2,
+  "template": {
+    "formTemplate": {
+      "*__Button_Alignment__c": "spread",
+      "*__Buttons_Position__c": "Footer",
+      "*__Confirmation_Page_Label__c": "Thank you",
+      "*__Confirmation_Page_Message__c": "<p>Thank you. Your scholarship application has been received.</p><p><br></p><p>Our selection committee reviews every application after the deadline. We will email you with the outcome, and we may contact you sooner if we need a document.</p><p><br></p><p>Whatever the result, we are cheering for you. Applying takes courage, and your goals matter.</p>",
+      "*__Conversion_Rules__c": "Contact1;Contact2",
+      "*__Conversion_Type__c": "Contact(s)",
+      "*__Email_Template_Body_Confirmation__c": "<p>Thank you. Your scholarship application has been received.</p><p><br></p><p>Our selection committee reviews every application after the deadline. We will email you with the outcome, and we may contact you sooner if we need a document.</p><p><br></p><p>Whatever the result, we are cheering for you. Applying takes courage, and your goals matter.</p>",
+      "*__Enable_Review_Screen__c": true,
+      "*__Form_Template_Subtitle__c": "Apply for support toward your education.",
+      "*__Offline_Message__c": "<p><strong>Scholarship Application is not open right now.</strong></p><p><br></p><p>Thank you for your interest. We are not accepting applications at the moment.</p><p><br></p><p><strong>Opens:</strong> {{$datetime.$Template.*__Start_Date__c}}</p><p><strong>Closes:</strong> {{$datetime.$Template.*__Close_Date__c}}</p><p><br></p><p>If you have a question in the meantime, please contact our team and we will be glad to help.</p>",
+      "*__Prefill_Template__r": {
+        "*__Campaign_Member_Status__c": "Responded",
+        "RecordType": {
+          "DeveloperName": "Default"
+        }
+      },
+      "*__Recipients_Confirmation_Email__c": "Email",
+      "*__Send_Confirmation__c": true,
+      "*__Stage_Indicator_Type__c": "base",
+      "*__Submit_Button_Label__c": "Submit Application"
+    },
+    "formTemplatePages": [
+      {
+        "*__Button_Label__c": "Get Started",
+        "*__Form_Template_Page_Sections__r": {
+          "done": true,
+          "records": [
+            {
+              "*__Component_Section_Text__c": "<p><strong>We are excited to learn about you and your goals. This application asks about your studies, what you hope to achieve and how a scholarship would help.</strong></p><p><br></p><p>There are three short pages, and you can review every answer before you submit.</p><p><br></p><p>Set aside about 20 minutes. If you are under 18, please add a parent or guardian as your alternate contact.</p>",
+              "*__Component_Type__c": "Display Text",
+              "*__Header_Icon_Name__c": "utility:money",
+              "*__Header_Lead__c": "<p>Apply for support toward your education.</p>",
+              "*__Header_Style__c": "hero",
+              "*__Header_Subtitle__c": "<p>Scholarship Application</p>",
+              "*__Header_Title__c": "<p>Welcome</p>",
+              "*__Header_Top_Margin__c": "slds-m-top_none",
+              "*__Position__c": 1,
+              "*__Show_Header__c": true,
+              "*__Title__c": "Welcome"
+            }
+          ],
+          "totalSize": 1
+        },
+        "*__Page_Label__c": "Welcome",
+        "*__Position__c": 1,
+        "*__Visibility__c": "External Only"
+      },
+      {
+        "*__Form_Template_Page_Sections__r": {
+          "done": true,
+          "records": [
+            {
+              "*__Component_Type__c": "Display Text",
+              "*__Header_Icon_Name__c": "utility:money",
+              "*__Header_Lead__c": "<p>Your details, and a parent or guardian if you are under 18.</p>",
+              "*__Header_Style__c": "hero",
+              "*__Header_Subtitle__c": "<p>Page {{$Page.Number}} of {{$Page.Count}}</p>",
+              "*__Header_Title__c": "<p>About you</p>",
+              "*__Header_Top_Margin__c": "slds-m-top_none",
+              "*__Position__c": 1,
+              "*__Show_Header__c": true,
+              "*__Title__c": "Page Header"
+            },
+            {
+              "*__FormQualifiedApiName__c": "PrimaryConta",
+              "*__Header_Icon_Name__c": "utility:user",
+              "*__Header_Style__c": "outlined",
+              "*__Header_Subtitle__c": "<p>How we can reach you.</p>",
+              "*__Header_Title__c": "Your contact details",
+              "*__Position__c": 2,
+              "*__Section_Frame__c": "box",
+              "*__Show_Header__c": true,
+              "*__Title__c": "Your contact details"
+            },
+            {
+              "*__FormQualifiedApiName__c": "Formb6hl1ekf",
+              "*__Header_Icon_Name__c": "utility:adduser",
+              "*__Header_Style__c": "outlined",
+              "*__Header_Subtitle__c": "<p>A second person we can contact.</p>",
+              "*__Header_Title__c": "Alternate or guardian contact",
+              "*__Position__c": 3,
+              "*__Section_Frame__c": "box",
+              "*__Show_Header__c": true,
+              "*__Title__c": "Alternate or guardian contact"
+            }
+          ],
+          "totalSize": 3
+        },
+        "*__Page_Label__c": "About you",
+        "*__Position__c": 2
+      },
+      {
+        "*__Form_Template_Page_Sections__r": {
+          "done": true,
+          "records": [
+            {
+              "*__Component_Type__c": "Display Text",
+              "*__Header_Icon_Name__c": "utility:money",
+              "*__Header_Lead__c": "<p>Where you study and what you are working toward.</p>",
+              "*__Header_Style__c": "hero",
+              "*__Header_Subtitle__c": "<p>Page {{$Page.Number}} of {{$Page.Count}}</p>",
+              "*__Header_Title__c": "<p>Education and goals</p>",
+              "*__Header_Top_Margin__c": "slds-m-top_none",
+              "*__Position__c": 1,
+              "*__Show_Header__c": true,
+              "*__Title__c": "Page Header"
+            },
+            {
+              "*__FormQualifiedApiName__c": "Section1",
+              "*__Header_Icon_Name__c": "utility:target",
+              "*__Header_Style__c": "outlined",
+              "*__Header_Subtitle__c": "<p>Tell us about your studies and where you hope they lead.</p>",
+              "*__Header_Title__c": "Education and goals",
+              "*__Position__c": 2,
+              "*__Section_Frame__c": "box",
+              "*__Show_Header__c": true,
+              "*__Title__c": "Education and goals"
+            }
+          ],
+          "totalSize": 2
+        },
+        "*__Page_Label__c": "Education and goals",
+        "*__Position__c": 3
+      },
+      {
+        "*__Form_Template_Page_Sections__r": {
+          "done": true,
+          "records": [
+            {
+              "*__Component_Type__c": "Display Text",
+              "*__Header_Icon_Name__c": "utility:money",
+              "*__Header_Lead__c": "<p>Anything else that helps us understand your application.</p>",
+              "*__Header_Style__c": "hero",
+              "*__Header_Subtitle__c": "<p>Page {{$Page.Number}} of {{$Page.Count}}</p>",
+              "*__Header_Title__c": "<p>Supporting information</p>",
+              "*__Header_Top_Margin__c": "slds-m-top_none",
+              "*__Position__c": 1,
+              "*__Show_Header__c": true,
+              "*__Title__c": "Page Header"
+            },
+            {
+              "*__FormQualifiedApiName__c": "Section2",
+              "*__Header_Icon_Name__c": "utility:attach",
+              "*__Header_Style__c": "outlined",
+              "*__Header_Subtitle__c": "<p>Optional. Add what you think we should see.</p>",
+              "*__Header_Title__c": "Supporting information",
+              "*__Position__c": 2,
+              "*__Section_Frame__c": "box",
+              "*__Show_Header__c": true,
+              "*__Title__c": "Supporting information"
+            }
+          ],
+          "totalSize": 2
+        },
+        "*__Page_Label__c": "Supporting information",
+        "*__Position__c": 4
+      }
+    ]
+  },
+  "title": "Scholarship Application",
+  "version": "3.0.2"
+}

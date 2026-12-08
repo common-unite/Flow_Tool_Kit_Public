@@ -1,0 +1,217 @@
+{
+  "campaign": null,
+  "components": {
+    "Section1": {
+      "*__Active__c": true,
+      "*__Form_Object__r": {
+        "QualifiedApiName": "*__Form_Submission"
+      },
+      "*__ObjectApiName__c": "*__Form_Submission__c",
+      "*__VersionId__c": "T32_Section1_v0",
+      "*__Version__c": 0,
+      "*__sections__r": [
+        {
+          "*__fields__r": [
+            {
+              "*__customLabel__c": "Program name",
+              "*__fieldName__c": "*__Text_Question_1__c",
+              "*__position__c": 1,
+              "QualifiedApiName": "T32_Section1_q1"
+            },
+            {
+              "*__customLabel__c": "Overall, how satisfied are you with the program?",
+              "*__fieldName__c": "*__Satisfaction_Question_1__c",
+              "*__picklistType__c": "surveybuttons",
+              "*__position__c": 2,
+              "*__required__c": true,
+              "QualifiedApiName": "T32_Section1_q2"
+            },
+            {
+              "*__customLabel__c": "Compared with when you started, how are things for you now?",
+              "*__fieldName__c": "*__Change_Question_1__c",
+              "*__picklistType__c": "surveybuttons",
+              "*__position__c": 3,
+              "QualifiedApiName": "T32_Section1_q3"
+            },
+            {
+              "*__customLabel__c": "What did you accomplish or learn?",
+              "*__fieldName__c": "*__Long_Text_Question_1__c",
+              "*__position__c": 4,
+              "QualifiedApiName": "T32_Section1_q4"
+            }
+          ],
+          "*__position__c": 1,
+          "*__sectionType__c": "inputSection",
+          "QualifiedApiName": "T32_Section1_main"
+        }
+      ],
+      "*__type__c": "form",
+      "Label": "Looking back",
+      "QualifiedApiName": "T32_Section1"
+    },
+    "Section2": {
+      "*__Active__c": true,
+      "*__Form_Object__r": {
+        "QualifiedApiName": "*__Form_Submission"
+      },
+      "*__ObjectApiName__c": "*__Form_Submission__c",
+      "*__VersionId__c": "T32_Section2_v0",
+      "*__Version__c": 0,
+      "*__sections__r": [
+        {
+          "*__fields__r": [
+            {
+              "*__customLabel__c": "How confident do you feel about your next step?",
+              "*__fieldName__c": "*__Confidence_Question_1__c",
+              "*__picklistType__c": "surveybuttons",
+              "*__position__c": 1,
+              "QualifiedApiName": "T32_Section2_q1"
+            },
+            {
+              "*__customLabel__c": "What support would help you take it?",
+              "*__fieldName__c": "*__Long_Text_Question_2__c",
+              "*__position__c": 2,
+              "QualifiedApiName": "T32_Section2_q2"
+            },
+            {
+              "*__customLabel__c": "What would you change about the program?",
+              "*__fieldName__c": "*__Long_Text_Question_3__c",
+              "*__position__c": 3,
+              "QualifiedApiName": "T32_Section2_q3"
+            }
+          ],
+          "*__position__c": 1,
+          "*__sectionType__c": "inputSection",
+          "QualifiedApiName": "T32_Section2_main"
+        }
+      ],
+      "*__type__c": "form",
+      "Label": "Looking ahead",
+      "QualifiedApiName": "T32_Section2"
+    }
+  },
+  "id": "T32",
+  "notes": [
+    "Creates an active template that is ready to share. Read the questions, the confirmation message and the offline message, and make them yours before you send the link.",
+    "Leaving out name and email questions does not guarantee anonymity. Check how you share the survey and who can see responses."
+  ],
+  "packaged": {},
+  "schemaVersion": 2,
+  "template": {
+    "formTemplate": {
+      "*__Button_Alignment__c": "spread",
+      "*__Buttons_Position__c": "Footer",
+      "*__Confirmation_Page_Label__c": "Thank you",
+      "*__Confirmation_Page_Message__c": "<p>Thank you for checking in, and congratulations again.</p><p><br></p><p>What you shared helps us improve the program for the next group, and it helps us understand how to keep supporting graduates like you.</p><p><br></p><p>We are proud of what you achieved. Stay in touch.</p>",
+      "*__Enable_Form_Analytics__c": true,
+      "*__Form_Template_Subtitle__c": "Celebrate what you finished and tell us what comes next.",
+      "*__Offline_Message__c": "<p><strong>Program Completion Check-In is not open right now.</strong></p><p><br></p><p>Thank you for your interest. We are not accepting responses at the moment.</p><p><br></p><p><strong>Opens:</strong> {{$datetime.$Template.*__Start_Date__c}}</p><p><strong>Closes:</strong> {{$datetime.$Template.*__Close_Date__c}}</p><p><br></p><p>If you have a question in the meantime, please contact our team and we will be glad to help.</p>",
+      "*__Prefill_Template__r": {
+        "*__Campaign_Member_Status__c": "Responded",
+        "RecordType": {
+          "DeveloperName": "Survey"
+        }
+      },
+      "*__Results_Target_Score__c": 4,
+      "*__Stage_Indicator_Type__c": "base",
+      "*__Submit_Button_Label__c": "Submit"
+    },
+    "formTemplatePages": [
+      {
+        "*__Button_Label__c": "Get Started",
+        "*__Form_Template_Page_Sections__r": {
+          "done": true,
+          "records": [
+            {
+              "*__Component_Section_Text__c": "<p><strong>Congratulations on completing the program. We would love to hear what you accomplished and what would help you take your next step.</strong></p><p><br></p><p>There are two short pages of questions. Most take a single tap, and nothing asks for your name.</p><p><br></p><p>It takes about 5 minutes.</p>",
+              "*__Component_Type__c": "Display Text",
+              "*__Header_Icon_Name__c": "utility:education",
+              "*__Header_Lead__c": "<p>Celebrate what you finished and tell us what comes next.</p>",
+              "*__Header_Style__c": "hero",
+              "*__Header_Subtitle__c": "<p>Program Completion Check-In</p>",
+              "*__Header_Title__c": "<p>Welcome</p>",
+              "*__Header_Top_Margin__c": "slds-m-top_none",
+              "*__Position__c": 1,
+              "*__Show_Header__c": true,
+              "*__Title__c": "Welcome"
+            }
+          ],
+          "totalSize": 1
+        },
+        "*__Page_Label__c": "Welcome",
+        "*__Position__c": 1,
+        "*__Visibility__c": "External Only"
+      },
+      {
+        "*__Form_Template_Page_Sections__r": {
+          "done": true,
+          "records": [
+            {
+              "*__Component_Type__c": "Display Text",
+              "*__Header_Icon_Name__c": "utility:education",
+              "*__Header_Lead__c": "<p>What you achieved, and how things have changed for you.</p>",
+              "*__Header_Style__c": "hero",
+              "*__Header_Subtitle__c": "<p>Page {{$Page.Number}} of {{$Page.Count}}</p>",
+              "*__Header_Title__c": "<p>Looking back</p>",
+              "*__Header_Top_Margin__c": "slds-m-top_none",
+              "*__Position__c": 1,
+              "*__Show_Header__c": true,
+              "*__Title__c": "Page Header"
+            },
+            {
+              "*__FormQualifiedApiName__c": "Section1",
+              "*__Header_Icon_Name__c": "utility:education",
+              "*__Header_Style__c": "outlined",
+              "*__Header_Subtitle__c": "<p>A few quick questions about the program as a whole.</p>",
+              "*__Header_Title__c": "Looking back",
+              "*__Position__c": 2,
+              "*__Section_Frame__c": "box",
+              "*__Show_Header__c": true,
+              "*__Survey_Section__c": true,
+              "*__Title__c": "Looking back"
+            }
+          ],
+          "totalSize": 2
+        },
+        "*__Page_Label__c": "Looking back",
+        "*__Position__c": 2
+      },
+      {
+        "*__Form_Template_Page_Sections__r": {
+          "done": true,
+          "records": [
+            {
+              "*__Component_Type__c": "Display Text",
+              "*__Header_Icon_Name__c": "utility:education",
+              "*__Header_Lead__c": "<p>Your next step, and what would help you take it.</p>",
+              "*__Header_Style__c": "hero",
+              "*__Header_Subtitle__c": "<p>Page {{$Page.Number}} of {{$Page.Count}}</p>",
+              "*__Header_Title__c": "<p>Looking ahead</p>",
+              "*__Header_Top_Margin__c": "slds-m-top_none",
+              "*__Position__c": 1,
+              "*__Show_Header__c": true,
+              "*__Title__c": "Page Header"
+            },
+            {
+              "*__FormQualifiedApiName__c": "Section2",
+              "*__Header_Icon_Name__c": "utility:target",
+              "*__Header_Style__c": "outlined",
+              "*__Header_Subtitle__c": "<p>Tell us what would help you keep going.</p>",
+              "*__Header_Title__c": "Looking ahead",
+              "*__Position__c": 2,
+              "*__Section_Frame__c": "box",
+              "*__Show_Header__c": true,
+              "*__Survey_Section__c": true,
+              "*__Title__c": "Looking ahead"
+            }
+          ],
+          "totalSize": 2
+        },
+        "*__Page_Label__c": "Looking ahead",
+        "*__Position__c": 3
+      }
+    ]
+  },
+  "title": "Program Completion Check-In",
+  "version": "3.0.1"
+}

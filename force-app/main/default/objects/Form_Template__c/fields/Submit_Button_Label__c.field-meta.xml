@@ -39,6 +39,16 @@
                 <label>Submit Registration</label>
             </value>
             <value>
+                <fullName>Submit Request</fullName>
+                <default>false</default>
+                <label>Submit Request</label>
+            </value>
+            <value>
+                <fullName>Submit Report</fullName>
+                <default>false</default>
+                <label>Submit Report</label>
+            </value>
+            <value>
                 <fullName>Submit Payment</fullName>
                 <default>false</default>
                 <label>Submit Payment</label>

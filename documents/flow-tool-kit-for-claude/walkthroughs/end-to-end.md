@@ -42,7 +42,7 @@ This walkthrough follows one request from the first sentence to a form that save
 
 **You:** Logo 1, banner 4.
 
-**Claude:** Your "Riverbend Arts Fund brand kit" is in your Claude account, private to you until you share it. The logo and banner are in the org's Asset Library, and no other form changes. Next time, I will offer to reuse this kit.
+**Claude:** Your "Riverbend Arts Fund brand kit" is in your Claude account, private to you until you share it. The logo and banner are in the org's Asset Library, and no other form changes. Next time, I will name this kit and ask whether the form should use it.
 
 ## Scene 5. Design it ([form-design](../skills/form-design.md))
 

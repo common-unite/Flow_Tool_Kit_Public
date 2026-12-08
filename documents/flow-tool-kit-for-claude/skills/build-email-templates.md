@@ -22,7 +22,7 @@ By build-template, right after the template is built, so every form ships with i
 
 ## Inputs
 
-The form's plan (fields, program, form type), optionally the brand kit for the letterhead (logo, colors, button), and the org's Asset Library images.
+The form's plan (fields, program, form type), optionally the brand kit for the letterhead (logo, colors, button), and the org's Asset Library images. A form with no brand kit gets emails in its own look, the same as the form; the org's default logo still shows, and the org's saved brand color and fonts do not.
 
 ## Outputs
 

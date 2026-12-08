@@ -1,0 +1,133 @@
+{
+  "campaign": null,
+  "components": {
+    "Section1": {
+      "*__Active__c": true,
+      "*__Form_Object__r": {
+        "QualifiedApiName": "*__Form_Submission"
+      },
+      "*__ObjectApiName__c": "*__Form_Submission__c",
+      "*__VersionId__c": "T19_Section1_v0",
+      "*__Version__c": 0,
+      "*__sections__r": [
+        {
+          "*__fields__r": [
+            {
+              "*__customLabel__c": "Webinar title or topic",
+              "*__fieldName__c": "*__Text_Question_1__c",
+              "*__position__c": 1,
+              "*__required__c": true,
+              "QualifiedApiName": "T19_Section1_q1"
+            },
+            {
+              "*__customLabel__c": "Organization or role",
+              "*__fieldName__c": "*__Text_Question_2__c",
+              "*__position__c": 2,
+              "QualifiedApiName": "T19_Section1_q2"
+            },
+            {
+              "*__customLabel__c": "What question would you like the presenter to address?",
+              "*__fieldName__c": "*__Long_Text_Question_1__c",
+              "*__position__c": 3,
+              "QualifiedApiName": "T19_Section1_q3"
+            },
+            {
+              "*__booleanType__c": "checkbox",
+              "*__customLabel__c": "Tell me about future webinars",
+              "*__fieldName__c": "*__Newsletter_Opt_In__c",
+              "*__position__c": 4,
+              "QualifiedApiName": "T19_Section1_q4"
+            }
+          ],
+          "*__position__c": 1,
+          "*__sectionType__c": "inputSection",
+          "QualifiedApiName": "T19_Section1_main"
+        }
+      ],
+      "*__type__c": "form",
+      "Label": "Webinar interests",
+      "QualifiedApiName": "T19_Section1"
+    }
+  },
+  "id": "T19",
+  "notes": [
+    "Creates an active template that is ready to share. Read the questions, the confirmation message and the offline message, and make them yours before you send the link.",
+    "The confirmation email is the package's built-in email with this template's wording: edit the wording in the form's settings, or choose your own email template on the Automated Emails tab."
+  ],
+  "packaged": {
+    "PrimaryConta": "form:Primary_Contact_Default"
+  },
+  "schemaVersion": 2,
+  "template": {
+    "formTemplate": {
+      "*__Button_Alignment__c": "spread",
+      "*__Buttons_Position__c": "Footer",
+      "*__Confirmation_Page_Label__c": "Thank you",
+      "*__Confirmation_Page_Message__c": "<p>Thank you. You are registered for the webinar.</p><p><br></p><p>Look for an email with your joining link. If you sent a question, we will do our best to cover it during the session.</p><p><br></p><p>See you online.</p>",
+      "*__Conversion_Rules__c": "Contact1",
+      "*__Conversion_Type__c": "Contact(s)",
+      "*__Email_Template_Body_Confirmation__c": "<p>Thank you. You are registered for the webinar.</p><p><br></p><p>Look for an email with your joining link. If you sent a question, we will do our best to cover it during the session.</p><p><br></p><p>See you online.</p>",
+      "*__Form_Template_Subtitle__c": "Register for our online session.",
+      "*__Offline_Message__c": "<p><strong>Webinar Registration is not open right now.</strong></p><p><br></p><p>Thank you for your interest. We are not accepting registrations at the moment.</p><p><br></p><p><strong>Opens:</strong> {{$datetime.$Template.*__Start_Date__c}}</p><p><strong>Closes:</strong> {{$datetime.$Template.*__Close_Date__c}}</p><p><br></p><p>If you have a question in the meantime, please contact our team and we will be glad to help.</p>",
+      "*__Prefill_Template__r": {
+        "*__Campaign_Member_Status__c": "Responded",
+        "RecordType": {
+          "DeveloperName": "Default"
+        }
+      },
+      "*__Recipients_Confirmation_Email__c": "Email",
+      "*__Send_Confirmation__c": true,
+      "*__Stage_Indicator_Type__c": "base",
+      "*__Submit_Button_Label__c": "Submit Registration"
+    },
+    "formTemplatePages": [
+      {
+        "*__Form_Template_Page_Sections__r": {
+          "done": true,
+          "records": [
+            {
+              "*__Component_Section_Text__c": "<p><strong>Join us online. Register below and we will send you the link, along with a recording afterwards.</strong></p><p><br></p><p>There is one short page. You can go back and change an answer before you submit.</p>",
+              "*__Component_Type__c": "Display Text",
+              "*__Header_Icon_Name__c": "utility:event",
+              "*__Header_Lead__c": "<p>Register and we will send you the link.</p>",
+              "*__Header_Style__c": "hero",
+              "*__Header_Subtitle__c": "<p>Page {{$Page.Number}} of {{$Page.Count}}</p>",
+              "*__Header_Title__c": "<p>Register</p>",
+              "*__Header_Top_Margin__c": "slds-m-top_none",
+              "*__Position__c": 1,
+              "*__Show_Header__c": true,
+              "*__Title__c": "Register"
+            },
+            {
+              "*__FormQualifiedApiName__c": "PrimaryConta",
+              "*__Header_Icon_Name__c": "utility:user",
+              "*__Header_Style__c": "outlined",
+              "*__Header_Subtitle__c": "<p>How we can reach you.</p>",
+              "*__Header_Title__c": "Your contact details",
+              "*__Position__c": 2,
+              "*__Section_Frame__c": "box",
+              "*__Show_Header__c": true,
+              "*__Title__c": "Your contact details"
+            },
+            {
+              "*__FormQualifiedApiName__c": "Section1",
+              "*__Header_Icon_Name__c": "utility:event",
+              "*__Header_Style__c": "outlined",
+              "*__Header_Subtitle__c": "<p>Send us a question and we will try to cover it.</p>",
+              "*__Header_Title__c": "Webinar interests",
+              "*__Position__c": 3,
+              "*__Section_Frame__c": "box",
+              "*__Show_Header__c": true,
+              "*__Title__c": "Webinar interests"
+            }
+          ],
+          "totalSize": 3
+        },
+        "*__Page_Label__c": "Register",
+        "*__Position__c": 1
+      }
+    ]
+  },
+  "title": "Webinar Registration for Nonprofits",
+  "version": "3.0.2"
+}

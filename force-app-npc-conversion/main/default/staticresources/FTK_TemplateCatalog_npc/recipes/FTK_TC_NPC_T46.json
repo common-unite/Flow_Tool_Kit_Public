@@ -1,0 +1,270 @@
+{
+  "campaign": null,
+  "components": {
+    "Section1": {
+      "*__Active__c": true,
+      "*__Form_Object__r": {
+        "QualifiedApiName": "*__Form_Submission"
+      },
+      "*__ObjectApiName__c": "*__Form_Submission__c",
+      "*__VersionId__c": "T46_Section1_v0",
+      "*__Version__c": 0,
+      "*__sections__r": [
+        {
+          "*__fields__r": [
+            {
+              "*__customLabel__c": "How satisfied are you with your experience as a supporter?",
+              "*__fieldName__c": "*__Satisfaction_Question_1__c",
+              "*__picklistType__c": "surveybuttons",
+              "*__position__c": 1,
+              "*__required__c": true,
+              "QualifiedApiName": "T46_Section1_q1"
+            },
+            {
+              "*__customLabel__c": "How easy is it to give to us?",
+              "*__fieldName__c": "*__Ease_Question_1__c",
+              "*__picklistType__c": "surveybuttons",
+              "*__position__c": 2,
+              "QualifiedApiName": "T46_Section1_q2"
+            },
+            {
+              "*__customLabel__c": "How often do you read our updates?",
+              "*__fieldName__c": "*__Frequency_Question_1__c",
+              "*__picklistType__c": "surveybuttons",
+              "*__position__c": 3,
+              "QualifiedApiName": "T46_Section1_q3"
+            }
+          ],
+          "*__position__c": 1,
+          "*__sectionType__c": "inputSection",
+          "QualifiedApiName": "T46_Section1_main"
+        }
+      ],
+      "*__type__c": "form",
+      "Label": "Overall",
+      "QualifiedApiName": "T46_Section1"
+    },
+    "Section2": {
+      "*__Active__c": true,
+      "*__Form_Object__r": {
+        "QualifiedApiName": "*__Form_Submission"
+      },
+      "*__ObjectApiName__c": "*__Form_Submission__c",
+      "*__VersionId__c": "T46_Section2_v0",
+      "*__Version__c": 0,
+      "*__sections__r": [
+        {
+          "*__Likert_Mode__c": "Picklist",
+          "*__fields__r": [
+            {
+              "*__customLabel__c": "I understand how my gifts are used.",
+              "*__fieldName__c": "*__Agreement_Question_1__c",
+              "*__position__c": 1,
+              "QualifiedApiName": "T46_Section2_q1"
+            },
+            {
+              "*__customLabel__c": "I feel thanked and appreciated.",
+              "*__fieldName__c": "*__Agreement_Question_2__c",
+              "*__position__c": 2,
+              "QualifiedApiName": "T46_Section2_q2"
+            },
+            {
+              "*__customLabel__c": "I hear from you about the right amount.",
+              "*__fieldName__c": "*__Agreement_Question_3__c",
+              "*__position__c": 3,
+              "QualifiedApiName": "T46_Section2_q3"
+            },
+            {
+              "*__customLabel__c": "I trust the organization to use funds well.",
+              "*__fieldName__c": "*__Agreement_Question_4__c",
+              "*__position__c": 4,
+              "QualifiedApiName": "T46_Section2_q4"
+            }
+          ],
+          "*__position__c": 1,
+          "*__sectionType__c": "likertSection",
+          "QualifiedApiName": "T46_Section2_main"
+        }
+      ],
+      "*__type__c": "form",
+      "Label": "How much do you agree?",
+      "QualifiedApiName": "T46_Section2"
+    },
+    "Section3": {
+      "*__Active__c": true,
+      "*__Form_Object__r": {
+        "QualifiedApiName": "*__Form_Submission"
+      },
+      "*__ObjectApiName__c": "*__Form_Submission__c",
+      "*__VersionId__c": "T46_Section3_v0",
+      "*__Version__c": 0,
+      "*__sections__r": [
+        {
+          "*__fields__r": [
+            {
+              "*__customLabel__c": "What information would you like to receive?",
+              "*__fieldName__c": "*__Long_Text_Question_1__c",
+              "*__position__c": 1,
+              "QualifiedApiName": "T46_Section3_q1"
+            },
+            {
+              "*__customLabel__c": "What could make supporting our work easier?",
+              "*__fieldName__c": "*__Long_Text_Question_2__c",
+              "*__position__c": 2,
+              "QualifiedApiName": "T46_Section3_q2"
+            },
+            {
+              "*__customLabel__c": "How likely are you to give again in the next year?",
+              "*__fieldName__c": "*__Likelihood_Question_1__c",
+              "*__picklistType__c": "surveybuttons",
+              "*__position__c": 3,
+              "QualifiedApiName": "T46_Section3_q3"
+            }
+          ],
+          "*__position__c": 1,
+          "*__sectionType__c": "inputSection",
+          "QualifiedApiName": "T46_Section3_main"
+        }
+      ],
+      "*__type__c": "form",
+      "Label": "Keeping in touch",
+      "QualifiedApiName": "T46_Section3"
+    }
+  },
+  "id": "T46",
+  "notes": [
+    "Creates an active template that is ready to share. Read the questions, the confirmation message and the offline message, and make them yours before you send the link.",
+    "Leaving out name and email questions does not guarantee anonymity. Check how you share the survey and who can see responses."
+  ],
+  "packaged": {},
+  "schemaVersion": 2,
+  "template": {
+    "formTemplate": {
+      "*__Button_Alignment__c": "spread",
+      "*__Buttons_Position__c": "Footer",
+      "*__Confirmation_Page_Label__c": "Thank you",
+      "*__Confirmation_Page_Message__c": "<p>Thank you for taking the time to tell us about your experience.</p><p><br></p><p>Your answers help us communicate better, report more clearly and make giving simpler. We share the results with our whole team.</p><p><br></p><p>Most of all, thank you for your generosity. Everything we do starts with supporters like you.</p>",
+      "*__Enable_Form_Analytics__c": true,
+      "*__Form_Template_Subtitle__c": "Help us be worthy of your support.",
+      "*__Offline_Message__c": "<p><strong>Donor Experience Survey is not open right now.</strong></p><p><br></p><p>Thank you for your interest. We are not accepting responses at the moment.</p><p><br></p><p><strong>Opens:</strong> {{$datetime.$Template.*__Start_Date__c}}</p><p><strong>Closes:</strong> {{$datetime.$Template.*__Close_Date__c}}</p><p><br></p><p>If you have a question in the meantime, please contact our team and we will be glad to help.</p>",
+      "*__Prefill_Template__r": {
+        "*__Campaign_Member_Status__c": "Responded",
+        "RecordType": {
+          "DeveloperName": "Survey"
+        }
+      },
+      "*__Results_Target_Score__c": 4,
+      "*__Stage_Indicator_Type__c": "base",
+      "*__Submit_Button_Label__c": "Submit"
+    },
+    "formTemplatePages": [
+      {
+        "*__Button_Label__c": "Get Started",
+        "*__Form_Template_Page_Sections__r": {
+          "done": true,
+          "records": [
+            {
+              "*__Component_Section_Text__c": "<p><strong>Thank you for supporting our work. We want giving to feel meaningful and easy, and we want you to see the difference your support makes.</strong></p><p><br></p><p>There are two short pages of questions. Most take a single tap, and nothing asks for your name.</p><p><br></p><p>This survey takes about 3 minutes. Your answers are confidential.</p>",
+              "*__Component_Type__c": "Display Text",
+              "*__Header_Icon_Name__c": "utility:survey",
+              "*__Header_Lead__c": "<p>Help us be worthy of your support.</p>",
+              "*__Header_Style__c": "hero",
+              "*__Header_Subtitle__c": "<p>Donor Experience Survey</p>",
+              "*__Header_Title__c": "<p>Welcome</p>",
+              "*__Header_Top_Margin__c": "slds-m-top_none",
+              "*__Position__c": 1,
+              "*__Show_Header__c": true,
+              "*__Title__c": "Welcome"
+            }
+          ],
+          "totalSize": 1
+        },
+        "*__Page_Label__c": "Welcome",
+        "*__Position__c": 1,
+        "*__Visibility__c": "External Only"
+      },
+      {
+        "*__Form_Template_Page_Sections__r": {
+          "done": true,
+          "records": [
+            {
+              "*__Component_Type__c": "Display Text",
+              "*__Header_Icon_Name__c": "utility:survey",
+              "*__Header_Lead__c": "<p>How giving to us feels, and how well we keep you informed.</p>",
+              "*__Header_Style__c": "hero",
+              "*__Header_Subtitle__c": "<p>Page {{$Page.Number}} of {{$Page.Count}}</p>",
+              "*__Header_Title__c": "<p>Your experience as a supporter</p>",
+              "*__Header_Top_Margin__c": "slds-m-top_none",
+              "*__Position__c": 1,
+              "*__Show_Header__c": true,
+              "*__Title__c": "Page Header"
+            },
+            {
+              "*__FormQualifiedApiName__c": "Section1",
+              "*__Header_Icon_Name__c": "utility:survey",
+              "*__Header_Style__c": "outlined",
+              "*__Header_Subtitle__c": "<p>A few quick questions about being a supporter.</p>",
+              "*__Header_Title__c": "Overall",
+              "*__Position__c": 2,
+              "*__Section_Frame__c": "box",
+              "*__Show_Header__c": true,
+              "*__Survey_Section__c": true,
+              "*__Title__c": "Overall"
+            },
+            {
+              "*__FormQualifiedApiName__c": "Section2",
+              "*__Header_Icon_Name__c": "utility:slack_thumbs_up",
+              "*__Header_Style__c": "outlined",
+              "*__Header_Subtitle__c": "<p>Rate each statement about supporting our work. Choose one answer per row.</p>",
+              "*__Header_Title__c": "How much do you agree?",
+              "*__Position__c": 3,
+              "*__Section_Frame__c": "box",
+              "*__Show_Header__c": true,
+              "*__Survey_Section__c": true,
+              "*__Title__c": "How much do you agree?"
+            }
+          ],
+          "totalSize": 3
+        },
+        "*__Page_Label__c": "Your experience as a supporter",
+        "*__Position__c": 2
+      },
+      {
+        "*__Form_Template_Page_Sections__r": {
+          "done": true,
+          "records": [
+            {
+              "*__Component_Type__c": "Display Text",
+              "*__Header_Icon_Name__c": "utility:survey",
+              "*__Header_Lead__c": "<p>What you want to hear about, and what would make giving easier.</p>",
+              "*__Header_Style__c": "hero",
+              "*__Header_Subtitle__c": "<p>Page {{$Page.Number}} of {{$Page.Count}}</p>",
+              "*__Header_Title__c": "<p>Keeping in touch</p>",
+              "*__Header_Top_Margin__c": "slds-m-top_none",
+              "*__Position__c": 1,
+              "*__Show_Header__c": true,
+              "*__Title__c": "Page Header"
+            },
+            {
+              "*__FormQualifiedApiName__c": "Section3",
+              "*__Header_Icon_Name__c": "utility:notification",
+              "*__Header_Style__c": "outlined",
+              "*__Header_Subtitle__c": "<p>Tell us what you would like from us.</p>",
+              "*__Header_Title__c": "Keeping in touch",
+              "*__Position__c": 2,
+              "*__Section_Frame__c": "box",
+              "*__Show_Header__c": true,
+              "*__Survey_Section__c": true,
+              "*__Title__c": "Keeping in touch"
+            }
+          ],
+          "totalSize": 2
+        },
+        "*__Page_Label__c": "Keeping in touch",
+        "*__Position__c": 3
+      }
+    ]
+  },
+  "title": "Donor Experience Survey",
+  "version": "3.0.1"
+}

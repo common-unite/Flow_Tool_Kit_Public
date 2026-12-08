@@ -82,6 +82,7 @@ Show/hide based on who is filling out the form:
 
 | Condition             | Description                                             |
 | --------------------- | ------------------------------------------------------- |
+| **Is Guest**          | Show or hide for site visitors who are not signed in    |
 | **Profile**           | Show for specific profiles (e.g., System Administrator) |
 | **Role**              | Show for specific roles                                 |
 | **Custom Permission** | Show for users with a specific custom permission        |
@@ -89,6 +90,10 @@ Show/hide based on who is filling out the form:
 
 {% hint style="info" %}
 **Tip**: User-based conditions are great for showing admin-only fields (like internal notes) without creating separate forms. One form serves all audiences.
+{% endhint %}
+
+{% hint style="warning" %}
+**A site visitor's Profile and Role both read as Guest.** For a site visitor who is not signed in, on a form's fields and sections, a Form Template's pages and sections, a component's Visibility rule and a Site Design Block, User Profile and User Role both read as the word **Guest**, so every rule compares normally. User Profile **Equals** "Guest" shows to visitors, and User Profile **Equals** "System Administrator" stays hidden from them. Use Guest as the value, not the site's guest user profile name. **Is Guest Is True** and **Is Guest Is False** still work too.
 {% endhint %}
 
 ## Section vs. Field Conditional Logic
@@ -124,6 +129,10 @@ Show internal fields only for staff:
 
 * Target: "Internal Notes" field
 * Condition: User Profile **Equals** "System Administrator"
+
+A page or section of a Form Template with a User Profile or User Role rule stays hidden until Salesforce says who the user is, then is decided. On a site, a guest's Profile and Role for a page rule both read as Guest. If that answer never arrives, the page stays hidden and the browser console says why.
+
+For a field only staff should see on a public form, the safest rule is **Is Guest Is False**, or a rule on the staff profile, which a site visitor (Profile Guest) never matches.
 
 ## Troubleshooting
 

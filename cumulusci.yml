@@ -604,6 +604,78 @@ flows:
                 options:
                     path: scripts/seed-record-type-included-1383.apex
                 ignore_failure: True
+            17.67:
+                task: execute_anon
+                description: Profile page rule demo (#1395), a three-page Profile Rule Demo template whose Staff notes page shows only for System Administrator and whose Applicants only page hides for System Administrator; the failed-request trace is scripts/qa/quiet-wire-trace-1395.cjs
+                options:
+                    path: scripts/seed-quiet-wire-1395.apex
+                ignore_failure: True
+            17.68:
+                task: execute_anon
+                description: PDF markup demo (#1404), a one-page Arts and Culture Grant template whose name, page label and footer text hold formatting tags and whose footer merges the organization name, with one submission; the four-page print check is scripts/qa/pdf-markup-1404.cjs
+                options:
+                    path: scripts/seed-pdf-markup-1404.apex
+                ignore_failure: True
+            17.69:
+                task: execute_anon
+                description: PDF row rich text demo (#1405), a one-page Garden Plot Report template with a Plot updates Table (rich text notes, photo) and a Volunteer sign-off Repeater (rich text comments, signature), one submission with linked rows and an Example entry prefill template; the four-page print check is scripts/qa/pdf-row-rich-text-1405.cjs
+                options:
+                    path: scripts/seed-pdf-row-rich-text-1405.apex
+                ignore_failure: True
+            17.7:
+                task: execute_anon
+                description: PDF answers demo (#1407, #1408, #1409), a one-page Volunteer Sign-up template with an input section, a Table and a Repeater, one submission and a Prefill Template with the same answers, holding a long text with line breaks, a radio picklist and a checkbox group with custom option labels, and number and text fields with prepend and append text; table and repeater rows are stamped the way the form stamps them
+                options:
+                    path: scripts/seed-pdf-answers-1407.apex
+                ignore_failure: True
+            17.705:
+                task: execute_anon
+                description: PDF answers edge cases (#1407, #1408, #1409), a Volunteer Sign-up Edge Cases template whose answers and stamped table and repeater rows hold markup in option labels and in prepend and append text, a choice with no custom label, a value no longer offered, typed tags, blank, leading and trailing lines in long text, and an empty row
+                options:
+                    path: scripts/seed-pdf-answers-edge-1407.apex
+                ignore_failure: True
+            17.71:
+                task: execute_anon
+                description: Likert PDF demo (#1406), a one-page Volunteer Program Feedback template with a Picklist-mode and a Number-mode Likert matrix and one response answering every row; the four-page print check is scripts/qa/pdf-likert-1406.cjs
+                options:
+                    path: scripts/seed-pdf-likert-1406.apex
+                ignore_failure: True
+            17.72:
+                task: execute_anon
+                description: Guest user rule demo (#1401), a one-page Guest Rule Demo template with questions ruled on Profile equals Guest, Role equals Guest, Profile equals System Administrator, and Is Guest OR Profile equals System Administrator; a site visitor's Profile and Role read as Guest, so the visitor sees every question but the staff one; the guest check is scripts/qa/guest-user-rules-1401.cjs
+                options:
+                    path: scripts/seed-guest-user-rules-1401.apex
+                ignore_failure: True
+            17.73:
+                task: execute_anon
+                description: Net Promoter Score with typed scores (#1428), a one-page NPS Typed Scores (1428) template with three 0 to 10 Scale questions (0 to 10 typed in the option dialog, 1 to 10 typed, none typed), a 5-point Likelihood question and a Frequency question typed 0 to 4, and ten submissions with their answers; Refresh on its Results tab shows NPS on all three Scale questions and Favourable on the other two
+                options:
+                    path: scripts/seed-nps-typed-scores-1428.apex
+                ignore_failure: True
+            17.74:
+                task: execute_anon
+                description: Copied design demo (#230), a Foreign copy demo Form Submission record component saved through the package import, then its section, field, rule and condition rows removed, so its stored design names Ids no row in this org has, as a design copied from another org does; Edit opens it in the Form Builder, and Save is its first save here; reset on each run
+                options:
+                    path: scripts/seed-foreign-copy-record-component-230.apex
+                ignore_failure: True
+            17.75:
+                task: execute_anon
+                description: Pasted design demo (#220), a one-page Pasted Design Demo template whose page section holds a custom design as pasted from another org, with a rule that tests Membership_Level__c, a field this org's Form Submission object lacks; Customize, Component, Edit Form Component and Save/Commit saves it; reset on each run
+                options:
+                    path: scripts/seed-pasted-design-rule-220.apex
+                ignore_failure: True
+            17.76:
+                task: execute_anon
+                description: Form Component title demo (#1508, a renamed component kept its old name after Save), a Volunteer intake Lead record component the Builder opens by its _v0 name; every run puts its name back to Volunteer intake
+                options:
+                    path: scripts/seed-builder-title-1508.apex
+                ignore_failure: True
+            17.77:
+                task: execute_anon
+                description: Form Component title demo (#1508), metadata half, a Volunteer profile Contact form deployed as custom metadata; every run puts its name back to Volunteer profile; its own step, since a deploy cannot follow the record component's DML in one transaction
+                options:
+                    path: scripts/seed-builder-title-metadata-1508.apex
+                ignore_failure: True
             18:
                 task: activate_testing_sites
                 description: Testing Aura, Testing LWR and Testing CS Live with guest API access, their guests granted Form Flow User and the regression flows (never the System Mode guest save override), published (waits for each publish), and each home page opened as a guest; any failure fails the flow (#1211)

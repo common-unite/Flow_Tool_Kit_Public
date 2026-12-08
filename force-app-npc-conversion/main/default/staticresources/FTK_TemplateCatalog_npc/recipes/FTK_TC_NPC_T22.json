@@ -1,0 +1,197 @@
+{
+  "campaign": null,
+  "components": {
+    "Section1": {
+      "*__Active__c": true,
+      "*__Form_Object__r": {
+        "QualifiedApiName": "*__Form_Submission"
+      },
+      "*__ObjectApiName__c": "*__Form_Submission__c",
+      "*__VersionId__c": "T22_Section1_v0",
+      "*__Version__c": 0,
+      "*__sections__r": [
+        {
+          "*__fields__r": [
+            {
+              "*__customLabel__c": "Event name",
+              "*__fieldName__c": "*__Text_Question_1__c",
+              "*__position__c": 1,
+              "*__required__c": true,
+              "QualifiedApiName": "T22_Section1_q1"
+            },
+            {
+              "*__customLabel__c": "Describe what you would exhibit or demonstrate.",
+              "*__fieldName__c": "*__Long_Text_Question_1__c",
+              "*__position__c": 2,
+              "*__required__c": true,
+              "QualifiedApiName": "T22_Section1_q2"
+            },
+            {
+              "*__customLabel__c": "Number of people staffing the exhibit",
+              "*__fieldName__c": "*__Number_Question_1__c",
+              "*__position__c": 3,
+              "QualifiedApiName": "T22_Section1_q3"
+            },
+            {
+              "*__customLabel__c": "Space or equipment needed",
+              "*__fieldName__c": "*__Text_Question_2__c",
+              "*__position__c": 4,
+              "QualifiedApiName": "T22_Section1_q4"
+            },
+            {
+              "*__customLabel__c": "Exhibit image or supporting information",
+              "*__fieldName__c": "*__File_Upload_1__c",
+              "*__position__c": 5,
+              "QualifiedApiName": "T22_Section1_q5"
+            }
+          ],
+          "*__position__c": 1,
+          "*__sectionType__c": "inputSection",
+          "QualifiedApiName": "T22_Section1_main"
+        }
+      ],
+      "*__type__c": "form",
+      "Label": "Your exhibit",
+      "QualifiedApiName": "T22_Section1"
+    }
+  },
+  "id": "T22",
+  "notes": [
+    "Creates an active template that is ready to share. Read the questions, the confirmation message and the offline message, and make them yours before you send the link.",
+    "The confirmation email is the package's built-in email with this template's wording: edit the wording in the form's settings, or choose your own email template on the Automated Emails tab."
+  ],
+  "packaged": {
+    "FormOrganiza": "form:Form_Organization_Details_Template",
+    "PrimaryConta": "form:Primary_Contact_Default"
+  },
+  "schemaVersion": 2,
+  "template": {
+    "formTemplate": {
+      "*__Button_Alignment__c": "spread",
+      "*__Buttons_Position__c": "Footer",
+      "*__Confirmation_Page_Label__c": "Thank you",
+      "*__Confirmation_Page_Message__c": "<p>Thank you. Your exhibitor application has been received.</p><p><br></p><p>We will review space and confirm your place by email, including setup times and what is provided.</p><p><br></p><p>We are excited to have you be part of the event.</p>",
+      "*__Conversion_Rules__c": "Lead1",
+      "*__Conversion_Type__c": "Lead(s)",
+      "*__Email_Template_Body_Confirmation__c": "<p>Thank you. Your exhibitor application has been received.</p><p><br></p><p>We will review space and confirm your place by email, including setup times and what is provided.</p><p><br></p><p>We are excited to have you be part of the event.</p>",
+      "*__Form_Template_Subtitle__c": "Apply for a booth or table at our event.",
+      "*__Offline_Message__c": "<p><strong>Exhibitor Application is not open right now.</strong></p><p><br></p><p>Thank you for your interest. We are not accepting applications at the moment.</p><p><br></p><p><strong>Opens:</strong> {{$datetime.$Template.*__Start_Date__c}}</p><p><strong>Closes:</strong> {{$datetime.$Template.*__Close_Date__c}}</p><p><br></p><p>If you have a question in the meantime, please contact our team and we will be glad to help.</p>",
+      "*__Prefill_Template__r": {
+        "*__Campaign_Member_Status__c": "Responded",
+        "RecordType": {
+          "DeveloperName": "Default"
+        }
+      },
+      "*__Recipients_Confirmation_Email__c": "Email",
+      "*__Send_Confirmation__c": true,
+      "*__Stage_Indicator_Type__c": "base",
+      "*__Submit_Button_Label__c": "Submit Application"
+    },
+    "formTemplatePages": [
+      {
+        "*__Button_Label__c": "Get Started",
+        "*__Form_Template_Page_Sections__r": {
+          "done": true,
+          "records": [
+            {
+              "*__Component_Section_Text__c": "<p><strong>Thank you for your interest in exhibiting. Tell us about your organization and what you would like to show, and we will confirm space and details.</strong></p><p><br></p><p>There are two short pages. You can go back and change an answer before you submit.</p><p><br></p><p>It takes about 10 minutes.</p>",
+              "*__Component_Type__c": "Display Text",
+              "*__Header_Icon_Name__c": "utility:event",
+              "*__Header_Lead__c": "<p>Apply for a booth or table at our event.</p>",
+              "*__Header_Style__c": "hero",
+              "*__Header_Subtitle__c": "<p>Exhibitor Application</p>",
+              "*__Header_Title__c": "<p>Welcome</p>",
+              "*__Header_Top_Margin__c": "slds-m-top_none",
+              "*__Position__c": 1,
+              "*__Show_Header__c": true,
+              "*__Title__c": "Welcome"
+            }
+          ],
+          "totalSize": 1
+        },
+        "*__Page_Label__c": "Welcome",
+        "*__Position__c": 1,
+        "*__Visibility__c": "External Only"
+      },
+      {
+        "*__Form_Template_Page_Sections__r": {
+          "done": true,
+          "records": [
+            {
+              "*__Component_Type__c": "Display Text",
+              "*__Header_Icon_Name__c": "utility:event",
+              "*__Header_Lead__c": "<p>Your details and the organization you are exhibiting for.</p>",
+              "*__Header_Style__c": "hero",
+              "*__Header_Subtitle__c": "<p>Page {{$Page.Number}} of {{$Page.Count}}</p>",
+              "*__Header_Title__c": "<p>About you</p>",
+              "*__Header_Top_Margin__c": "slds-m-top_none",
+              "*__Position__c": 1,
+              "*__Show_Header__c": true,
+              "*__Title__c": "Page Header"
+            },
+            {
+              "*__FormQualifiedApiName__c": "PrimaryConta",
+              "*__Header_Icon_Name__c": "utility:user",
+              "*__Header_Style__c": "outlined",
+              "*__Header_Subtitle__c": "<p>How we can reach you.</p>",
+              "*__Header_Title__c": "Your contact details",
+              "*__Position__c": 2,
+              "*__Section_Frame__c": "box",
+              "*__Show_Header__c": true,
+              "*__Title__c": "Your contact details"
+            },
+            {
+              "*__FormQualifiedApiName__c": "FormOrganiza",
+              "*__Header_Icon_Name__c": "utility:company",
+              "*__Header_Style__c": "outlined",
+              "*__Header_Subtitle__c": "<p>The organization you represent.</p>",
+              "*__Header_Title__c": "Your organization",
+              "*__Position__c": 3,
+              "*__Section_Frame__c": "box",
+              "*__Show_Header__c": true,
+              "*__Title__c": "Your organization"
+            }
+          ],
+          "totalSize": 3
+        },
+        "*__Page_Label__c": "About you",
+        "*__Position__c": 2
+      },
+      {
+        "*__Form_Template_Page_Sections__r": {
+          "done": true,
+          "records": [
+            {
+              "*__Component_Type__c": "Display Text",
+              "*__Header_Icon_Name__c": "utility:event",
+              "*__Header_Lead__c": "<p>What you would like to show and what you need from us.</p>",
+              "*__Header_Style__c": "hero",
+              "*__Header_Subtitle__c": "<p>Page {{$Page.Number}} of {{$Page.Count}}</p>",
+              "*__Header_Title__c": "<p>Your exhibit</p>",
+              "*__Header_Top_Margin__c": "slds-m-top_none",
+              "*__Position__c": 1,
+              "*__Show_Header__c": true,
+              "*__Title__c": "Page Header"
+            },
+            {
+              "*__FormQualifiedApiName__c": "Section1",
+              "*__Header_Icon_Name__c": "utility:event",
+              "*__Header_Style__c": "outlined",
+              "*__Header_Subtitle__c": "<p>Describe your exhibit and the space it needs.</p>",
+              "*__Header_Title__c": "Your exhibit",
+              "*__Position__c": 2,
+              "*__Section_Frame__c": "box",
+              "*__Show_Header__c": true,
+              "*__Title__c": "Your exhibit"
+            }
+          ],
+          "totalSize": 2
+        },
+        "*__Page_Label__c": "Your exhibit",
+        "*__Position__c": 3
+      }
+    ]
+  },
+  "title": "Exhibitor Application",
+  "version": "3.0.2"
+}

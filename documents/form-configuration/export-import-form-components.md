@@ -31,6 +31,10 @@ The import stops, changes nothing and says why when:
 
 A theme the target org does not have falls back to the default theme.
 
+## A component copied another way
+
+Export and Import is the supported way to move a component. A Form Component record copied another way, for example with Data Loader, arrives without its sections, fields and rules, and its stored design still names the record Ids of the org it came from. Open it in the Form Builder with **Edit** and click **Save**: the save uses only the Ids of records in this org and creates the rest fresh, so the component then works like one built here.
+
 ## Who can use them
 
 | Permission set | Export and import | Update an existing component on import |

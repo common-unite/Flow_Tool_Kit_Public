@@ -1,0 +1,269 @@
+{
+  "campaign": null,
+  "components": {
+    "Section1": {
+      "*__Active__c": true,
+      "*__Form_Object__r": {
+        "QualifiedApiName": "*__Form_Submission"
+      },
+      "*__ObjectApiName__c": "*__Form_Submission__c",
+      "*__VersionId__c": "T50_Section1_v0",
+      "*__Version__c": 0,
+      "*__sections__r": [
+        {
+          "*__fields__r": [
+            {
+              "*__customLabel__c": "Which training did you attend?",
+              "*__fieldName__c": "*__Text_Question_1__c",
+              "*__position__c": 1,
+              "QualifiedApiName": "T50_Section1_q1"
+            },
+            {
+              "*__customLabel__c": "How satisfied are you with the training?",
+              "*__fieldName__c": "*__Satisfaction_Question_1__c",
+              "*__picklistType__c": "surveybuttons",
+              "*__position__c": 2,
+              "*__required__c": true,
+              "QualifiedApiName": "T50_Section1_q2"
+            },
+            {
+              "*__customLabel__c": "How useful was the content for your work?",
+              "*__fieldName__c": "*__Usefulness_Question_1__c",
+              "*__picklistType__c": "surveybuttons",
+              "*__position__c": 3,
+              "QualifiedApiName": "T50_Section1_q3"
+            }
+          ],
+          "*__position__c": 1,
+          "*__sectionType__c": "inputSection",
+          "QualifiedApiName": "T50_Section1_main"
+        }
+      ],
+      "*__type__c": "form",
+      "Label": "Overall",
+      "QualifiedApiName": "T50_Section1"
+    },
+    "Section2": {
+      "*__Active__c": true,
+      "*__Form_Object__r": {
+        "QualifiedApiName": "*__Form_Submission"
+      },
+      "*__ObjectApiName__c": "*__Form_Submission__c",
+      "*__VersionId__c": "T50_Section2_v0",
+      "*__Version__c": 0,
+      "*__sections__r": [
+        {
+          "*__Likert_Mode__c": "Picklist",
+          "*__fields__r": [
+            {
+              "*__customLabel__c": "The content was relevant to my work.",
+              "*__fieldName__c": "*__Agreement_Question_1__c",
+              "*__position__c": 1,
+              "QualifiedApiName": "T50_Section2_q1"
+            },
+            {
+              "*__customLabel__c": "The trainer explained things clearly.",
+              "*__fieldName__c": "*__Agreement_Question_2__c",
+              "*__position__c": 2,
+              "QualifiedApiName": "T50_Section2_q2"
+            },
+            {
+              "*__customLabel__c": "The pace was right for me.",
+              "*__fieldName__c": "*__Agreement_Question_3__c",
+              "*__position__c": 3,
+              "QualifiedApiName": "T50_Section2_q3"
+            },
+            {
+              "*__customLabel__c": "I feel more prepared to apply what I learned.",
+              "*__fieldName__c": "*__Agreement_Question_4__c",
+              "*__position__c": 4,
+              "QualifiedApiName": "T50_Section2_q4"
+            }
+          ],
+          "*__position__c": 1,
+          "*__sectionType__c": "likertSection",
+          "QualifiedApiName": "T50_Section2_main"
+        }
+      ],
+      "*__type__c": "form",
+      "Label": "How much do you agree?",
+      "QualifiedApiName": "T50_Section2"
+    },
+    "Section3": {
+      "*__Active__c": true,
+      "*__Form_Object__r": {
+        "QualifiedApiName": "*__Form_Submission"
+      },
+      "*__ObjectApiName__c": "*__Form_Submission__c",
+      "*__VersionId__c": "T50_Section3_v0",
+      "*__Version__c": 0,
+      "*__sections__r": [
+        {
+          "*__fields__r": [
+            {
+              "*__customLabel__c": "How confident are you in applying what you learned?",
+              "*__fieldName__c": "*__Confidence_Question_1__c",
+              "*__picklistType__c": "surveybuttons",
+              "*__position__c": 1,
+              "QualifiedApiName": "T50_Section3_q1"
+            },
+            {
+              "*__customLabel__c": "What will you put into practice?",
+              "*__fieldName__c": "*__Long_Text_Question_1__c",
+              "*__position__c": 2,
+              "QualifiedApiName": "T50_Section3_q2"
+            },
+            {
+              "*__customLabel__c": "What follow-up support or training would help?",
+              "*__fieldName__c": "*__Long_Text_Question_2__c",
+              "*__position__c": 3,
+              "QualifiedApiName": "T50_Section3_q3"
+            }
+          ],
+          "*__position__c": 1,
+          "*__sectionType__c": "inputSection",
+          "QualifiedApiName": "T50_Section3_main"
+        }
+      ],
+      "*__type__c": "form",
+      "Label": "Applying your learning",
+      "QualifiedApiName": "T50_Section3"
+    }
+  },
+  "id": "T50",
+  "notes": [
+    "Creates an active template that is ready to share. Read the questions, the confirmation message and the offline message, and make them yours before you send the link.",
+    "Leaving out name and email questions does not guarantee anonymity. Check how you share the survey and who can see responses."
+  ],
+  "packaged": {},
+  "schemaVersion": 2,
+  "template": {
+    "formTemplate": {
+      "*__Button_Alignment__c": "spread",
+      "*__Buttons_Position__c": "Footer",
+      "*__Confirmation_Page_Label__c": "Thank you",
+      "*__Confirmation_Page_Message__c": "<p>Thank you for your evaluation.</p><p><br></p><p>The trainer and our learning team review every response and use them to improve the content and delivery.</p><p><br></p><p>Thank you for investing your time in learning with us.</p>",
+      "*__Enable_Form_Analytics__c": true,
+      "*__Form_Template_Subtitle__c": "Tell us how the training went.",
+      "*__Offline_Message__c": "<p><strong>Training Evaluation is not open right now.</strong></p><p><br></p><p>Thank you for your interest. We are not accepting responses at the moment.</p><p><br></p><p><strong>Opens:</strong> {{$datetime.$Template.*__Start_Date__c}}</p><p><strong>Closes:</strong> {{$datetime.$Template.*__Close_Date__c}}</p><p><br></p><p>If you have a question in the meantime, please contact our team and we will be glad to help.</p>",
+      "*__Prefill_Template__r": {
+        "*__Campaign_Member_Status__c": "Responded",
+        "RecordType": {
+          "DeveloperName": "Survey"
+        }
+      },
+      "*__Results_Target_Score__c": 4,
+      "*__Stage_Indicator_Type__c": "base",
+      "*__Submit_Button_Label__c": "Submit"
+    },
+    "formTemplatePages": [
+      {
+        "*__Button_Label__c": "Get Started",
+        "*__Form_Template_Page_Sections__r": {
+          "done": true,
+          "records": [
+            {
+              "*__Component_Section_Text__c": "<p><strong>Thank you for spending time with us. Your answers show us what worked, what fell flat, and what to change before the next session.</strong></p><p><br></p><p>There are two short pages of questions. Most take a single tap, and nothing asks for your name.</p><p><br></p><p>It takes about 3 minutes.</p>",
+              "*__Component_Type__c": "Display Text",
+              "*__Header_Icon_Name__c": "utility:survey",
+              "*__Header_Lead__c": "<p>Tell us how the training went.</p>",
+              "*__Header_Style__c": "hero",
+              "*__Header_Subtitle__c": "<p>Training Evaluation</p>",
+              "*__Header_Title__c": "<p>Welcome</p>",
+              "*__Header_Top_Margin__c": "slds-m-top_none",
+              "*__Position__c": 1,
+              "*__Show_Header__c": true,
+              "*__Title__c": "Welcome"
+            }
+          ],
+          "totalSize": 1
+        },
+        "*__Page_Label__c": "Welcome",
+        "*__Position__c": 1,
+        "*__Visibility__c": "External Only"
+      },
+      {
+        "*__Form_Template_Page_Sections__r": {
+          "done": true,
+          "records": [
+            {
+              "*__Component_Type__c": "Display Text",
+              "*__Header_Icon_Name__c": "utility:survey",
+              "*__Header_Lead__c": "<p>Your overall impression of the session, the content, and the trainer.</p>",
+              "*__Header_Style__c": "hero",
+              "*__Header_Subtitle__c": "<p>Page {{$Page.Number}} of {{$Page.Count}}</p>",
+              "*__Header_Title__c": "<p>Training experience</p>",
+              "*__Header_Top_Margin__c": "slds-m-top_none",
+              "*__Position__c": 1,
+              "*__Show_Header__c": true,
+              "*__Title__c": "Page Header"
+            },
+            {
+              "*__FormQualifiedApiName__c": "Section1",
+              "*__Header_Icon_Name__c": "utility:survey",
+              "*__Header_Style__c": "outlined",
+              "*__Header_Subtitle__c": "<p>A few quick questions about the training as a whole.</p>",
+              "*__Header_Title__c": "Overall Experience",
+              "*__Position__c": 2,
+              "*__Section_Frame__c": "box",
+              "*__Show_Header__c": true,
+              "*__Survey_Section__c": true,
+              "*__Title__c": "Overall Experience"
+            },
+            {
+              "*__FormQualifiedApiName__c": "Section2",
+              "*__Header_Icon_Name__c": "utility:slack_thumbs_up",
+              "*__Header_Style__c": "outlined",
+              "*__Header_Subtitle__c": "<p>Rate each statement about the training. Choose one answer per row.</p>",
+              "*__Header_Title__c": "How much do you agree?",
+              "*__Position__c": 3,
+              "*__Section_Frame__c": "box",
+              "*__Show_Header__c": true,
+              "*__Survey_Section__c": true,
+              "*__Title__c": "How much do you agree?"
+            }
+          ],
+          "totalSize": 3
+        },
+        "*__Page_Label__c": "Training experience",
+        "*__Position__c": 2
+      },
+      {
+        "*__Form_Template_Page_Sections__r": {
+          "done": true,
+          "records": [
+            {
+              "*__Component_Type__c": "Display Text",
+              "*__Header_Icon_Name__c": "utility:survey",
+              "*__Header_Lead__c": "<p>How ready do you feel to use what you learned, and what would help next?</p>",
+              "*__Header_Style__c": "hero",
+              "*__Header_Subtitle__c": "<p>Page {{$Page.Number}} of {{$Page.Count}}</p>",
+              "*__Header_Title__c": "<p>Applying your learning</p>",
+              "*__Header_Top_Margin__c": "slds-m-top_none",
+              "*__Position__c": 1,
+              "*__Show_Header__c": true,
+              "*__Title__c": "Page Header"
+            },
+            {
+              "*__FormQualifiedApiName__c": "Section3",
+              "*__Header_Icon_Name__c": "utility:education",
+              "*__Header_Style__c": "outlined",
+              "*__Header_Subtitle__c": "<p>Tell us what you will use and what support would help.</p>",
+              "*__Header_Title__c": "Applying your learning",
+              "*__Position__c": 2,
+              "*__Section_Frame__c": "box",
+              "*__Show_Header__c": true,
+              "*__Survey_Section__c": true,
+              "*__Title__c": "Applying your learning"
+            }
+          ],
+          "totalSize": 2
+        },
+        "*__Page_Label__c": "Applying your learning",
+        "*__Position__c": 3
+      }
+    ]
+  },
+  "title": "Training Evaluation",
+  "version": "3.0.1"
+}

@@ -253,21 +253,21 @@ A few behaviors to know:
 * The full field toolkit applies: custom labels with merge fields, label size and position, help text, and the required flag all render through the standard label pipeline.
 * The icon selector offers the complete current SLDS icon set across the utility, standard, custom, and doctype groups.
 
-Turn any picklist or multiselect picklist into a grid of **selectable cards**, each showing an SLDS icon or one of your org's public image assets. Hovering a card fades the media into the option's label (phones show the label as an always-on caption instead), and selected cards outline and tint in your org's brand color.
+Turn any picklist or multiselect picklist into a grid of **selectable cards**. A card with an SLDS icon holds the icon, the option's label and its description, and is only as tall as they need; an option with no icon or image is a plain text card. A card with one of your org's public image assets shows the image, and hovering it fades the image into the option's label (phones show the label as an always-on caption instead). Selected cards outline and tint in your org's brand color.
 
 {% embed url="https://vimeo.com/1242095057" %}
 
 Set **Picklist Display Type** to **Visual Picker** in Picklist Override Settings, then click **Customize Visual Picker** to map each option:
 
-* **Type** picks the media per option. **Icon** (the default) opens the icon picker with its standard, custom, and doctype groups; **Image Asset** lists the org's public image assets, scaled to fit the card.
-* **Custom Label** works exactly like Override Option Labels, which this modal replaces while Visual Picker is active: saved values keep their API names, empty inputs keep the default label, and merge fields are supported. The label is what the hover reveal (or the phone caption) displays.
+* **Type** picks the media per option. **Icon** (the default) opens the icon picker with its standard, custom, and doctype groups; leave it empty for a text-only card. **Image Asset** lists the org's public image assets, scaled to fit the card.
+* **Custom Label** works exactly like Override Option Labels, which this modal replaces while Visual Picker is active: saved values keep their API names, empty inputs keep the default label, and merge fields are supported. The label is what the card shows (on an image card, what the hover reveal or the phone caption displays).
 * **Score** and **Description** work as in Override Option Labels. A description shows on the card under the option's label, which then stays visible. See [Option descriptions](picklist-option-labels.md#option-descriptions).
 
 ![Mapping icons, image assets, and custom labels per option in the Customize Visual Picker editor](../.gitbook/assets/247-visual-picker-modal-demo.gif)
 
 A few behaviors to know:
 
-* **Column(s) Size** shapes the card grid exactly as it does for radio options: auto gives four cards per row on desktop, or choose 1 through 12 columns. Phones always render two per row.
+* **Column(s) Size** shapes the card grid exactly as it does for radio options: auto gives four cards per row on desktop, or choose 1 through 12 columns. In a narrow form (480 pixels or less, as on a phone), icon and text cards go one per row with the icon left of the text; image cards go two per row.
 * **Override Available Picklist Options** subsets and reorders the cards, and icons paint in the org brand color in every context (internal, Aura sites, and LWR sites).
 * Multiselect fields render the same cards with checkbox behavior so several stay selected; on a single picklist, clicking the selected card again clears a non-required field.
 * Options without a mapped icon or asset fall back to a neutral icon, so a newly added picklist value never renders an empty card.

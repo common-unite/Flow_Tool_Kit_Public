@@ -72,6 +72,8 @@ Users can arrange records by dragging them into the desired order.
 | `cloneButtonLabel`  | String | Custom label for the Clone button  |
 | `importButtonLabel` | String | Custom label for the Import button |
 
+When the repeater is 480 px wide or less (a phone, or a narrow column), the New and Import buttons on each row keep their labels, so people can see how to add another row. The other row actions (Edit, Clone, Move Up, Move Down, Delete) show as icon buttons, with their label as the tooltip and the name a screen reader reads.
+
 ### Edit Modal
 
 | Property                   | Type    | Description                                   |

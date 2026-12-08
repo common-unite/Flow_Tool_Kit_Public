@@ -1,0 +1,258 @@
+{
+  "campaign": null,
+  "components": {
+    "Participatio": {
+      "*__Active__c": true,
+      "*__Form_Object__r": {
+        "QualifiedApiName": "*__Form_Submission"
+      },
+      "*__ObjectApiName__c": "*__Form_Submission__c",
+      "*__VersionId__c": "T20_Participatio_v0",
+      "*__Version__c": 0,
+      "*__sections__r": [
+        {
+          "*__fields__r": [
+            {
+              "*__booleanType__c": "checkbox",
+              "*__customLabel__c": "I would like to talk about an accommodation",
+              "*__fieldName__c": "*__Accessibility_Needs__c",
+              "*__position__c": 1,
+              "QualifiedApiName": "T20_Participatio_q1"
+            },
+            {
+              "*__customLabel__c": "How can we support your participation?",
+              "*__fieldName__c": "*__Accessibility_Detail__c",
+              "*__position__c": 2,
+              "QualifiedApiName": "T20_Participatio_q2"
+            },
+            {
+              "*__customLabel__c": "Dietary needs",
+              "*__fieldName__c": "*__Dietary_Restrictions__c",
+              "*__position__c": 3,
+              "QualifiedApiName": "T20_Participatio_q3"
+            },
+            {
+              "*__customLabel__c": "Other dietary details",
+              "*__fieldName__c": "*__Dietary_Restrictions_Other__c",
+              "*__position__c": 4,
+              "QualifiedApiName": "T20_Participatio_q4"
+            }
+          ],
+          "*__position__c": 1,
+          "*__sectionType__c": "inputSection",
+          "QualifiedApiName": "T20_Participatio_main"
+        }
+      ],
+      "*__type__c": "form",
+      "Label": "Helping you take part",
+      "QualifiedApiName": "T20_Participatio"
+    },
+    "Section1": {
+      "*__Active__c": true,
+      "*__Form_Object__r": {
+        "QualifiedApiName": "*__Form_Submission"
+      },
+      "*__ObjectApiName__c": "*__Form_Submission__c",
+      "*__VersionId__c": "T20_Section1_v0",
+      "*__Version__c": 0,
+      "*__sections__r": [
+        {
+          "*__fields__r": [
+            {
+              "*__customLabel__c": "Dinner or event name",
+              "*__fieldName__c": "*__Text_Question_1__c",
+              "*__position__c": 1,
+              "*__required__c": true,
+              "QualifiedApiName": "T20_Section1_q1"
+            },
+            {
+              "*__customLabel__c": "Number of people attending, including you",
+              "*__fieldName__c": "*__Number_of_Guests__c",
+              "*__position__c": 2,
+              "*__required__c": true,
+              "QualifiedApiName": "T20_Section1_q2"
+            },
+            {
+              "*__customLabel__c": "Seating or table preference",
+              "*__fieldName__c": "*__Text_Question_2__c",
+              "*__position__c": 3,
+              "QualifiedApiName": "T20_Section1_q3"
+            },
+            {
+              "*__customLabel__c": "Additional arrangements to discuss",
+              "*__fieldName__c": "*__Long_Text_Question_1__c",
+              "*__position__c": 4,
+              "QualifiedApiName": "T20_Section1_q4"
+            }
+          ],
+          "*__position__c": 1,
+          "*__sectionType__c": "inputSection",
+          "QualifiedApiName": "T20_Section1_main"
+        }
+      ],
+      "*__type__c": "form",
+      "Label": "Your reservation",
+      "QualifiedApiName": "T20_Section1"
+    }
+  },
+  "id": "T20",
+  "notes": [
+    "Creates an active template that is ready to share. Read the questions, the confirmation message and the offline message, and make them yours before you send the link.",
+    "The confirmation email is the package's built-in email with this template's wording: edit the wording in the form's settings, or choose your own email template on the Automated Emails tab."
+  ],
+  "packaged": {
+    "PrimaryConta": "form:Primary_Contact_Default"
+  },
+  "schemaVersion": 2,
+  "template": {
+    "formTemplate": {
+      "*__Button_Alignment__c": "spread",
+      "*__Buttons_Position__c": "Footer",
+      "*__Confirmation_Page_Label__c": "Thank you",
+      "*__Confirmation_Page_Message__c": "<p>Thank you. Your reservation is confirmed.</p><p><br></p><p>We will be in touch with seating details closer to the evening. If your plans change, please let us know so we can offer your seats to another guest.</p><p><br></p><p>Your presence makes the evening, and it makes our work possible.</p>",
+      "*__Conversion_Rules__c": "Contact1",
+      "*__Conversion_Type__c": "Contact(s)",
+      "*__Email_Template_Body_Confirmation__c": "<p>Thank you. Your reservation is confirmed.</p><p><br></p><p>We will be in touch with seating details closer to the evening. If your plans change, please let us know so we can offer your seats to another guest.</p><p><br></p><p>Your presence makes the evening, and it makes our work possible.</p>",
+      "*__Form_Template_Subtitle__c": "Let us know you are coming.",
+      "*__Offline_Message__c": "<p><strong>Fundraising Dinner RSVP is not open right now.</strong></p><p><br></p><p>Thank you for your interest. We are not accepting registrations at the moment.</p><p><br></p><p><strong>Opens:</strong> {{$datetime.$Template.*__Start_Date__c}}</p><p><strong>Closes:</strong> {{$datetime.$Template.*__Close_Date__c}}</p><p><br></p><p>If you have a question in the meantime, please contact our team and we will be glad to help.</p>",
+      "*__Prefill_Template__r": {
+        "*__Campaign_Member_Status__c": "Responded",
+        "RecordType": {
+          "DeveloperName": "Default"
+        }
+      },
+      "*__Recipients_Confirmation_Email__c": "Email",
+      "*__Send_Confirmation__c": true,
+      "*__Stage_Indicator_Type__c": "base",
+      "*__Submit_Button_Label__c": "Submit Registration"
+    },
+    "formTemplatePages": [
+      {
+        "*__Button_Label__c": "Get Started",
+        "*__Form_Template_Page_Sections__r": {
+          "done": true,
+          "records": [
+            {
+              "*__Component_Section_Text__c": "<p><strong>We would be honored to have you at our table. Please let us know who is coming and any arrangements we should make for your party.</strong></p><p><br></p><p>There are three short pages. You can go back and change an answer before you submit.</p><p><br></p><p>It takes about 3 minutes.</p>",
+              "*__Component_Type__c": "Display Text",
+              "*__Header_Icon_Name__c": "utility:event",
+              "*__Header_Lead__c": "<p>Let us know you are coming.</p>",
+              "*__Header_Style__c": "hero",
+              "*__Header_Subtitle__c": "<p>Fundraising Dinner RSVP</p>",
+              "*__Header_Title__c": "<p>Welcome</p>",
+              "*__Header_Top_Margin__c": "slds-m-top_none",
+              "*__Position__c": 1,
+              "*__Show_Header__c": true,
+              "*__Title__c": "Welcome"
+            }
+          ],
+          "totalSize": 1
+        },
+        "*__Page_Label__c": "Welcome",
+        "*__Position__c": 1,
+        "*__Visibility__c": "External Only"
+      },
+      {
+        "*__Form_Template_Page_Sections__r": {
+          "done": true,
+          "records": [
+            {
+              "*__Component_Type__c": "Display Text",
+              "*__Header_Icon_Name__c": "utility:event",
+              "*__Header_Lead__c": "<p>Who you are and how we can reach you.</p>",
+              "*__Header_Style__c": "hero",
+              "*__Header_Subtitle__c": "<p>Page {{$Page.Number}} of {{$Page.Count}}</p>",
+              "*__Header_Title__c": "<p>About you</p>",
+              "*__Header_Top_Margin__c": "slds-m-top_none",
+              "*__Position__c": 1,
+              "*__Show_Header__c": true,
+              "*__Title__c": "Page Header"
+            },
+            {
+              "*__FormQualifiedApiName__c": "PrimaryConta",
+              "*__Header_Icon_Name__c": "utility:user",
+              "*__Header_Style__c": "outlined",
+              "*__Header_Subtitle__c": "<p>How we can reach you.</p>",
+              "*__Header_Title__c": "Your contact details",
+              "*__Position__c": 2,
+              "*__Section_Frame__c": "box",
+              "*__Show_Header__c": true,
+              "*__Title__c": "Your contact details"
+            }
+          ],
+          "totalSize": 2
+        },
+        "*__Page_Label__c": "About you",
+        "*__Position__c": 2
+      },
+      {
+        "*__Form_Template_Page_Sections__r": {
+          "done": true,
+          "records": [
+            {
+              "*__Component_Type__c": "Display Text",
+              "*__Header_Icon_Name__c": "utility:event",
+              "*__Header_Lead__c": "<p>Who is joining you and where you would like to sit.</p>",
+              "*__Header_Style__c": "hero",
+              "*__Header_Subtitle__c": "<p>Page {{$Page.Number}} of {{$Page.Count}}</p>",
+              "*__Header_Title__c": "<p>Your reservation</p>",
+              "*__Header_Top_Margin__c": "slds-m-top_none",
+              "*__Position__c": 1,
+              "*__Show_Header__c": true,
+              "*__Title__c": "Page Header"
+            },
+            {
+              "*__FormQualifiedApiName__c": "Section1",
+              "*__Header_Icon_Name__c": "utility:event",
+              "*__Header_Style__c": "outlined",
+              "*__Header_Subtitle__c": "<p>Tell us about your party.</p>",
+              "*__Header_Title__c": "Your reservation",
+              "*__Position__c": 2,
+              "*__Section_Frame__c": "box",
+              "*__Show_Header__c": true,
+              "*__Title__c": "Your reservation"
+            }
+          ],
+          "totalSize": 2
+        },
+        "*__Page_Label__c": "Your reservation",
+        "*__Position__c": 3
+      },
+      {
+        "*__Form_Template_Page_Sections__r": {
+          "done": true,
+          "records": [
+            {
+              "*__Component_Type__c": "Display Text",
+              "*__Header_Icon_Name__c": "utility:event",
+              "*__Header_Lead__c": "<p>Anything that would make it easier for you to take part.</p>",
+              "*__Header_Style__c": "hero",
+              "*__Header_Subtitle__c": "<p>Page {{$Page.Number}} of {{$Page.Count}}</p>",
+              "*__Header_Title__c": "<p>Helping you take part</p>",
+              "*__Header_Top_Margin__c": "slds-m-top_none",
+              "*__Position__c": 1,
+              "*__Show_Header__c": true,
+              "*__Title__c": "Page Header"
+            },
+            {
+              "*__FormQualifiedApiName__c": "Participatio",
+              "*__Header_Icon_Name__c": "utility:like",
+              "*__Header_Style__c": "outlined",
+              "*__Header_Subtitle__c": "<p>Tell us what would make it easier for you to take part.</p>",
+              "*__Header_Title__c": "Helping you take part",
+              "*__Position__c": 2,
+              "*__Section_Frame__c": "box",
+              "*__Show_Header__c": true,
+              "*__Title__c": "Helping you take part"
+            }
+          ],
+          "totalSize": 2
+        },
+        "*__Page_Label__c": "Helping you take part",
+        "*__Position__c": 4
+      }
+    ]
+  },
+  "title": "Fundraising Dinner RSVP",
+  "version": "3.0.2"
+}

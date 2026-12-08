@@ -12,7 +12,7 @@ It also writes a program voice for each form. When the source, the brief or you 
 
 ## When it's used
 
-Only if you say yes when ftk-start asks 'Want to choose a brand kit?' Or directly: pull the branding from this website. Run again when the website has changed.
+When you say yes to ftk-start's brand kit question, or when your form request gives the organization's website and you have no kit yet: that site is the kit's starting point. Or directly: pull the branding from this website. Run again when the website has changed.
 
 ## What you say
 
@@ -32,7 +32,7 @@ The organization's main website and the page for the program the form serves.
 - A brand kit: logos, colors with where each is used, fonts, styles, every image tagged with its page, and a copy file with the program page's wording.
 - A picker, as a file in your project (plus an optional claude.ai artifact), where you choose logo, banner, photos, colors and tone.
 - Once you confirm the kit, it is published as an artifact titled **<Organization> brand kit**: a page you can look at, `brand-kit.json` beside it with the same values, and the pictures. It is private to you until you share it, and an update keeps the same link.
-- **Nothing is saved as a file in your Salesforce org.** When you say so, the chosen pictures are loaded as public Asset Files in the Asset Library, where Flow Tool Kit's image picker lists them (images already in the org are reused). Only when you say org-wide, the colors, fonts and logo also go into the Form Style defaults (blank fields only, never overwriting), which changes every form. The pictures' names differ in every org, so they are kept with the org in `flow-tool-kit.json`, not in the kit. A new org loads them from the kit, not from the website again.
+- **Nothing is saved as a file in your Salesforce org.** When you say so, the chosen pictures are loaded as public Asset Files in the Asset Library, where Flow Tool Kit's image picker lists them (images already in the org are reused). Only when you say org-wide, the colors, fonts and logo also go into the Form Style defaults (blank fields only, never overwriting). Forms with no style of their own follow them, now and later, like the ones made by hand in Form Builder. A form Claude builds keeps its own colors, fonts and corners, from a kit or from your original. Its logo is the exception: the org's default logo shows on every form that has none of its own, the ones Claude builds too. The one exception is a form you said org-wide for when it was built: its brand is the org's default. The pictures' names differ in every org, so they are kept with the org in `flow-tool-kit.json`, not in the kit. A new org loads them from the kit, not from the website again. When chat cannot load the pictures into the org, Claude says so, changes nothing else, and offers, in order: Claude in Chrome loading them in Salesforce while you watch (when the chat has it), Claude Code loading them with the Salesforce CLI, or the steps to load them by hand, with the exact name each picture needs.
 
 ## Where the kit lives
 
@@ -63,7 +63,7 @@ A converted form that looks generic is the first thing a client notices. This ma
 
 ## Where it runs
 
-Claude Code and claude.ai chat. The site crawl is plain Python with no browser. Cowork: not tried.
+Claude Code and claude.ai chat. The site crawl is plain Python with no browser. In chat, code execution reaches package managers only by default, so Claude reads the site in Claude in Chrome when the chat has it, or asks you for the logo, one wide photo, the colors and fonts. When the site cannot be reached, Claude recommends that an Owner allow that one site (Organization settings, Capabilities: Package managers and specific domains, the site as `example.org` and `*.example.org`, then a new chat); All domains is not needed. The same goes for a picture on the site that cannot be downloaded. Cowork: not tried.
 
 ## Walkthrough demo
 
@@ -83,6 +83,6 @@ All names and data below are invented. Read the lines aloud as a video script: y
 
 **You:** A.
 
-**Result.** "Riverbend Arts Fund brand kit" is in your Claude account, with its link. The logo and banner are in the org's Asset Library. Next form, in this org or another, Claude finds the kit by its title and asks: use your brand kit?
+**Result.** "Riverbend Arts Fund brand kit" is in your Claude account, with its link. The logo and banner are in the org's Asset Library. Next form, in this org or another, Claude finds the kit in your Claude account, names it and asks whether to use it. A kit somebody shared with you is named as shared and never recommended. A form for another organization never gets it without your yes, and someone signed in to Claude without the kit reads that the form has the plugin's own look.
 
 [Back to all skills](../README.md)

@@ -16,7 +16,9 @@ Forms and form components work on these objects:
 | Form Submission, Form Template, Form Page, Form Page Section, Survey Response | Flow Tool Kit objects |
 | Hub Request, Hub Acceptance Criterion, Hub Project | Client Hub objects (Common-Unite package) |
 
-A form built on any other object shows "Object Is Not Available Within the Free Version". Site Design Blocks work on Account, Contact, Case, Lead and Form Template records, and show a "Not available in free version" notice on other records.
+A form built on any other object shows "Object Is Not Available Within the Free Version".
+
+Site Design Blocks can be used on pages with no record, and on record pages of Account, Contact, Case, Lead and Form Template only. On a record page of any other object, the block shows a "Not available in free version" notice instead of its content, whether or not it shows the record's fields. This holds for every visitor, including one who cannot read the record. If the block cannot tell whether the free version applies, or which object the page's record is, it tries again a few times. If it still cannot tell, it shows nothing, and the browser console says why.
 
 ## Form Submission Allowance
 

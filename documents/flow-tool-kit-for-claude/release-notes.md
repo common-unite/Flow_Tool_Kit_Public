@@ -2,6 +2,147 @@
 
 What changed in each Flow Tool Kit for Claude release, newest first. How a release reaches you: [Update](README.md#update).
 
+## 2.2.7
+
+2.2.7 makes new fields from chat fast: one yes for the whole list, the fields created together, and one check at the end.
+
+### Before you start
+
+- **The design systems are unchanged.** FlowToolKit Forms stays 2.2.4 and Site Blocks stays 2.2.2, so there is nothing to update there.
+- **Nothing else changes.** Permission sets, choices added to a field, the form's records and the Claude Code path work as before. (#320)
+
+### New fields from chat: one yes, created together, checked once
+
+- **One yes for the whole list of new fields.** The question still shows every field with its label, type and object. After your yes, Claude creates all of them together, in parallel, instead of one at a time. (#320)
+- **No discover or describe for fields.** The skill now holds the exact address (`POST /headless/metadata/CustomField`), the request shape and the Headless 360 skill that takes a new field, so Claude goes straight to creating them. Only if the connector refuses that skill does Claude look it up, once for all the fields, and send them again under the same yes. (#320)
+- **A timeout no longer asks you again.** When a field's answer is lost or unclear (a timeout, a server error, no answer), Claude first looks for it by name. If it is there, it is kept. If it is not, it is sent once more under the yes you already gave. A field that is still not there after that, or one Salesforce refuses, is named with its own error once every answer is in, and Claude asks before trying again. (#320)
+- **One check at the end.** Claude reads every new field's stored name back in one read, then reads their definitions together and checks them once. The result names each field that failed, what went wrong and what Salesforce stored. Salesforce's Tooling API returns a field's full definition for one field per query, so the definitions go out as one message of parallel reads. (#320)
+
+Why it matters: in a live build, 11 new fields took about 17 minutes, with one connector timeout and a second yes asked for after it. Fields now go out together, and a retry from the list you approved needs no new yes.
+
+## 2.2.6
+
+2.2.6 makes the form you approve on the canvas the form that is built: short choice sets sit side by side, a whole name on a Contact or Lead is split on the canvas, and the build question names every change made since the canvas you approved.
+
+### Before you start
+
+- **The design systems are unchanged.** FlowToolKit Forms stays 2.2.4 and Site Blocks stays 2.2.2, so there is nothing to update there.
+- **A plan drawn before 2.2.6 whose short choice set has a number of columns** is changed to side by side at its next drawing, and the drawing says so. (#312)
+
+### The canvas you approve is the form you get
+
+- **Short choice sets wrap at content width.** A question with four or fewer short choices (such as four vehicle checkboxes printed in one row on a paper form) now sits side by side and wraps at content width, the original look included. Before, a PDF's row could be copied as four fixed-width columns. A longer list keeps the columns you chose. If you really want set columns on a short list, say so and the design keeps them. (#312)
+- **A whole name on Contact or Lead is two questions on the canvas.** Salesforce builds a Contact's or Lead's Name from First Name and Last Name, so a form cannot save one "Full name" there. The design now stops and asks for First name and Last name on the canvas, so the split is shown before you approve it, not made at the build. (#313)
+- **The build question names every change since the canvas you approved.** If the plan changed after the canvas was drawn (a question added, left out, moved to another section, relabelled, a choice added or removed, required changed, a layout or a page text changed), the build question lists each one under "Changed since the canvas you approved", in chat and in Claude Code. Redraw and publish the canvas to see them there first, or answer the question with them named. (#313)
+- **An address beside other questions.** The design's note about it now says to move them in the design, before you approve it, never at the build. (#313)
+
+Why it matters: in a demo build, the approved canvas showed one Full name field and the home address inside the applicant's section, and the built form had First and Last name and a separate Home Address section, with nothing said. What you approve should be what you get.
+
+## 2.2.5
+
+2.2.5 keeps your form in its design canvas instead of in files, checks every yes the same way, makes a rebuild say what it takes off, stops a slow org from holding a build for good, names the questions a public form hides from visitors, and gives your brand pictures a way into the org from chat.
+
+### Before you start
+
+- **The design systems are unchanged.** FlowToolKit Forms stays 2.2.4 and Site Blocks stays 2.2.2, so there is nothing to update there.
+- **A canvas drawn before 2.2.5 holds no plan.** To pick such a form up in a new chat, Claude says so and offers to draw it again. (#284)
+- **Forms already built do not change until you rebuild them.** A rebuild also clears a submission map entry left behind by a question an earlier rebuild took off. (#294)
+- **Your next build of a public form may name questions your visitors cannot see.** They were hidden before too; now you are told. When it names a permission set for the site's guest user, choose the narrowest one: a set that opens more than the form's fields opens that to anyone who is not signed in. (#295)
+
+### Your form lives in its canvas
+
+- **A chat ends with your canvas link, not a list of files.** Claude no longer hands you `plan.json`, `field-audit.csv` or `flow-tool-kit.json` at the end of a design, and no longer suggests adding them to a claude.ai Project. (#284)
+- **The canvas keeps the form and your org's settings:** the org's name, edition, audiences, brand kit link and platforms, and your design system links. It never holds the org's alias or the connector's name, because you may share the canvas with a client. (#284)
+- **To pick a form up in a new chat, paste its canvas link** and say what you want. Claude says in one line which form and org it found, and carries on. After a chat build, the form's Salesforce Ids go back into the canvas, so the next build updates the same form. (#284)
+- **Ask for the files whenever you want them.** "Send me the files" still gets you the plan, the field audit and the settings file. A settings file you already keep in a claude.ai Project is still read; when it and the canvas disagree, the newer answers win, and Claude says which it used. Claude Code is unchanged: the files stay in your project folder. (#284)
+- **A canvas that opens too small says why.** Each drawing prints the canvas's size and the zoom it opens at. If a canvas opens at 1% or shows a speck, Claude reads the published canvas back and names the board or note that caused it. (#263)
+
+### Your yes
+
+- **Adding a value to a global value set takes the same yes as everything else.** In Claude Code, a yes that adds something ("Yes, and add Closed as well") is refused and the question is asked again. Every plain answer that worked before still does. (#269)
+- **A yes may repeat what the question already says.** "Yes, create that permission set. Please don't assign it to anyone." is a yes to a question that says the set is given to nobody. A sentence that asks for more, changes something or names someone is still refused. (#293)
+- **"Yes, assign it to that user" is a yes.** When chat names one person to get a form's permission set, a plain yes, "that user" or "that person" is enough. When it names two or more people, name them. (#277)
+
+### Building a form
+
+- **A rebuild names each question it takes off a section,** by its label, in its update question. The section's submission map no longer keeps an entry for that question, and the build's warnings name what it left out. (#294)
+- **A rebuild stops when it cannot read the words on a record,** and names the record, instead of keeping those words and saying nothing. A plan made by hand with a broken build entry stops at once with a plain message. (#274)
+- **A slow org no longer holds the build for good.** In Claude Code, every call to your org has a time limit. A read with no answer in two minutes is tried once more; a save with none in five minutes is never sent again, because it may have been saved. Either way the build stops and says which call it was and what it had already written. If your org is known to be slow, set `FTK_ORG_CALL_SECONDS` to a longer limit before you build. (#278)
+- **You can see what the build is doing.** It prints one line per stage while it runs, and reads every choice question's values for an object in one call instead of one per question. (#278)
+- **Chat states your form's numbers from the plan.** The number of questions, pages and new fields, and whether Save Progress is on, come from the plan as it is now, and a change Claude says it made is made first. It no longer lists other forms in your org that this form does not use. (#277)
+- **A form whose org is not in your settings file no longer borrows another org's settings:** no other org's edition, audiences, name prefix or field catalog. Claude names the org Id and uses the defaults. A settings file that is cut off is explained in plain words, with what to do. (#275)
+
+### Public forms
+
+- **The questions a visitor cannot see are named.** Signed out on a site, a question shows only when the site's guest user can read its field, and that includes Flow Tool Kit's own fields: Form Flow User opens only some of them. After every build, in chat and in Claude Code, you are told each question a site's guest user cannot read, on which site, and the permission sets that open it, so you can fix it in Setup before you share the link. (#295)
+
+### Your brand
+
+- **When chat cannot load your brand pictures into Salesforce,** or your form's logo, banner or tile is not in the org yet, Claude says so before anything is built and offers, in this order: Claude in Chrome loading them while you watch (when your chat has it), Claude Code loading them with the Salesforce CLI, or the steps to do it by hand in Files, with the exact name each picture must have. (#290)
+- **When your website cannot be reached from chat,** Claude always gives an Owner the steps to allow just that site and its subdomains, then to start a new chat. (#277)
+- **A form with no brand kit has emails in its own look,** the same as the form. Your org's default logo still shows; your org's saved brand color and fonts no longer appear on that form's emails. (#275)
+
+## 2.2.4
+
+2.2.4 makes the review canvas and the built form agree in more places, makes building from chat safer, always asks about your brand, puts questions about a person or an organization on the record they belong to, and adds five design rules from a form review.
+
+### Before you start
+
+- **FlowToolKit Forms has a new version, 2.2.4.** Site Blocks is unchanged and stays 2.2.2. Ask Claude to "check my Flow Tool Kit design systems": it offers the update and never replaces yours without asking.
+- **Forms already built do not change until you rebuild them,** and a rebuild asks first, naming each thing it changes. (#249, #261, #262)
+- **A plan drawn before 2.2.4 is stopped by the build,** with the words to draw it again. If a form shows gaps where its section titles belong, draw its plan again and rebuild it. (#249)
+- **New forms look a little different inside Salesforce.** Every build now saves the question label weight, regular (400) unless your plan says otherwise, so Preview Form no longer shows questions in bold while the site and the canvas do not. A rebuild of an older form names this in its question. (#262)
+- **A Divider heading nobody can read now stops the design.** A bookmark or pill heading on the packaged green was built before; drawn or rebuilt now, it stops and says what to change: the divider style, the Divider display, or a Form Theme with a darker brand color. The form in your org stays as it is. (#262)
+- **A form built before 2.2.4 keeps its answers where they are.** A design that asks a person's details on Form Submission stops the next time it is drawn, with a note on how to move that section onto Contact with its Form Template Mapping, or you record why you keep it as it is. (#286)
+
+### The canvas shows the form that gets built
+
+- **Section headings show on the form.** A form drawn with colored section headings is built with them as bands, as the canvas draws them. Before, the canvas showed a navy band with white words and the form put those white words on white. (#249)
+- **A heading nobody can read stops the design and the build.** Every page, section, address and divider heading is measured on what is really behind it, in chat and in Claude Code, and the message says what to change. (#249)
+- **The form keeps its own heading band, card color, section color and label weight,** whatever your org's style defaults are, and a new form is built on the packaged Form Default theme or the one your plan names. (#249)
+- **The banner, page heading and address heading are drawn as the form shows them,** and a section icon that would vanish on a band in your brand color is left off. (#249)
+- **A page's own text and the footer are drawn.** The page's text sits under its heading, and every page and the review screen end with the footer's line and text, in the form's own color. Dividers and the bar beside an instruction are drawn in the colors the form uses. (#258, #259)
+- **An address's parts carry their own labels,** the ones the form shows. (#262)
+- **A picture that will not be on the form is not drawn as if it were.** A logo not loaded into your org is marked with a note, and the question before the build says so. (#262)
+- **A Divider heading is drawn in the colors the form shows.** (#267)
+- **A canvas nobody could see stops before it is drawn,** and the run names what made it open at 1%. (#263)
+
+### Reading the form you bring
+
+- **A section's number is written once.** "1 Section 1: Applicant Information" becomes "Section 1: Applicant Information". When the words cannot tell, nothing is changed and you are asked. (#255)
+- **A framed section keeps its questions in its box,** including the ones that show only after an answer. A block you say is meant to stand under the box stays there. (#256)
+
+### Building from chat
+
+- **A form built in chat is compared as it goes.** Each page and section is compared with your design right after it is sent, and the form is called built only when every record matched. A difference is said in plain words. (#247)
+- **A permission set your org already has can be used.** Claude finds it, reads all of it, and asks before giving it to anyone. A set that opens anything else is left alone, with why. A new set gets a name and a label of its own. (#248)
+- **A rebuild empties the texts your design no longer has,** such as a page's old description, and the question names each one. A text you typed yourself in Form Builder stays. Your plan keeps the form's Id, so a build that stopped part way is finished, never made twice. (#266)
+- **A yes in your own words goes through.** "That works. Yes, build it in Riverside UAT." is a yes. A condition, another org or a second request in the same message is still not. (#245)
+- **A refused answer closes its question.** Chat asks again and shows the words that were refused; no piece of them counts. (#260)
+- **A long question keeps its whole words.** Salesforce allows 40 characters for a field's label, so a new field's label is now cut at a whole word ("Which vehicles can you drive?", never "Which vehicles can you drive? (select al"). The build's questions and its comparison name each field by its whole question, with the shorter label beside it, and form migration's Field Plan cuts labels the same way. A field made earlier keeps its label; rename it in Setup if you like. (#291)
+
+### Your brand
+
+- **A new form asks about your brand.** With no brand named, Claude looks for your brand kit in your Claude account, names the one it finds and asks. A form for another organization never gets a kit without your yes. (#261)
+- **A form never shows parts of two brands.** A form built without a kit now saves its own button text color, heading weight and button corners, so what shows is what the canvas drew. (#261)
+- **Your brand is always asked about** when no brand kit is chosen or found, before anything is drawn. A website in your request or your form is where the brand kit starts. In chat, Claude asks for exactly what it could not read from the site. (#276)
+- **The brand kit's picks page shows pictures.** The image library it needs is installed first, and a page without thumbnails says so and still shows the pictures from the website's own address. (#281)
+- **In chat, when your website cannot be reached,** Claude gives an Owner the steps to allow just that one site. All domains is not needed. (#281)
+
+### Questions about a person or an organization
+
+- **On both editions, questions about a Contact, Account, Lead, Case or Campaign go on a form built on that object,** each field mapped on the Form Builder's **Form Template Mapping** tab. The packaged conversion flows fill the record, so a new field never needs a conversion flow change. (#286)
+- **A design that asks those questions on Form Submission stops before it is drawn,** and the message names each question, the field it belongs on and the fix. Long answers, survey responses, consent and signature, and household rows still stay on Form Submission. If your org's own conversion reads them there, say so and the design records your choice. (#286)
+- **An emergency contact or a reference goes on the Contact 2 fields,** so nobody's answers are written over the person filling in the form. (#286)
+
+### Design rules from a form review
+
+- **Agreements, waivers and policies are linked or shown** in a section that stays closed until the respondent opens it. The design check warns when a page asks for agreement to a document it neither links to nor holds. (#280)
+- **Long answers get a taller box,** 120px instead of two lines, unless you set a height yourself. (#280)
+- **A list an organization may want longer or shorter is one Repeater,** instead of numbered copies such as "Reference 1" and "Reference 2". (#280)
+- **The stages overview shows the form's title only where your form does.** (#280)
+- **An intro or About page is never empty.** It holds a real description, and the canvas draws the page's body text where the form shows it. (#280)
+
 ## 2.2.3
 
 2.2.3 says who makes the plugin and where to ask for help.

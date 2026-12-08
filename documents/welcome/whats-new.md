@@ -2,11 +2,24 @@
 
 > The latest features and improvements in Flow Tool Kit.
 
-## Latest Release: v5.6
+## Latest Release: v5.7
 
 {% hint style="info" %}
 **Install or upgrade:** get the latest release from the [Common-Unite install page](https://install.common-unite.com/products).
 {% endhint %}
+
+**New features**
+
+- **Limit the record types a form offers, from the Form Builder**: a Record Type question's Included and Excluded lists now hold the object's record types, in a Flow screen, on a New or Edit override and on a Form Template.
+
+**Bug fixes**
+
+- **The record type picked on New now reaches the form**: a form that replaces the New button lists the user's record types, starts on the one picked, and runs rules on Record Type from the start.
+- **A Form Component set to Review stays in the Form Builder's list** and opens for editing.
+
+See the [5.7 release notes](../release-notes/release-5.7.md) for every new feature and fix.
+
+## v5.6
 
 **New features**
 
@@ -109,6 +122,7 @@ Key highlights from recent releases:
 
 | Version | Highlights |
 |---------|-----------|
+| [v5.7](../release-notes/release-5.7.md) | Limit the record types a form offers from the Form Builder, the record type picked on New reaches the form, Review Form Components stay in the builder's list |
 | [v5.6](../release-notes/release-5.6.md) | Edit Form picker for Repeater and Table sections, resume links bring back every row, rows belong to the submission's owner, record component surveys save their total and answers, Table Min and Max |
 | [v5.5](../release-notes/release-5.5.md) | Radio questions keep the form's choices on a phone, repeater and table rows convert on the first pass and fill their mapped fields, attestation check alignment, installer resets the whole cache |
 | [v5.4](../release-notes/release-5.4.md) | Email address check, Banner logo and colors from the template, help links in the builders, review screen dates and uploads, installs without Orders |

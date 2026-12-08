@@ -84,6 +84,16 @@ Each row is a full form field, and its editor under Customize Section Fields car
 
 ![The survey-button option cards the stacked mobile layout renders for each question](../.gitbook/assets/246-survey-buttons-demo.gif)
 
+## In the PDFs
+
+* **Full PDF** (Form Submission Print and the Form Template preview): the matrix prints the way the form draws it, with the scale across the top, one row per question, a filled radio under each answer and empty radios in the other columns. Every second row is shaded. Long questions wrap inside their column, and a scale of up to eleven points fits the page width. A Form Template preview prints the matrix with no answers marked.
+* **Simple PDF** (Form Submission Simple Print and the Simple Form Template preview): each question prints on its own line with its answer's scale label, such as "Very good", never the stored number. An option label set in the Form Builder (for example "Neutral" for Neither Agree nor Disagree) is the one printed.
+* The columns are the ones the form offers: the Number-mode scale, or in Picklist mode the first field's options in the Form Builder's order and under its option labels. An answer that matches no column prints as stored, under the question in the Full PDF.
+* Answers always print as plain text; formatting you put in a question or scale label prints as formatting.
+* A Likert Matrix inside a Repeater prints its rows only as plain values in the Simple PDF, and not in the Full PDF yet.
+
+![A Picklist-mode and a Number-mode Likert matrix in the Full PDF](../.gitbook/assets/1406-likert-table-full-pdf.png)
+
 ## Good to know
 
 * In Picklist mode the **first assigned field defines the scale**. Rows whose own option sets differ still render the first field's columns, so choose fields that share a value set.

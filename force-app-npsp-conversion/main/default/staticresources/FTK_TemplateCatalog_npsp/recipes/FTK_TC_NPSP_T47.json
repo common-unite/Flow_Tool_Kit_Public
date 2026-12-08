@@ -1,0 +1,278 @@
+{
+  "campaign": null,
+  "components": {
+    "Section1": {
+      "*__Active__c": true,
+      "*__Form_Object__r": {
+        "QualifiedApiName": "*__Form_Submission"
+      },
+      "*__ObjectApiName__c": "*__Form_Submission__c",
+      "*__VersionId__c": "T47_Section1_v0",
+      "*__Version__c": 0,
+      "*__sections__r": [
+        {
+          "*__fields__r": [
+            {
+              "*__customLabel__c": "Neighborhood or community",
+              "*__fieldName__c": "*__Text_Question_1__c",
+              "*__position__c": 1,
+              "QualifiedApiName": "T47_Section1_q1"
+            },
+            {
+              "*__customLabel__c": "Your age range",
+              "*__fieldName__c": "*__Age_Range__c",
+              "*__position__c": 2,
+              "QualifiedApiName": "T47_Section1_q2"
+            },
+            {
+              "*__customLabel__c": "What are the most important needs in your community?",
+              "*__fieldName__c": "*__Long_Text_Question_1__c",
+              "*__position__c": 3,
+              "*__required__c": true,
+              "QualifiedApiName": "T47_Section1_q3"
+            },
+            {
+              "*__customLabel__c": "Which groups or places are most affected?",
+              "*__fieldName__c": "*__Long_Text_Question_2__c",
+              "*__position__c": 4,
+              "QualifiedApiName": "T47_Section1_q4"
+            }
+          ],
+          "*__position__c": 1,
+          "*__sectionType__c": "inputSection",
+          "QualifiedApiName": "T47_Section1_main"
+        }
+      ],
+      "*__type__c": "form",
+      "Label": "Your community",
+      "QualifiedApiName": "T47_Section1"
+    },
+    "Section2": {
+      "*__Active__c": true,
+      "*__Form_Object__r": {
+        "QualifiedApiName": "*__Form_Submission"
+      },
+      "*__ObjectApiName__c": "*__Form_Submission__c",
+      "*__VersionId__c": "T47_Section2_v0",
+      "*__Version__c": 0,
+      "*__sections__r": [
+        {
+          "*__Likert_Mode__c": "Picklist",
+          "*__fields__r": [
+            {
+              "*__customLabel__c": "Affordable housing",
+              "*__fieldName__c": "*__Importance_Question_1__c",
+              "*__position__c": 1,
+              "QualifiedApiName": "T47_Section2_q1"
+            },
+            {
+              "*__customLabel__c": "Access to healthy food",
+              "*__fieldName__c": "*__Importance_Question_2__c",
+              "*__position__c": 2,
+              "QualifiedApiName": "T47_Section2_q2"
+            },
+            {
+              "*__customLabel__c": "Jobs and training",
+              "*__fieldName__c": "*__Importance_Question_3__c",
+              "*__position__c": 3,
+              "QualifiedApiName": "T47_Section2_q3"
+            },
+            {
+              "*__customLabel__c": "Programs for young people",
+              "*__fieldName__c": "*__Importance_Question_4__c",
+              "*__position__c": 4,
+              "QualifiedApiName": "T47_Section2_q4"
+            },
+            {
+              "*__customLabel__c": "Health and mental health services",
+              "*__fieldName__c": "*__Importance_Question_5__c",
+              "*__position__c": 5,
+              "QualifiedApiName": "T47_Section2_q5"
+            },
+            {
+              "*__customLabel__c": "Safety and transportation",
+              "*__fieldName__c": "*__Importance_Question_6__c",
+              "*__position__c": 6,
+              "QualifiedApiName": "T47_Section2_q6"
+            }
+          ],
+          "*__position__c": 1,
+          "*__sectionType__c": "likertSection",
+          "QualifiedApiName": "T47_Section2_main"
+        }
+      ],
+      "*__type__c": "form",
+      "Label": "How important is each of these to you?",
+      "QualifiedApiName": "T47_Section2"
+    },
+    "Section3": {
+      "*__Active__c": true,
+      "*__Form_Object__r": {
+        "QualifiedApiName": "*__Form_Submission"
+      },
+      "*__ObjectApiName__c": "*__Form_Submission__c",
+      "*__VersionId__c": "T47_Section3_v0",
+      "*__Version__c": 0,
+      "*__sections__r": [
+        {
+          "*__fields__r": [
+            {
+              "*__customLabel__c": "What strengths or resources could help address these needs?",
+              "*__fieldName__c": "*__Long_Text_Question_3__c",
+              "*__position__c": 1,
+              "QualifiedApiName": "T47_Section3_q1"
+            },
+            {
+              "*__customLabel__c": "What should organizations like ours prioritize?",
+              "*__fieldName__c": "*__Long_Text_Question_4__c",
+              "*__position__c": 2,
+              "QualifiedApiName": "T47_Section3_q2"
+            }
+          ],
+          "*__position__c": 1,
+          "*__sectionType__c": "inputSection",
+          "QualifiedApiName": "T47_Section3_main"
+        }
+      ],
+      "*__type__c": "form",
+      "Label": "Ideas for action",
+      "QualifiedApiName": "T47_Section3"
+    }
+  },
+  "id": "T47",
+  "notes": [
+    "Creates an active template that is ready to share. Read the questions, the confirmation message and the offline message, and make them yours before you send the link.",
+    "Leaving out name and email questions does not guarantee anonymity. Check how you share the survey and who can see responses."
+  ],
+  "packaged": {},
+  "schemaVersion": 2,
+  "template": {
+    "formTemplate": {
+      "*__Button_Alignment__c": "spread",
+      "*__Buttons_Position__c": "Footer",
+      "*__Confirmation_Page_Label__c": "Thank you",
+      "*__Confirmation_Page_Message__c": "<p>Thank you for adding your voice.</p><p><br></p><p>We will combine what you told us with responses from across the community and share what we learn, along with what we plan to do about it.</p><p><br></p><p>Thank you for helping us listen first.</p>",
+      "*__Enable_Form_Analytics__c": true,
+      "*__Form_Template_Subtitle__c": "Tell us what matters most where you live.",
+      "*__Offline_Message__c": "<p><strong>Community Needs Survey is not open right now.</strong></p><p><br></p><p>Thank you for your interest. We are not accepting responses at the moment.</p><p><br></p><p><strong>Opens:</strong> {{$datetime.$Template.*__Start_Date__c}}</p><p><strong>Closes:</strong> {{$datetime.$Template.*__Close_Date__c}}</p><p><br></p><p>If you have a question in the meantime, please contact our team and we will be glad to help.</p>",
+      "*__Prefill_Template__r": {
+        "*__Campaign_Member_Status__c": "Responded",
+        "RecordType": {
+          "DeveloperName": "Survey"
+        }
+      },
+      "*__Results_Target_Score__c": 4,
+      "*__Stage_Indicator_Type__c": "base",
+      "*__Submit_Button_Label__c": "Submit"
+    },
+    "formTemplatePages": [
+      {
+        "*__Button_Label__c": "Get Started",
+        "*__Form_Template_Page_Sections__r": {
+          "done": true,
+          "records": [
+            {
+              "*__Component_Section_Text__c": "<p><strong>We want our work to reflect what this community actually needs. Your answers will help us decide where to focus and who to work with.</strong></p><p><br></p><p>There are two short pages of questions. Most take a single tap, and nothing asks for your name.</p><p><br></p><p>This survey takes about 5 minutes. You do not need to share your name.</p>",
+              "*__Component_Type__c": "Display Text",
+              "*__Header_Icon_Name__c": "utility:survey",
+              "*__Header_Lead__c": "<p>Tell us what matters most where you live.</p>",
+              "*__Header_Style__c": "hero",
+              "*__Header_Subtitle__c": "<p>Community Needs Survey</p>",
+              "*__Header_Title__c": "<p>Welcome</p>",
+              "*__Header_Top_Margin__c": "slds-m-top_none",
+              "*__Position__c": 1,
+              "*__Show_Header__c": true,
+              "*__Title__c": "Welcome"
+            }
+          ],
+          "totalSize": 1
+        },
+        "*__Page_Label__c": "Welcome",
+        "*__Position__c": 1,
+        "*__Visibility__c": "External Only"
+      },
+      {
+        "*__Form_Template_Page_Sections__r": {
+          "done": true,
+          "records": [
+            {
+              "*__Component_Type__c": "Display Text",
+              "*__Header_Icon_Name__c": "utility:survey",
+              "*__Header_Lead__c": "<p>Where you live and what matters most there.</p>",
+              "*__Header_Style__c": "hero",
+              "*__Header_Subtitle__c": "<p>Page {{$Page.Number}} of {{$Page.Count}}</p>",
+              "*__Header_Title__c": "<p>Your community</p>",
+              "*__Header_Top_Margin__c": "slds-m-top_none",
+              "*__Position__c": 1,
+              "*__Show_Header__c": true,
+              "*__Title__c": "Page Header"
+            },
+            {
+              "*__FormQualifiedApiName__c": "Section1",
+              "*__Header_Icon_Name__c": "utility:world",
+              "*__Header_Style__c": "outlined",
+              "*__Header_Subtitle__c": "<p>Tell us about your community in your own words.</p>",
+              "*__Header_Title__c": "Your community",
+              "*__Position__c": 2,
+              "*__Section_Frame__c": "box",
+              "*__Show_Header__c": true,
+              "*__Survey_Section__c": true,
+              "*__Title__c": "Your community"
+            },
+            {
+              "*__FormQualifiedApiName__c": "Section2",
+              "*__Header_Icon_Name__c": "utility:slack_thumbs_up",
+              "*__Header_Style__c": "outlined",
+              "*__Header_Subtitle__c": "<p>Rate each issue. Choose one answer per row.</p>",
+              "*__Header_Title__c": "How important is each of these to you?",
+              "*__Position__c": 3,
+              "*__Section_Frame__c": "box",
+              "*__Show_Header__c": true,
+              "*__Survey_Section__c": true,
+              "*__Title__c": "How important is each of these to you?"
+            }
+          ],
+          "totalSize": 3
+        },
+        "*__Page_Label__c": "Your community",
+        "*__Position__c": 2
+      },
+      {
+        "*__Form_Template_Page_Sections__r": {
+          "done": true,
+          "records": [
+            {
+              "*__Component_Type__c": "Display Text",
+              "*__Header_Icon_Name__c": "utility:survey",
+              "*__Header_Lead__c": "<p>What could help, and where we should focus.</p>",
+              "*__Header_Style__c": "hero",
+              "*__Header_Subtitle__c": "<p>Page {{$Page.Number}} of {{$Page.Count}}</p>",
+              "*__Header_Title__c": "<p>Ideas for action</p>",
+              "*__Header_Top_Margin__c": "slds-m-top_none",
+              "*__Position__c": 1,
+              "*__Show_Header__c": true,
+              "*__Title__c": "Page Header"
+            },
+            {
+              "*__FormQualifiedApiName__c": "Section3",
+              "*__Header_Icon_Name__c": "utility:comments",
+              "*__Header_Style__c": "outlined",
+              "*__Header_Subtitle__c": "<p>Tell us where you would start.</p>",
+              "*__Header_Title__c": "Ideas for action",
+              "*__Position__c": 2,
+              "*__Section_Frame__c": "box",
+              "*__Show_Header__c": true,
+              "*__Survey_Section__c": true,
+              "*__Title__c": "Ideas for action"
+            }
+          ],
+          "totalSize": 2
+        },
+        "*__Page_Label__c": "Ideas for action",
+        "*__Position__c": 3
+      }
+    ]
+  },
+  "title": "Community Needs Survey",
+  "version": "3.0.1"
+}

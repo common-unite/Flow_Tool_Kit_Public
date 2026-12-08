@@ -1,0 +1,336 @@
+{
+  "campaign": null,
+  "components": {
+    "Participatio": {
+      "*__Active__c": true,
+      "*__Form_Object__r": {
+        "QualifiedApiName": "*__Form_Submission"
+      },
+      "*__ObjectApiName__c": "*__Form_Submission__c",
+      "*__VersionId__c": "T27_Participatio_v0",
+      "*__Version__c": 0,
+      "*__sections__r": [
+        {
+          "*__fields__r": [
+            {
+              "*__booleanType__c": "checkbox",
+              "*__customLabel__c": "I would like to talk about an accommodation",
+              "*__fieldName__c": "*__Accessibility_Needs__c",
+              "*__position__c": 1,
+              "QualifiedApiName": "T27_Participatio_q1"
+            },
+            {
+              "*__customLabel__c": "How can we support your participation?",
+              "*__fieldName__c": "*__Accessibility_Detail__c",
+              "*__position__c": 2,
+              "QualifiedApiName": "T27_Participatio_q2"
+            },
+            {
+              "*__customLabel__c": "Dietary needs",
+              "*__fieldName__c": "*__Dietary_Restrictions__c",
+              "*__position__c": 3,
+              "QualifiedApiName": "T27_Participatio_q3"
+            },
+            {
+              "*__customLabel__c": "Other dietary details",
+              "*__fieldName__c": "*__Dietary_Restrictions_Other__c",
+              "*__position__c": 4,
+              "QualifiedApiName": "T27_Participatio_q4"
+            }
+          ],
+          "*__position__c": 1,
+          "*__sectionType__c": "inputSection",
+          "QualifiedApiName": "T27_Participatio_main"
+        }
+      ],
+      "*__type__c": "form",
+      "Label": "Helping you take part",
+      "QualifiedApiName": "T27_Participatio"
+    },
+    "Section1": {
+      "*__Active__c": true,
+      "*__Form_Object__r": {
+        "QualifiedApiName": "*__Form_Submission"
+      },
+      "*__ObjectApiName__c": "*__Form_Submission__c",
+      "*__VersionId__c": "T27_Section1_v0",
+      "*__Version__c": 0,
+      "*__sections__r": [
+        {
+          "*__fields__r": [
+            {
+              "*__customLabel__c": "Camp or session",
+              "*__fieldName__c": "*__Text_Question_1__c",
+              "*__position__c": 1,
+              "*__required__c": true,
+              "QualifiedApiName": "T27_Section1_q1"
+            },
+            {
+              "*__customLabel__c": "Camper date of birth",
+              "*__fieldName__c": "*__Date__c",
+              "*__position__c": 2,
+              "QualifiedApiName": "T27_Section1_q2"
+            },
+            {
+              "*__customLabel__c": "Shirt size",
+              "*__fieldName__c": "*__Shirt_Size__c",
+              "*__position__c": 3,
+              "QualifiedApiName": "T27_Section1_q3"
+            },
+            {
+              "*__customLabel__c": "Preferred dates",
+              "*__fieldName__c": "*__Text_Question_2__c",
+              "*__position__c": 4,
+              "QualifiedApiName": "T27_Section1_q4"
+            },
+            {
+              "*__customLabel__c": "What is the camper excited to try?",
+              "*__fieldName__c": "*__Long_Text_Question_1__c",
+              "*__position__c": 5,
+              "QualifiedApiName": "T27_Section1_q5"
+            }
+          ],
+          "*__position__c": 1,
+          "*__sectionType__c": "inputSection",
+          "QualifiedApiName": "T27_Section1_main"
+        }
+      ],
+      "*__type__c": "form",
+      "Label": "Camp plans",
+      "QualifiedApiName": "T27_Section1"
+    },
+    "Section2": {
+      "*__Active__c": true,
+      "*__Form_Object__r": {
+        "QualifiedApiName": "*__Form_Submission"
+      },
+      "*__ObjectApiName__c": "*__Form_Submission__c",
+      "*__VersionId__c": "T27_Section2_v0",
+      "*__Version__c": 0,
+      "*__sections__r": [
+        {
+          "*__fields__r": [
+            {
+              "*__customLabel__c": "Authorized pickup contact details",
+              "*__fieldName__c": "*__Text_Question_3__c",
+              "*__position__c": 1,
+              "QualifiedApiName": "T27_Section2_q1"
+            },
+            {
+              "*__customLabel__c": "What should staff discuss with the guardian?",
+              "*__fieldName__c": "*__Long_Text_Question_2__c",
+              "*__position__c": 2,
+              "QualifiedApiName": "T27_Section2_q2"
+            },
+            {
+              "*__booleanType__c": "checkbox",
+              "*__customLabel__c": "You may use photos or video of the camper",
+              "*__fieldName__c": "*__Photo_Video_Consent__c",
+              "*__position__c": 3,
+              "QualifiedApiName": "T27_Section2_q3"
+            },
+            {
+              "*__booleanType__c": "checkbox",
+              "*__customLabel__c": "I am the parent or guardian and I give permission to attend",
+              "*__fieldName__c": "*__Agree_Consent__c",
+              "*__position__c": 4,
+              "*__required__c": true,
+              "QualifiedApiName": "T27_Section2_q4"
+            }
+          ],
+          "*__position__c": 1,
+          "*__sectionType__c": "inputSection",
+          "QualifiedApiName": "T27_Section2_main"
+        }
+      ],
+      "*__type__c": "form",
+      "Label": "Family coordination",
+      "QualifiedApiName": "T27_Section2"
+    }
+  },
+  "id": "T27",
+  "notes": [
+    "Creates an active template that is ready to share. Read the questions, the confirmation message and the offline message, and make them yours before you send the link.",
+    "The confirmation email is the package's built-in email with this template's wording: edit the wording in the form's settings, or choose your own email template on the Automated Emails tab.",
+    "Add your organization’s reviewed guardian permissions and participation terms before you publish."
+  ],
+  "packaged": {
+    "Formb6hl1ekf": "form:Form_b6hl1ekf3_b6hl1em9e3h06o3l071d89YAA",
+    "PrimaryConta": "form:Primary_Contact_Default"
+  },
+  "schemaVersion": 2,
+  "template": {
+    "formTemplate": {
+      "*__Button_Alignment__c": "spread",
+      "*__Buttons_Position__c": "Footer",
+      "*__Confirmation_Page_Label__c": "Thank you",
+      "*__Confirmation_Page_Message__c": "<p>Thank you. Your camp application has been received.</p><p><br></p><p>We will review it and email the parent or guardian about placement, forms and payment. Spaces are limited, so we confirm places as quickly as we can.</p><p><br></p><p>We hope to see you at camp this summer.</p>",
+      "*__Conversion_Rules__c": "Contact1;Contact2",
+      "*__Conversion_Type__c": "Contact(s)",
+      "*__Email_Template_Body_Confirmation__c": "<p>Thank you. Your camp application has been received.</p><p><br></p><p>We will review it and email the parent or guardian about placement, forms and payment. Spaces are limited, so we confirm places as quickly as we can.</p><p><br></p><p>We hope to see you at camp this summer.</p>",
+      "*__Enable_Review_Screen__c": true,
+      "*__Form_Template_Subtitle__c": "Apply for a place at camp.",
+      "*__Offline_Message__c": "<p><strong>Summer Camp Application is not open right now.</strong></p><p><br></p><p>Thank you for your interest. We are not accepting applications at the moment.</p><p><br></p><p><strong>Opens:</strong> {{$datetime.$Template.*__Start_Date__c}}</p><p><strong>Closes:</strong> {{$datetime.$Template.*__Close_Date__c}}</p><p><br></p><p>If you have a question in the meantime, please contact our team and we will be glad to help.</p>",
+      "*__Prefill_Template__r": {
+        "*__Campaign_Member_Status__c": "Responded",
+        "RecordType": {
+          "DeveloperName": "Default"
+        }
+      },
+      "*__Recipients_Confirmation_Email__c": "Email",
+      "*__Send_Confirmation__c": true,
+      "*__Stage_Indicator_Type__c": "base",
+      "*__Submit_Button_Label__c": "Submit Application"
+    },
+    "formTemplatePages": [
+      {
+        "*__Button_Label__c": "Get Started",
+        "*__Form_Template_Page_Sections__r": {
+          "done": true,
+          "records": [
+            {
+              "*__Component_Section_Text__c": "<p><strong>Camp is a highlight of our year, and we would love to have your camper join us. This application covers the camper, a parent or guardian, and what we need to know to keep everyone safe and happy.</strong></p><p><br></p><p>There are three short pages, and you can review every answer before you submit.</p><p><br></p><p>It takes about 15 minutes. A parent or guardian should complete it.</p>",
+              "*__Component_Type__c": "Display Text",
+              "*__Header_Icon_Name__c": "utility:education",
+              "*__Header_Lead__c": "<p>Apply for a place at camp.</p>",
+              "*__Header_Style__c": "hero",
+              "*__Header_Subtitle__c": "<p>Summer Camp Application</p>",
+              "*__Header_Title__c": "<p>Welcome</p>",
+              "*__Header_Top_Margin__c": "slds-m-top_none",
+              "*__Position__c": 1,
+              "*__Show_Header__c": true,
+              "*__Title__c": "Welcome"
+            }
+          ],
+          "totalSize": 1
+        },
+        "*__Page_Label__c": "Welcome",
+        "*__Position__c": 1,
+        "*__Visibility__c": "External Only"
+      },
+      {
+        "*__Form_Template_Page_Sections__r": {
+          "done": true,
+          "records": [
+            {
+              "*__Component_Type__c": "Display Text",
+              "*__Header_Icon_Name__c": "utility:education",
+              "*__Header_Lead__c": "<p>The camper, and a parent or guardian.</p>",
+              "*__Header_Style__c": "hero",
+              "*__Header_Subtitle__c": "<p>Page {{$Page.Number}} of {{$Page.Count}}</p>",
+              "*__Header_Title__c": "<p>Camper and guardian</p>",
+              "*__Header_Top_Margin__c": "slds-m-top_none",
+              "*__Position__c": 1,
+              "*__Show_Header__c": true,
+              "*__Title__c": "Page Header"
+            },
+            {
+              "*__FormQualifiedApiName__c": "PrimaryConta",
+              "*__Header_Icon_Name__c": "utility:user",
+              "*__Header_Style__c": "outlined",
+              "*__Header_Subtitle__c": "<p>How we can reach you.</p>",
+              "*__Header_Title__c": "Your contact details",
+              "*__Position__c": 2,
+              "*__Section_Frame__c": "box",
+              "*__Show_Header__c": true,
+              "*__Title__c": "Your contact details"
+            },
+            {
+              "*__FormQualifiedApiName__c": "Formb6hl1ekf",
+              "*__Header_Icon_Name__c": "utility:adduser",
+              "*__Header_Style__c": "outlined",
+              "*__Header_Subtitle__c": "<p>A second person we can contact.</p>",
+              "*__Header_Title__c": "Alternate or guardian contact",
+              "*__Position__c": 3,
+              "*__Section_Frame__c": "box",
+              "*__Show_Header__c": true,
+              "*__Title__c": "Alternate or guardian contact"
+            }
+          ],
+          "totalSize": 3
+        },
+        "*__Page_Label__c": "Camper and guardian",
+        "*__Position__c": 2
+      },
+      {
+        "*__Form_Template_Page_Sections__r": {
+          "done": true,
+          "records": [
+            {
+              "*__Component_Type__c": "Display Text",
+              "*__Header_Icon_Name__c": "utility:education",
+              "*__Header_Lead__c": "<p>Which session, and what the camper is looking forward to.</p>",
+              "*__Header_Style__c": "hero",
+              "*__Header_Subtitle__c": "<p>Page {{$Page.Number}} of {{$Page.Count}}</p>",
+              "*__Header_Title__c": "<p>Camp plans</p>",
+              "*__Header_Top_Margin__c": "slds-m-top_none",
+              "*__Position__c": 1,
+              "*__Show_Header__c": true,
+              "*__Title__c": "Page Header"
+            },
+            {
+              "*__FormQualifiedApiName__c": "Section1",
+              "*__Header_Icon_Name__c": "utility:education",
+              "*__Header_Style__c": "outlined",
+              "*__Header_Subtitle__c": "<p>Tell us about the camper and the session you want.</p>",
+              "*__Header_Title__c": "Camp plans",
+              "*__Position__c": 2,
+              "*__Section_Frame__c": "box",
+              "*__Show_Header__c": true,
+              "*__Title__c": "Camp plans"
+            }
+          ],
+          "totalSize": 2
+        },
+        "*__Page_Label__c": "Camp plans",
+        "*__Position__c": 3
+      },
+      {
+        "*__Form_Template_Page_Sections__r": {
+          "done": true,
+          "records": [
+            {
+              "*__Component_Type__c": "Display Text",
+              "*__Header_Icon_Name__c": "utility:education",
+              "*__Header_Lead__c": "<p>Care needs, pickup and the permissions we need from you.</p>",
+              "*__Header_Style__c": "hero",
+              "*__Header_Subtitle__c": "<p>Page {{$Page.Number}} of {{$Page.Count}}</p>",
+              "*__Header_Title__c": "<p>Care and consent</p>",
+              "*__Header_Top_Margin__c": "slds-m-top_none",
+              "*__Position__c": 1,
+              "*__Show_Header__c": true,
+              "*__Title__c": "Page Header"
+            },
+            {
+              "*__FormQualifiedApiName__c": "Participatio",
+              "*__Header_Icon_Name__c": "utility:like",
+              "*__Header_Style__c": "outlined",
+              "*__Header_Subtitle__c": "<p>Tell us what would make it easier for you to take part.</p>",
+              "*__Header_Title__c": "Helping you take part",
+              "*__Position__c": 2,
+              "*__Section_Frame__c": "box",
+              "*__Show_Header__c": true,
+              "*__Title__c": "Helping you take part"
+            },
+            {
+              "*__FormQualifiedApiName__c": "Section2",
+              "*__Header_Icon_Name__c": "utility:shield",
+              "*__Header_Style__c": "outlined",
+              "*__Header_Subtitle__c": "<p>A parent or guardian must complete this section.</p>",
+              "*__Header_Title__c": "Family coordination",
+              "*__Position__c": 3,
+              "*__Section_Frame__c": "box",
+              "*__Show_Header__c": true,
+              "*__Title__c": "Family coordination"
+            }
+          ],
+          "totalSize": 3
+        },
+        "*__Page_Label__c": "Care and consent",
+        "*__Position__c": 4
+      }
+    ]
+  },
+  "title": "Summer Camp Application",
+  "version": "3.0.2"
+}

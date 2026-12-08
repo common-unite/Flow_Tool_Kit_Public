@@ -127,8 +127,9 @@ Everything up to a finished form. With the connector on, chat:
 
 - maps what the org already has, audits where fields are used and reads an existing Form Template;
 - asks where each answer goes. No form is created while a question has no field: chat creates the field, uses one of Form Submission's generic fields, or waits while you add it (by hand, or in Claude Code);
-- builds the form record by record, reads every one back and compares it before it says the form is built;
-- gives access, as separate questions: to the new fields, in a permission set of its own for that form; to a flow or an Apex class, in that set, saying who has it; and that set to the people you name, saying what it opens;
+- builds the form record by record, and compares each one with the design as it is sent: it says the form is built only when every record matched, and says so first when one differs or was not compared. `plan.json` holds your form from the first record, so the next build updates that form;
+- gives access, as separate questions: to the new fields, in a permission set of its own for that form, under a name and a label your org does not have yet; to a flow or an Apex class, in that set, saying who has it; and that set to the people you name, saying what it opens;
+- gives people a permission set your org has already for this form, when it opens this form's own fields and nothing else. Claude reads all of it first, says it did not make it in this conversation, asks, reads it again after your yes, and changes nothing in it. Any other set it leaves to you in Setup, and says why;
 - adds a choice to a list of your own, one at a time, on an object without record types;
 - plans the flows the form needs and writes each one out, for you to build in Flow Builder or for Claude Code to deploy;
 - writes the form's emails, creates each email template in your org and names it on the form, as two questions. It never turns sending on: you do, on the Form Template, when you are ready. It cannot check who your org sends from, so it sends no test email, and the answers filled into the email are not shown: check the Default Workflow User and Deliverability in Setup, and submit the form once yourself.
@@ -306,7 +307,7 @@ Add `http://localhost:8080/callback` as a second callback URL on that External C
 
 - Add one connector per org, each with its own My Domain address and its own External Client App, and a name that says which org it is: `Riverbend UAT`, `Lakeside Dev`.
 - In each chat, turn on only the connector for the org you are working in.
-- Keep one claude.ai Project per client, with that client's `flow-tool-kit.json` and catalog in the Project's files, and name the connector in the Project's instructions ("use only the Riverbend UAT connector").
+- Keep one claude.ai Project per client, and name the connector in the Project's instructions ("use only the Riverbend UAT connector"). You do not need to keep any file there: each form's design canvas carries its plan and the org's settings, so to pick a form up in a new chat, paste its canvas link and say what you want. A `flow-tool-kit.json` you already keep in the Project is still read, and the newer answers win. Ask for the files whenever you want them.
 - On Team, ask your Owner to add each client's connector. Every member sees it, but only people with a login in that client's org can connect.
 
 Claude saves each org's catalog and answers under the org's Id and never reuses one org's catalog for another, so a connector pointed at the wrong org shows up at once as a different org name and Id.
