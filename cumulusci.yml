@@ -503,7 +503,7 @@ flows:
                 ignore_failure: True
             16.97:
                 task: execute_anon
-                description: Survey Section conditions demo (#1189), a one-page Survey Section Conditions QA template whose sections keep their stored designs, with Survey Section on the "Would you volunteer again?" question, whose follow-up shows only for Maybe or No, plus one Draft submission; needs the catalog pilot copy Volunteer Feedback Survey 4 to copy from
+                description: Survey Section conditions demo (#1189), a one-page Survey Section Conditions QA template whose sections keep their stored designs, with Survey Section on the "Would you volunteer again?" question, whose follow-up shows only for Maybe or No, plus one Draft submission; copied from the newest catalog Volunteer Feedback Survey in the org, which the seed creates through the catalog's own Use when the org has none
                 options:
                     path: scripts/seed-survey-section-conditions-1189.apex
                 ignore_failure: True
@@ -554,6 +554,12 @@ flows:
                 description: Record component survey demo (#1171, #1186), a Volunteer Readiness record Form Component with a Likert matrix whose total is stored in Total_Score_1__c and a question shown from a total of 12, plus a one-page Volunteer Readiness Survey template (Bypass conversion, Form Analytics on)
                 options:
                     path: scripts/seed-record-component-survey-1171.apex
+                ignore_failure: True
+            16.9995:
+                task: execute_anon
+                description: LWR toast demo (#1062), the Harbor Light Food Bank Account the /record-cards page's inline record form saves on Testing LWR, to film and check that its success message shows; reruns put its phone back
+                options:
+                    path: scripts/seed-lwr-toasts-1062.apex
                 ignore_failure: True
             17:
                 flow: regression_fixtures
@@ -676,6 +682,108 @@ flows:
                 options:
                     path: scripts/seed-builder-title-metadata-1508.apex
                 ignore_failure: True
+            17.78:
+                task: execute_anon
+                description: Header and footer page numbers demo, components half, the Garden Volunteer Sign-up header and footer saved as metadata Form Components (site guests read metadata, not record components) printing Page {{$Page.Number}} of {{$Page.Count}} and the page label; its own step, since the deploy cannot follow DML
+                options:
+                    path: scripts/seed-page-number-header-components-1528.apex
+                ignore_failure: True
+            17.79:
+                task: execute_anon
+                description: Header and footer page numbers demo, template half, a three-page Garden Volunteer Sign-up template using that header and footer; page 2 shows only on a Yes to page 1, so the numbers recount
+                options:
+                    path: scripts/seed-page-number-header-1528.apex
+                ignore_failure: True
+            '17.80':
+                task: execute_anon
+                description: Enter key demo, a two-page Enter Key Demo template with one short text question on each page (a form section with a single text box, where Enter used to reload the page as a blank form); Enter in either box must leave the form, its page and its answer in place; reset on each run
+                options:
+                    path: scripts/seed-enter-key-reload-1540.apex
+                ignore_failure: True
+            17.81:
+                task: execute_anon
+                description: Name fields demo, a three-page Name Fields Check template; page 1 asks the stock Primary Contact fields and a Yes/No badge question, page 2 (shown only on Yes) asks First Name and Last Name again, so answering Yes then No hides a page that shares the names with page 1
+                options:
+                    path: scripts/seed-name-fields-check-1541.apex
+                ignore_failure: True
+            17.82:
+                task: execute_anon
+                description: Repeater required rows demo, a Household Members Check template whose Repeater needs First and Last name on every row, shows 3 rows a page and starts with 7 (Min 7), plus a saved draft with 7 rows, 3 named and 4 blank; every run puts the draft back to Draft
+                options:
+                    path: scripts/seed-repeater-required-rows-1539.apex
+                ignore_failure: True
+            17.83:
+                task: execute_anon
+                description: Hidden address first save demo, a one-page Home Delivery Check template with its prefill record, a name and a "Ship it to your home?" question, and a Home delivery address section (an Address row on Id) shown only on Yes; a site guest who answers No and submits must create a new submission, never carry the prefill record's Id; reset on each run
+                options:
+                    path: scripts/seed-hidden-address-first-save-1461.apex
+                ignore_failure: True
+            17.84:
+                task: execute_anon
+                description: Repeater corrected rows demo, a Signing Authorities Check template in Stages Mode whose Repeater needs a Full name and a valid Email on each of 2 rows, then an Organization step, Conversion Type Bypass so a submit still deserializes any rows' copy; every run removes the drafts its check made (scripts/qa/repeater-corrected-rows-1434.cjs)
+                options:
+                    path: scripts/seed-repeater-corrected-rows-1434.apex
+                ignore_failure: True
+            17.85:
+                task: execute_anon
+                description: Guest Minimum row demo, a one-page Family Membership Sign-up template with Your details, a Household members Repeater that starts with one row (Min 1) and an Anything else question below it; a site guest who fills it top to bottom must find the row saved with what was typed; reset on each run
+                options:
+                    path: scripts/seed-guest-minimum-row-1456.apex
+                ignore_failure: True
+            17.86:
+                task: execute_anon
+                description: Joined button bar demo, a two-page Joined Button Bar Demo template whose survey questions are drawn as joined button bars with spaces in their answers' values (Strongly Agree, Somewhat Better); page 1 is optional, page 2 is required with a hover description on each answer, the two cases where the form draws its own bar; a click must be kept after going back and must satisfy the required check; reset on each run
+                options:
+                    path: scripts/seed-joined-button-bar-1459.apex
+                ignore_failure: True
+            17.87:
+                task: execute_anon
+                description: Auto-save close demo, the Garden Workday Sign-up page whose Page Header title is typed on its auto-save tab, and a Garden Partner Check-in template plus Partner check-in component whose Your organization lookup is shown as the auto-save Organization card (Account Main phone, Riverside Community Garden); an edit left within the 1.2 second pause must still be saved; the Flow check is unpackaged/qa/1594; reset on each run
+                options:
+                    path: scripts/seed-autosave-close-1594.apex
+                ignore_failure: True
+            17.88:
+                task: execute_anon
+                description: Yes/No reopen demo, a one-page Volunteer Shifts Check template with a Repeater whose required Yes/No radio asks if each volunteer is available, and a saved draft with Maya (Yes), Jordan (No) and Sam (No); reopening the draft must show each saved No and Submit must pass; reset on each run
+                options:
+                    path: scripts/seed-yes-no-reopen-1596.apex
+                ignore_failure: True
+            17.89:
+                task: execute_anon
+                description: Yes/No answers demo, a one-page Event RSVP Check template whose required Yes/No questions are a radio (Do you need parking?) and a picklist (Will you bring a guest?) on the submission itself, with Save Progress on; answered No, saved and reopened, each must still show No; the Flow check is unpackaged/qa/1596; reset on each run
+                options:
+                    path: scripts/seed-yes-no-top-level-1596.apex
+                ignore_failure: True
+            17.90:
+                task: execute_anon
+                description: Yes/No answers Flow check access, the Testing Aura guest gets the test-only QA 1596 Guest Flow permission set so it may run QA 1596 Yes No Flow Form (unpackaged/qa/1596); skipped until that folder is deployed
+                options:
+                    path: scripts/seed-yes-no-guest-flow-1596.apex
+                ignore_failure: True
+            17.91:
+                task: execute_anon
+                description: Row width demo, the ZRWD_Row form (choice cards, a radio question, a question shown only on a phone and one only on a wide screen by Device Size rules) and the ZRWD_Table component, in a Row Width Demo template (a Repeater and a Table on one page) and a 20-row timing copy, both copies of QA Guest Resave; the check is scripts/qa/row-table-load-1500.cjs; reset on each run
+                options:
+                    path: scripts/seed-row-table-width-1500.apex
+                ignore_failure: True
+            17.92:
+                task: execute_anon
+                description: Device Size resize demo, a Device Size Resize Demo template (a copy of QA Guest Resave) showing the ZRWD_Row form three ways on one page, as a form, a Repeater row and a Table New form; resizing the window across 480 px shows whether each Device Size rule is checked again; needs step 17.91; reset on each run
+                options:
+                    path: scripts/seed-device-size-resize-1604.apex
+                ignore_failure: True
+            17.93:
+                task: execute_anon
+                description: Prefill value sources demo, the accounts QA 1613 Community Partner and QA 1613 Private Partner and a contact for the Account record page and /ask-question on Testing Aura and Testing LWR, where a new Case takes its Account from the page's record and other fields from URL parameters (pages by scratch-org/showcase/build_prefill_pages.py); every run deletes the Cases and Opportunities its checks made
+                options:
+                    path: scripts/seed-prefill-sources-1613.apex
+                ignore_failure: True
+            17.94:
+                task: execute_anon
+                description: Prefill value sources guest access, each testing site's guest gets the test-only QA 1613 Ask Guest permission set so it may create a Case; the set and the Account sharing rules come from regression_fixtures (unpackaged/config/regression), and the step is skipped without them
+                options:
+                    path: scripts/seed-prefill-sources-guest-1613.apex
+                ignore_failure: True
             18:
                 task: activate_testing_sites
                 description: Testing Aura, Testing LWR and Testing CS Live with guest API access, their guests granted Form Flow User and the regression flows (never the System Mode guest save override), published (waits for each publish), and each home page opened as a guest; any failure fails the flow (#1211)
@@ -723,9 +831,14 @@ flows:
                 description: The System Mode guest save override stays off (a Draft deploy leaves an already active version on); the guest resave check's --both-cases tests the guest without it, then switches it on for its second case
             8:
                 task: execute_anon
-                description: The nested sheet fixture, the Esc1083_Account_Form record component the Esc1083_Guest_Form flow shows, and the QA_Esc1083_Guest permission set on the Testing Aura guest only (create-only)
+                description: The nested sheet fixture, the Esc1083_Account_Form record component the Esc1083_Guest_Form flow shows (create-only)
                 options:
                     path: unpackaged/config/regression/data/qa-escape-nested-sheet.apex
+            9:
+                task: execute_anon
+                description: The nested sheet fixture's guest access, the QA_Esc1083_Guest permission set on the Testing Aura guest only (create-only); its own step, since a permission set assignment in the same transaction as step 8's records fails with MIXED_DML_OPERATION
+                options:
+                    path: unpackaged/config/regression/data/qa-escape-nested-sheet-guest.apex
 
     # Reusable NPC platform layer. Deploys NO product source, so other repos can
     # consume it as a step:  flow: formbuilder:npc_org_setup
@@ -1440,7 +1553,14 @@ tasks:
         options:
             post_install_script: InstallScript
 
+    # The public copy is what other projects and hosted MetaDeploy run Flow Tool Kit's setup steps from.
+    # PublishPublicCopy is PublishSubtree plus three steps before the commit: sfdx-project.json in the copy
+    # lists only the folders it ships, the copy must carry .forceignore (without it sf uses the consuming
+    # project's file, which ignores everything under its hidden .cci folder), and every shipped force-app*
+    # and unpackaged/ folder must convert to a non-empty package from such a .cci folder, or nothing is
+    # published. Check any branch with no push: cci task run publish_installers -o ref heads/<branch> -o dry_run True
     github_copy_subtree:
+        class_path: tasks.publish_public_copy.PublishPublicCopy
         options:
             repo_url: "https://github.com/common-unite/Flow_Tool_Kit_Public"
             branch: "main"
@@ -1449,8 +1569,8 @@ tasks:
             # Everything the MetaDeploy install plans reference must ship to the public repo:
             # tasks/ holds the preflight check classes and the two vendored metadata-ETL tasks,
             # force-app-post and the two unpackaged conversion-post directories are deployed by plan steps.
-            # Deploying a path the mirror never received fails at INSTALL time, not at publish time.
-            include: [ "cumulusci.yml","sfdx-project.json","orgs/","README.md","documents/",
+            # A deploy folder missing or empty in the copy now fails the publish, not the install.
+            include: [ "cumulusci.yml","sfdx-project.json",".forceignore","orgs/","README.md","documents/",
                        "tasks/","force-app-post/","force-app-npc-conversion/","force-app-npsp-conversion/",
                        "unpackaged/npc-conversion-post/","unpackaged/npsp-conversion-post/","unpackaged/post/guest-save-override/",
                        "force-app/main/default/objects/","force-app/main/default/globalValueSets/" ]
@@ -1463,14 +1583,14 @@ tasks:
     # reads Releases, so a release on an installer tag would make install_managed resolve a
     # package version that was never built.
     publish_installers:
-        description: Push the MetaDeploy installer payload from current master to the Flow_Tool_Kit_Public 'installer' branch without cutting a release. Deliberately EXCLUDES documents/ (235 MB of screenshots that main keeps as the public image host) because MetaDeploy reads the whole tagged tree into memory on every preflight; tag release/<base>.<n> from this branch.
-        class_path: cumulusci.tasks.github.publish.PublishSubtree
+        description: Push the MetaDeploy installer payload from current master to the Flow_Tool_Kit_Public 'installer' branch without cutting a release. Deliberately EXCLUDES documents/ (235 MB of screenshots that main keeps as the public image host) because MetaDeploy reads the whole tagged tree into memory on every preflight; tag release/<base>.<n> from this branch. Before pushing it trims the copy's sfdx-project.json to the folders it ships and fails if any shipped deploy folder would convert to an empty package.
+        class_path: tasks.publish_public_copy.PublishPublicCopy
         options:
             repo_url: "https://github.com/common-unite/Flow_Tool_Kit_Public"
             branch: "installer"
             ref: heads/master
             create_release: False
-            include: [ "cumulusci.yml","sfdx-project.json","orgs/","README.md",
+            include: [ "cumulusci.yml","sfdx-project.json",".forceignore","orgs/","README.md",
                        "tasks/","force-app-post/","force-app-npc-conversion/","force-app-npsp-conversion/",
                        "unpackaged/npc-conversion-post/","unpackaged/npsp-conversion-post/","unpackaged/post/guest-save-override/",
                        "force-app/main/default/objects/","force-app/main/default/globalValueSets/" ]

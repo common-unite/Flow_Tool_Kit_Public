@@ -28,6 +28,8 @@ Converts the JSON string stored in a `Form_Submission__c` record's `Internal_Add
 
 Use this action in conversion flows when a Form Template includes repeating sections or child record collections. The form serializes these records into the submission's additional data field. This action deserializes them so your Flow can process each record individually.
 
+The field holds rows only for guests and forms embedded on another website. A signed-in person's save sends table and repeater rows to the Form Submission Upsert flow, which saves them as child Form Submissions, so for those submissions the field is empty and the rows are read as child records. Each row in the field carries only the values it holds: an unticked box or an empty field is left out.
+
 ### What the action accepts
 
 The JSON is written in the respondent's browser. Pass the submission being converted as `record`; the rows are checked against it.

@@ -124,6 +124,43 @@ This video walks through adding a date field and turning on Current date:
 
 {% embed url="https://vimeo.com/1242499432" %}
 
+### Where each value comes from
+
+<!-- Walkthrough video: the Vimeo embed goes here once the release copy is published -->
+
+On an Experience Cloud page, each field in **Assign Record Defaults** has a **Value source**:
+
+| Value source | What the field gets | Use it for |
+| --- | --- | --- |
+| **Fixed value** | The value you enter, the same for everyone | A Case Origin of Web, a default Subject |
+| **URL parameter** | The value of a parameter in the page's link. Pick one from the list (`pv1` to `pv9`, the `utm_` parameters and the others a Form Template uses), or choose **Named parameter...** and type your own name | A subject, a campaign or an Id sent in an email link |
+| **Page record Id** | The Id of the record the page shows | Setting a lookup to the record the visitor is looking at |
+
+**Page record Id** is offered for lookup and text fields. A value from the link is converted to the field's type (text, number, date, checkbox, record Id) the same way as [URL Parameter Mapping](../form-template-framework/url-parameter-mapping.md#type-coercion); a value that does not fit, or a parameter that is missing from the link, leaves the field blank.
+
+**Example: ask a question about the account on the page.** Place **Form (Dynamic Component)** on the Account page of your site, choose **Case** as its object, and in **Assign Pre-fill Values** set **Account ID** to **Page record Id** and **Case Origin** to the fixed value **Web**. Each question a visitor sends becomes a new Case linked to that account.
+
+### A form on another object's page creates a new record
+
+When the page's record belongs to a different object than the form, the form opens blank and saves a new record. The page's record is used only where you map it. When the page's record is the same object as the form, the form opens that record for editing, as before, and prefill values are not applied.
+
+Things to know:
+
+- Placements saved before this setting existed keep working. Every value they hold is a fixed value.
+- Anyone can change the parameters in a link. Map only fields you would let the visitor fill in themselves, and check anything sensitive when the record is saved.
+- The form saves with the visitor's own access. To link a record, they need read access to it, the same as if they picked it by hand. A site guest who opens the page of a record that is not shared with guests cannot link it: an Aura site sends the guest to the login page, and an LWR site shows the form with "Unknown record" in the lookup and refuses the save with an access message. For a guest form, share those records with the site's guest user, read only.
+- On an LWR site, publish the site after changing a placement.
+
+## Site guests and record components
+
+A guest on an Experience Cloud site sees no Form Component records until you share them, because external users see no records by default and Form Components are owned by your internal users. A record Form Component (a name ending in `_v0`, `_v1` and so on) is read as a record wherever it appears: in a section, in a Repeater or Table, and as a Form Template's **Header** or **Footer**. Components built in the Form Builder as metadata (`Form__mdt`) are not records, so they need nothing.
+
+Share them with one guest user sharing rule per site: in **Setup → Sharing Settings**, under **Form Component Sharing Rules**, click **New**, choose **Guest user access, based on criteria**, set the criteria to **Active equals True**, share with the site's guest user, and set **Read Only**. This is [step 5 of the Guest Forms Quickstart](../how-to-guides/guest-forms-quickstart.md#5-share-the-records-guests-need).
+
+Without the rule, the part of the form that uses the component shows a **Form Load Error**: "Form component Household_Member_Row_v0 could not be read. Share the Form Component object with this user. For site guests, add a guest sharing rule on Form Component where Active equals True (Guest Forms Quickstart, step 5)." The rest of the form still loads. The same message shows for a signed-in site member or an internal user who cannot read the component.
+
+Form Components hold the form's design (sections, questions, rules and styles), never anyone's answers. Answers are saved on Form Submission, which stays out of this rule.
+
 ## Moving Components Between Orgs
 
 A record Form Component has **Export** and **Import Form Component** buttons, like a Form Template. See [Export and Import Form Components](export-import-form-components.md).
@@ -133,5 +170,5 @@ A record Form Component has **Export** and **Import Form Component** buttons, li
 - **Form Components are SObject Records**: Unlike Form metadata (CMTs), Form Components are regular custom object records. They count toward data storage and are subject to CRUD/FLS permissions.
 - **Edit Override**: The `Form_Component__c` object has an edit action override that opens the Form Builder directly, providing a seamless editing experience.
 - **Mode Preservation**: When switching between Component and Custom JSON modes in a property editor, the JSON configuration is preserved; switching modes doesn't lose your work.
-- **Active Flag**: Deactivate Form Components to hide them from selection picklists without deleting the record. This is useful for retiring old configurations.
+- **Active Flag**: Deactivate Form Components to hide them from selection picklists without deleting the record. This is useful for retiring old configurations. A deactivated record component that a form still uses no longer reaches site guests, because the guest sharing rule shares only active components.
 - **Search and Reports**: Because Form Components are regular records, you can build reports, list views, and dashboards to manage your form library.

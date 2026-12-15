@@ -50,7 +50,8 @@ If your form is accessible to unauthenticated (guest) users, follow these steps.
    * **Field access**: Read/Edit on fields the form uses
    * **Apex class access**: Grant access to Flow Tool Kit runtime classes
 3. Assign the **Form Flow User** permission set to the site's guest user (**Guest User Profile → View Users →** the guest user **→ Permission Set Assignments**).
-4. If the form uses a **Pre-fill Template**, add a guest user sharing rule on **Form Submission** with the criteria **Is Pre-fill Template equals True** and Read Only access. Key the rule on that checkbox, never on the record type. See [Prefill Templates](../form-template-framework/prefill-templates.md#who-can-read-the-pre-fill-template).
+4. If the form uses a record **Form Component** (in a section, a Repeater or Table, or as the template's Header or Footer), add a guest user sharing rule on **Form Component** with the criteria **Active equals True** and Read Only access. Without it that part of the form shows a Form Load Error naming the component. See [Site guests and record components](../form-configuration/form-components-system.md#site-guests-and-record-components).
+5. If the form uses a **Pre-fill Template**, add a guest user sharing rule on **Form Submission** with the criteria **Is Pre-fill Template equals True** and Read Only access. Key the rule on that checkbox, never on the record type. See [Prefill Templates](../form-template-framework/prefill-templates.md#who-can-read-the-pre-fill-template).
 
 {% hint style="info" %}
 **LWR sites** need the **FlowToolKit LWR Support** component in the site footer, two more guest settings (**Allow guest users to access public APIs**, and **Let guest users view asset files** when forms use image assets), and must be published after every upgrade. See [LWR Sites: Setup and Considerations](../experience-cloud/lwr-site-component-support.md).

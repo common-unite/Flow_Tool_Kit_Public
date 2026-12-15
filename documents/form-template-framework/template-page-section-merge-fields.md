@@ -31,12 +31,32 @@ Every field on the three objects can be merged, including custom fields you add 
 | Page text                                 | Page Title, Details and Page Footer                                    |
 | Review screen                             | Each page's heading                                                    |
 | Form Template Page record page (preview)  | The same page and section text, in the builder preview                 |
+| Template header and footer components     | Any text in them: `$Page.`, `$Page.Number`, `$Page.Count` and `$Template.` |
 
 They do **not** resolve inside a form component's own field labels, help text or placeholders. Those merge against the Form Submission only (see [Field Labels and Help Text](../form-configuration/field-labels-help-text.md)).
 
 ## In the Template Header and Footer
 
 The template's header and footer components are built on the Form Template object, so they merge the template's fields directly, with no prefix: `{{Name}}`, `{{FlowToolKit__Form_Template_Subtitle__c}}`, `{{FlowToolKit__Header_Tags__c}}` and `{{FlowToolKit__Form_Banner_Image__c}}`. They are listed in the Form Builder's merge field picker for a Form Template component. The packaged default header uses all four (see [The default template header](../form-configuration/banner-sections.md#the-default-template-header)).
+
+They also take the page the respondent is on: `{{$Page.Number}}`, `{{$Page.Count}}` and any `{{$Page.X}}` field, such as `{{$Page.FlowToolKit__Page_Label__c}}`. A header line such as
+
+```
+Page {{$Page.Number}} of {{$Page.Count}}: {{$Page.FlowToolKit__Page_Label__c}}
+```
+
+reads `Page 2 of 3: Team lead experience`, and it recounts with your page conditional logic the same way section text does (see Page Number and Page Count below).
+
+Where no page is open, the page values are blank:
+
+| Where                                   | `$Page.Number` | `$Page.Count` | `$Page.FlowToolKit__Page_Label__c` |
+|-----------------------------------------|----------------|---------------|------------------------------------|
+| A page of the form                      | The page's number | The visible pages | The page's label             |
+| Review screen                           | Blank          | The visible pages | The review screen's label      |
+| Payment step                            | Blank          | Blank         | Blank                              |
+| Stages overview (Stage Mode)            | Blank          | Blank         | Blank                              |
+
+When a form opens in a modal that shows the template's name and subtitle in place of the header component, the subtitle takes the same page values. `{{$Section.X}}` stays blank in a header or footer: neither belongs to a section.
 
 ## Page Number and Page Count
 

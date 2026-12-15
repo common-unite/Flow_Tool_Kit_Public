@@ -1,8 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Form_Banner_Image_URL__c</fullName>
+    <description>The banner image&apos;s full web address for forms tied to this campaign, worked out from Form Banner Image. A full http or https link in Form Banner Image is used as it is; a path gets the Salesforce address in front (/sfsites/c on an Experience Cloud site). Blank when Form Banner Image is empty. A formula, so there is nothing to enter here.</description>
     <externalId>false</externalId>
-    <formula>If( ISBLANK(Form_Banner_Image__c),&apos;&apos;,
+    <formula>IF( ISBLANK(Form_Banner_Image__c), &apos;&apos;,
+
+IF( OR( BEGINS(LOWER(Form_Banner_Image__c), &apos;https://&apos;), BEGINS(LOWER(Form_Banner_Image__c), &apos;http://&apos;) ),
+
+Form_Banner_Image__c,
 
 IF( CONTAINS($Api.Enterprise_Server_URL_100,&apos;/sfsites/c&apos;),
 
@@ -10,8 +15,9 @@ IF( CONTAINS($Api.Enterprise_Server_URL_100,&apos;/sfsites/c&apos;),
 
 LEFT($Api.Enterprise_Server_URL_100,FIND(&apos;/services/Soap/&apos;, $Api.Enterprise_Server_URL_100)-1)+Form_Banner_Image__c
 
-))</formula>
+)))</formula>
     <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>Read only. The full address of the banner image, worked out from Form Banner Image: a full http or https link is used as it is, and a path gets this org&apos;s address in front. To change the banner, edit Form Banner Image.</inlineHelpText>
     <label>Form Banner Image URL</label>
     <required>false</required>
     <type>Text</type>

@@ -139,20 +139,17 @@ Form Flow User grants **Create and Read, but not Update**, on **Form Submission*
 
 This is deliberate and cannot be changed in the packaged permission set. Form Flow User must stay assignable to the Experience Cloud **Guest User**, and Salesforce does not allow a guest user to hold the Edit or Delete object permission. A permission set that granted Edit could not be assigned to the guest user at all, which would break every public form.
 
-Guest users are unaffected by the missing Update permission, because the form runtime saves guest submissions through a server-side upsert flow rather than a direct record update.
+**Saving a draft again does not need Update.** Since 5.3, every explicit save (**Save Progress**, a page change that saves, and **Submit**) runs the save flow, **(Form) Upsert | Overridable**, from Apex. The packaged save flow ships on the default run mode, and a flow started from Apex on the default run mode runs in system context, which does not check object permissions. So a user whose only Flow Tool Kit permission set is Form Flow User, internal or on Experience Cloud, can save a submission, come back and save it again as often as they like. See [How the form starts the save flow](../form-template-framework/prefill-flow.md#how-the-form-starts-the-save-flow).
 
-{% hint style="warning" %}
-**Anyone whose only Flow Tool Kit permission set is Form Flow User needs one more permission set.**
+{% hint style="info" %}
+**When a signed-in user who holds only Form Flow User still needs Update**
 
-This is not specific to Experience Cloud. It affects internal Salesforce users who are not administrators and have not been given Form Builder Manager exactly as much as it affects Partner Community and Customer Community users. It simply surfaces most often on Experience Cloud, because community users are rarely assigned a builder permission set.
+A few saves still write the record directly, which needs Update:
 
-All of these users are saved with a direct record update, which requires Update. If they hold only Form Flow User, that update is refused.
-
-**Symptoms**
-
-* **Save Progress** fails with "An error occurred while trying to update the record. Please try again."
-* **Submit** saves nothing and the confirmation page never appears, because the save is rejected before the success step runs.
-* The same form works correctly for internal users and for guests.
+* **Autosave** of a submission that is already saved. Without Update it is skipped quietly, and the next Save Progress or Submit saves everything.
+* **Email me a resume link** on a signed-in form that is not embedded on another website. Without Update the user sees a message that they have no edit access.
+* **A user who cannot run the save flow** (for example, an override that their permission sets do not grant). The form then falls back to a direct update.
+* **Your own override of the save flow set to User Context, Enforces User Permissions.** It runs with the user's own permissions, so the user needs Update.
 
 **Fix for internal users**: assign **Form Builder Internal User**, which grants full access to submissions.
 
@@ -161,7 +158,7 @@ All of these users are saved with a direct record update, which requires Update.
 **Do not assign that permission set to the Guest User.** Salesforce blocks the assignment, and guests do not need it.
 {% endhint %}
 
-Users holding **Form Builder Admin**, **Form Builder Manager** or **Form Builder Internal User** are unaffected, because all three grant full CRUD on these objects. That is why this does not show up in most internal testing.
+Users holding **Form Builder Admin**, **Form Builder Manager** or **Form Builder Internal User** hold Update on these objects through all three sets, so none of this applies to them.
 
 Record-level access still applies on top of object permissions. **Form Submission** uses a **Private** external sharing model, so a user can update a submission they own. If your process has one person resume a submission that someone else created, add a sharing rule or Apex sharing as well.
 
@@ -172,7 +169,7 @@ Record-level access still applies on top of object permissions. **Form Submissio
 | Build forms in Form Builder    |  Yes  |   Yes   |       No      |     No    |
 | Fill out forms in Flows        |  Yes  |   Yes   |      Yes      |    Yes    |
 | Create a new submission        |  Yes  |   Yes   |      Yes      |    Yes    |
-| Update an existing submission  |  Yes  |   Yes   |      Yes      |     No    |
+| Update an existing submission  |  Yes  |   Yes   |      Yes      | Through the save flow; autosave needs Edit |
 | Manage Form Templates          |  Yes  |   Yes   |   View only   |     No    |
 | Review/convert submissions     |  Yes  |   Yes   |      Yes      |     No    |
 | Form Analytics                 |  Yes  |   Yes   |      Yes      | No Campaign filter or Compare |

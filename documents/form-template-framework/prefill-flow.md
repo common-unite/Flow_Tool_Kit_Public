@@ -8,7 +8,7 @@ This replaces the older pattern of wrapping `formTemplate` in a Screen Flow just
 
 The Flow runs exactly once, on the **initial load of a fresh Form Submission** (no Id yet). On resumed drafts (an existing Form Submission re-loaded by Id), the Flow does **not** run; the draft's persisted values are the source of truth on that path.
 
-While the Flow runs, the template shows a loading placeholder in place of its pages. The pages mount once the Flow has finished and its outputs are in the submission, so a respondent never sees a half-ready form behind the modal. A Flow with a screen shows that screen in the modal; a Flow with no screen shows the modal's spinner until it finishes.
+While the Flow runs, the template shows a loading placeholder in place of its pages. The pages mount once the Flow has finished and its outputs are in the submission, so a respondent never sees a half-ready form behind the modal. A Flow with a screen shows that screen in the modal; a Flow with no screen shows the modal's spinner until it finishes. Only the Flow can close the modal: it shows no close X and Escape does not close it, so give every screen a way to finish, such as its Next or Finish button.
 
 ## Configuring a Form Template
 

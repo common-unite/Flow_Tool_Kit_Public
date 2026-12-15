@@ -116,7 +116,7 @@ What each part does:
 | `relatedRecord` | No | A record instead of an Id |
 | `themeName` | No | A Form Theme API name, for header colours |
 | `showPrompts` | No | Prints field and section prompts |
-| `escapeRichText` | No, but set it | `false` prints labels, section text and rich text fields as formatted text, as the example does. Left out, it is `true` and the PDF prints their HTML tags as typed. With `false`, rich text answers print as the HTML they were saved with. |
+| `escapeRichText` | No, but set it | `false` prints labels, section text and rich text fields as formatted text, as the example does. Left out, it is `true` and the PDF prints their HTML tags as typed. With `false`, rich text answers print as the HTML they were saved with. Escaping is on by default because unescaped content is how someone could slip a malicious script into the page. Set `false` only where the labels, section text and answers come from people you trust, such as your own admins and staff. |
 
 Preview the page before building the flow: open `/apex/ContactSummaryPDF?id=` followed by a Contact Id. Give everyone who will make the PDF access to the page: in their permission set, **Visualforce Page Access**.
 

@@ -95,6 +95,7 @@
 
 ## Invocable Actions
 
+* [Builder Request](invocable-actions/builder-request.md)
 * [Button Configuration](invocable-actions/button-configuration.md)
 * [Collection Data Utilities](invocable-actions/collection-data-utilities.md)
 * [DateTime Utility Actions](invocable-actions/datetime-utility-actions.md)
@@ -329,6 +330,7 @@
 * [Release 5.5](release-notes/release-5.5.md)
 * [Release 5.6](release-notes/release-5.6.md)
 * [Release 5.7](release-notes/release-5.7.md)
+* [Release 5.8](release-notes/release-5.8.md)
 * [Sprint 2026 10 14 Unreleased](release-notes/sprint-2026-10-14-unreleased.md)
 * [Sprint 2026 10 26 Unreleased](release-notes/sprint-2026-10-26-unreleased.md)
 * [Survey And Results Unreleased](release-notes/survey-and-results-unreleased.md)

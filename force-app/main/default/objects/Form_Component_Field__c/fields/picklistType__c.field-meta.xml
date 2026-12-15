@@ -71,6 +71,11 @@
                 <label>Visual Picker</label>
             </value>
             <value>
+                <fullName>searchablecombobox</fullName>
+                <default>false</default>
+                <label>Advanced Picklist</label>
+            </value>
+            <value>
                 <fullName>iconselector</fullName>
                 <default>false</default>
                 <label>Icon Selector</label>

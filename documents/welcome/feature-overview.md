@@ -70,6 +70,9 @@ Multi-page forms with submissions, conversion, and lifecycle management.
 
 Utility actions available in any Flow; drag them from the Action element in Flow Builder.
 
+### Form Building (for Claude chat)
+- [Builder Request](../invocable-actions/builder-request.md): for Claude chat through the Salesforce connector, not for Flow: create a Form Template or record Form Component, deploy a metadata form, set up an object for forms, and read the component catalog, a template or object fields in one call
+
 ### Record Operations
 - [Upsert Bypass Duplicates](../invocable-actions/record-operations.md): insert or update records while bypassing duplicate rules
 - [Future DML](../invocable-actions/record-operations.md): async record operations for governor limit management

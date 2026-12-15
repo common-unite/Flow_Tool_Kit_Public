@@ -55,7 +55,7 @@ Form Flow User gives guests Read and Create on the form objects and access to th
 External users see no records by default. Create guest user sharing rules in **Setup → Sharing Settings**, in each object's **Sharing Rules** list, with **New** and the rule type **Guest user access, based on criteria**. Set each one to **Read Only**.
 
 - [ ] **Form Template**: criteria **IsActive equals True**. Without it the form does not load for guests.
-- [ ] **Form Component**, only if a section of your form points at a [Form Component](../form-configuration/form-components-system.md) record: criteria **Active equals True**. Without it that section is empty for guests, with no error.
+- [ ] **Form Component**, only if your form uses a [record Form Component](../form-configuration/form-components-system.md#site-guests-and-record-components): in a section, a Repeater or Table, or as the template's **Header** or **Footer** (a name ending in `_v0`, `_v1` and so on). Criteria **Active equals True**. Without it the section, Repeater, Table, Header or Footer shows a **Form Load Error** naming the component and saying to share the Form Component object. Keep each record component your forms use Active: the rule shares only active ones. Components built in the Form Builder as metadata (`Form__mdt`) need no rule. Form Components hold the form's design, never anyone's answers.
 - [ ] **Form Submission**, only if your templates use a [Pre-fill Template](../form-template-framework/prefill-templates.md#who-can-read-the-pre-fill-template): criteria **Is Pre-fill Template equals True**. Key the rule on that checkbox, never on the record type. Without it the form opens without its default answers and shows a notice saying so.
 - [ ] Any other records the form shows or searches, for example Accounts in a [Record Picker](use-the-record-picker.md). Share only what the form needs, with criteria. A guest sharing rule makes those records visible to anyone on the internet.
 
@@ -107,6 +107,7 @@ Details: [LWR Sites: Setup and Considerations](../experience-cloud/lwr-site-comp
 | The save still fails after you activated the override or assigned the permission set | A guest session that started earlier keeps the access it had. Test in a new private window, or log out of the site at `https://<site domain>/<site path>/secur/logout.jsp` and load the form again. |
 | "does not accept the value" | A URL or prefilled value is not one of the field's picklist values. Add the value or change what the link or prefill sends. |
 | "...this form's pre-fill template is not shared with you" | Step 5: the Pre-fill Template sharing rule on Is Pre-fill Template. |
+| "Form component ... could not be read", or the header, footer or a section is missing | Step 5: the Form Component sharing rule on Active equals True, and the component named in the message is Active. |
 | Changes from an upgrade do not show on an LWR site | Step 8: publish the site. |
 | The form is slow | Step 7: Lightning Web Security. |
 

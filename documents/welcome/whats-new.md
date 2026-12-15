@@ -2,11 +2,32 @@
 
 > The latest features and improvements in Flow Tool Kit.
 
-## Latest Release: v5.7
+## Latest Release: v5.8
 
 {% hint style="info" %}
 **Install or upgrade:** get the latest release from the [Common-Unite install page](https://install.common-unite.com/products).
 {% endhint %}
+
+**New features**
+
+- **50 realistic starter templates in Explore Templates**: complete forms for events, volunteers, applications, surveys, support, sales and staff, each written for a made-up organization with its own colors, banner photo and records made on submit.
+- **Explore Templates gets photo cards, tags and a preview of every question**, and **Use Template** makes a complete, active form of your own in one click, with its confirmation email and, where the template needs one, its Campaign.
+- **Import a template by pasting its JSON**, and Form Builder Managers can now use Explore Templates.
+- **Convert to Metadata** turns a section's custom design straight into a metadata form, runs with the converting person's own access, and shows a clear finish.
+- **Profile and Role rules work for site visitors**: both read as Guest.
+- **Likert matrix answers print in the Form PDFs**, and **choice cards fit their text**.
+
+**Bug fixes**
+
+- **Forms, rules and setup screens recover from a dropped network request**, and picklist choices load even when the network blips.
+- **Form PDFs**: formatting prints instead of HTML tags, table and repeater rows print their own rich text, and answers print the way the form shows them.
+- **Phones**: Repeater rows and Table forms fit the screen, and the Repeater Add button keeps its label.
+- **Forms made with Use Template stay linked to their Form Components**, and Form Template Export keeps every page.
+- **Also fixed**: Dynamic Repeater Card Spacing on site pages, banner spacing on a site, the 0 to 10 Net Promoter Score with typed scores, Spring '26 Application Form fields, and saving a renamed or copied Form Component.
+
+See the [5.8 release notes](../release-notes/release-5.8.md) for every new feature and fix.
+
+## v5.7
 
 **New features**
 
@@ -122,6 +143,7 @@ Key highlights from recent releases:
 
 | Version | Highlights |
 |---------|-----------|
+| [v5.8](../release-notes/release-5.8.md) | 50 realistic starter templates, Explore Templates photo cards and one-click Use Template, import a template from JSON, Convert to Metadata straight from a custom design, Profile and Role rules for site visitors, Likert answers and cleaner Form PDFs, Repeater and Table forms fit a phone |
 | [v5.7](../release-notes/release-5.7.md) | Limit the record types a form offers from the Form Builder, the record type picked on New reaches the form, Review Form Components stay in the builder's list |
 | [v5.6](../release-notes/release-5.6.md) | Edit Form picker for Repeater and Table sections, resume links bring back every row, rows belong to the submission's owner, record component surveys save their total and answers, Table Min and Max |
 | [v5.5](../release-notes/release-5.5.md) | Radio questions keep the form's choices on a phone, repeater and table rows convert on the first pass and fill their mapped fields, attestation check alignment, installer resets the whole cache |

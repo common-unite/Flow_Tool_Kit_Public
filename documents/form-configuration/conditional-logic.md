@@ -74,7 +74,7 @@ Evaluate properties of the current user instead of field values:
 
 | UserValidation\_\_c Value | What It Checks                                    |
 | ------------------------- | ------------------------------------------------- |
-| `DeviceSize`              | The width the form has: Mobile (480 px or less), Tablet (up to 768 px) or Desktop. A Repeater row or a Table's New and Edit form reads the width of its Repeater or Table. Checked when the form loads and when answers change |
+| `DeviceSize`              | The width the form has: Mobile (480 px or less), Tablet (up to 768 px) or Desktop. A Repeater row or a Table's New and Edit form reads the width of its Repeater or Table. Checked once, when the form loads: resizing the window or turning a phone afterwards does not change which questions it shows |
 | `LanguageLocaleKey`       | User's language locale                            |
 | `IsGuest`                 | Whether the user is a guest/unauthenticated user  |
 | `Profile`                 | User's Profile name                               |
@@ -137,7 +137,10 @@ Use `IsNew` to show a "Welcome" section only for new record creation, and an "Ed
 ## Tips & Considerations
 
 * **Real-Time Evaluation**: Conditions evaluate as the user types/selects values. There's no delay; visibility changes are instant.
-* **Hidden Field Values**: When a field is hidden by conditional logic, its value is NOT cleared by default. If you need to clear hidden field values, use the `returnVisibleFieldsOnly` or `recordVisibleFields` outputs on Flow Form.
+* **Hidden Field Values**: When a rule hides a field, its value is cleared: the record the form sends leaves it out, so it saves blank. The form keeps the answer, and it comes back if the field shows again.
+  * **The same field shown elsewhere in one form keeps its value.** If the field is still on show in another place in the same form component, in another section of the same Form Template, or on a Form Template page still on show, nothing is cleared.
+  * **The same field in two components: hiding it in one clears it in both.** When two separate form components on one screen ask the same field and a rule hides it in one, the other component clears it too, and its box on screen goes blank. A checkbox there unticks, and is saved as unchecked if it had a value. A Yes or No choice there clears to no answer, so a required one asks again. If the value must stay, do not put both components on the same screen.
+  * **A form component the flow hides clears its answers.** When a flow's component visibility hides a whole form component, its answers clear, including the same fields in other components on the screen. Moving to the next screen clears nothing. A form shown inside another component, such as a lookup field shown as a form for its record, keeps what was typed when that component closes, so its auto-save still saves a change typed just before Next.
 * **Multiple Conditions**: You can combine field-based and user-based conditions in the same rule. All must pass for AND logic; any must pass for OR logic.
 * **Performance**: Conditional logic evaluation is client-side and fast. Even forms with many rules evaluate instantly.
 * **Testing**: Use Form Builder's preview to test conditional logic before deploying to your Flow. Change field values to verify sections/fields show and hide as expected.

@@ -1,19 +1,11 @@
 {
   "packageDirectories": [
     {
-      "path": "force-app-kccg",
-      "default": false
-    },
-    {
       "path": "force-app",
       "default": true
     },
     {
       "path": "force-app-post",
-      "default": false
-    },
-    {
-      "path": "force-app-npc",
       "default": false
     },
     {
@@ -46,9 +38,6 @@
           "package": "Flow Tool Kit base 5.5.0.1"
         }
       ],
-      "unpackagedMetadata": {
-        "path": "unpackaged/npsp-build-test"
-      },
       "ancestorVersion": "HIGHEST"
     },
     {
@@ -71,9 +60,6 @@
           "package": "Flow Tool Kit base 5.5.0.1"
         }
       ],
-      "unpackagedMetadata": {
-        "path": "unpackaged/npc-build-test"
-      },
       "ancestorVersion": "HIGHEST"
     }
   ],

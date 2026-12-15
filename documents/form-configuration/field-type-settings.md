@@ -274,6 +274,37 @@ A few behaviors to know:
 
 ![Choosing the column count and subsetting which options appear](../.gitbook/assets/247-visual-picker-columns-demo.gif)
 
+## Advanced Picklist
+
+{% embed url="https://vimeo.com/1254715207" %}
+
+The Advanced Picklist is a searchable list with optional icons and groups. For a long single picklist, such as a list of countries, the person types in the box to filter the list instead of scrolling. Typing "ger" narrows a 250-country list to the few that match, in the order you set.
+
+Select a picklist field and set **Picklist Display Type** to **Advanced Picklist** in Picklist Override Settings. It is offered for single picklists; a multiselect picklist already has its own **Combobox** display type.
+
+* **Typing filters the list.** The text matches anywhere in an option's label or description, and in its group name, so typing "europe" lists every value in your Europe group. When nothing matches, the list says "No matches".
+* **Required works as on any field.** An empty required Advanced Picklist shows "Complete this field." and stops Submit or Next, like every other field. The form moves to the field with its list closed, so the message stays in view; a click, typing or an arrow key opens the list.
+* **It follows a controlling field.** On a dependent picklist (a State or Province that depends on Country), the list shows only the values for the Country chosen and changes when the Country changes. With no Country chosen, or a Country that has no values, the box is read-only.
+* **The full picklist toolkit applies:** subset and reorder the values with Override Available Picklist Options, relabel them with [Picklist Option Labels](picklist-option-labels.md), and use help text and conditional rules as usual. The default placeholder is "Type to search...", and the Placeholder setting replaces it.
+* **Screen readers** hear the field's label, the number of matches as the person types, the highlighted option as the arrow keys move, and the error when the field is required and empty.
+* **On a tablet or phone** the list opens above the box when the on-screen keyboard leaves too little room below it, so it never sits under the keyboard.
+
+### Icons and groups
+
+Click **Customize Advanced Picklist** to give each value an icon, a group, a custom label or a description. The button shows how many values have an icon or a group.
+
+* **Icon** shows beside the value's label in the list, and in the box once the value is chosen. Icons are SLDS icons; values without one show as usual. To remove a value's icon, clear its icon name and save, as in any other icon box in the Form Builder.
+* **Group** puts values with the same group name under one heading, in the order the group's first value appears in your list. Values with no group come first, under no heading. The Group box is plain text: type or paste the group name on each value. A name typed in another case or spacing ("EUROPE ") is saved as the one already in use ("Europe").
+* **Custom Label** and **Description** work as in Override Option Labels. A description shows as a second line in the list and is searched too.
+* Group names are plain text and, like custom labels, are not translated per language.
+* Icons and groups stay saved if you change the display type. The Visual Picker shows the same icons. Icon Buttons ignore them and keep one icon for every value.
+
+## Display types on dependent picklists
+
+Every picklist display type now works on a dependent picklist: Advanced Picklist, Radio, Radio Buttons, Separated Buttons, Icon Buttons, Survey Buttons, Path Buttons and Visual Picker on a single picklist, and Multiselect Checkbox, Multiselect Checkbox (w/ Select All), Multiselect Badge, Combobox and Visual Picker on a multiselect picklist. Picklist Override Settings now shows on a field with a controlling field, and each type shows only the values for the controlling value chosen.
+
+When the controlling value changes, the form clears a dependent answer the new value does not allow, so the save is never refused for a mismatched pair. An answer the new value also allows is kept, a multiselect keeps only its allowed answers, and the clear carries on to a field that depends on the cleared one. A record that opens with a mismatched pair already in it, saved or prefilled, has the disallowed answer cleared as the form loads.
+
 ## Signature Pad
 
 {% embed url="https://vimeo.com/891254284" %}

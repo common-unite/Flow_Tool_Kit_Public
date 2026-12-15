@@ -21,6 +21,7 @@ METADATA = "unpackaged/config/regression/metadata"
 FLOW = f"{METADATA}/flows/Esc1083_Guest_Form.flow-meta.xml"
 PERMISSION_SET = f"{METADATA}/permissionsets/QA_Esc1083_Guest.permissionset-meta.xml"
 ESCAPE_SEED = "unpackaged/config/regression/data/qa-escape-nested-sheet.apex"
+ESCAPE_GUEST_SEED = "unpackaged/config/regression/data/qa-escape-nested-sheet-guest.apex"
 HOUSEHOLD_SEED = "scripts/seed-contact-add-to-account-demo.apex"
 
 
@@ -52,15 +53,26 @@ class NestedSheetFixture(unittest.TestCase):
         self.assertNotIn("<objectPermissions>", permission_set, "no object access for the guest")
         self.assertNotIn("<fieldPermissions>", permission_set, "no field access for the guest")
 
-    def test_regression_fixtures_runs_the_seed_after_the_metadata_deploy(self):
+    def test_regression_fixtures_runs_the_seeds_after_the_metadata_deploy(self):
         steps = flow_steps("regression_fixtures")
         metadata_step = next(key for key, step in steps.items() if step.get("options", {}).get("path") == METADATA)
-        seed_step = next(key for key, step in steps.items() if step.get("options", {}).get("path") == ESCAPE_SEED)
-        self.assertLess(float(metadata_step), float(seed_step), "the permission set must be deployed before the seed assigns it")
+        for seed in (ESCAPE_SEED, ESCAPE_GUEST_SEED):
+            seed_step = next(key for key, step in steps.items() if step.get("options", {}).get("path") == seed)
+            self.assertLess(float(metadata_step), float(seed_step), f"the permission set and flow must be deployed before {seed} runs")
 
-    def test_seed_is_create_only_and_assigns_testing_aura_only(self):
+    def test_component_seed_is_create_only(self):
         seed = read(ESCAPE_SEED)
         self.assertIn("components.isEmpty() ? FlowToolKit.FormComponentImport.createRecordComponent(componentJson)", seed, "an existing component is never rebuilt")
+        self.assertNotRegex(seed, r"\bdelete\b", "the seed deletes nothing")
+
+    def test_guest_assignment_is_its_own_transaction(self):
+        """A fresh org failed regression_fixtures step 8 with MIXED_DML_OPERATION: the component's records and the guest's
+        PermissionSetAssignment were inserted in one anonymous Apex run. The assignment now runs in its own step."""
+        self.assertNotRegex(read(ESCAPE_SEED), r"insert new PermissionSetAssignment", "the component seed does no setup DML, so it never mixes with the assignment")
+        self.assertNotIn("FormComponentImport", read(ESCAPE_GUEST_SEED), "the assignment seed writes no component records")
+
+    def test_guest_seed_is_create_only_and_assigns_testing_aura_only(self):
+        seed = read(ESCAPE_GUEST_SEED)
         self.assertIn("if (assignedCount == 0) insert new PermissionSetAssignment", seed, "an existing assignment is never duplicated")
         self.assertIn("final String SITE_LABEL = 'Testing Aura';", seed, "only the Testing Aura guest holds the permission set")
         self.assertNotRegex(seed, r"\bdelete\b", "the seed deletes nothing")
