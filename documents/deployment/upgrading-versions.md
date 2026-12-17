@@ -58,6 +58,7 @@ See [Schedule Flow Cache Warming](../how-to-guides/schedule-flow-cache-warming.m
 2. Run a Flow with your forms; verify rendering, validation, and submission.
 3. If using Experience Cloud, test public-facing forms.
 4. If using Form Templates, test multi-page form navigation and submission.
+5. If every form fails with `No apex action available for FlowToolKit.Form_Controller.getForm`, compile the org's Apex: Setup → **Apex Classes** → **Compile all classes**. Rare, and most likely in a developer, developer pro or partial copy sandbox. See [the troubleshooting entry](../faq-troubleshooting/troubleshooting.md).
 
 ### 4. Check for New Features
 
@@ -70,6 +71,7 @@ Review the release notes for new features you may want to enable:
 
 | Issue | Fix |
 |-------|-----|
+| Every form fails with "No apex action available for FlowToolKit.Form_Controller.getForm" | Setup → Apex Classes → **Compile all classes**. See [the troubleshooting entry](../faq-troubleshooting/troubleshooting.md) for why it happens |
 | "Insufficient access" errors after upgrade | Re-check permission set assignments; new classes may have been added |
 | Forms look different after upgrade | Clear browser cache (Cmd+Shift+R / Ctrl+Shift+R), then **Reset Form Cache** in Form Builder |
 | First form load is very slow after upgrade | Expected - the upgrade re-colds every flow. Re-warm as in step 2 |

@@ -305,6 +305,10 @@ Every picklist display type now works on a dependent picklist: Advanced Picklist
 
 When the controlling value changes, the form clears a dependent answer the new value does not allow, so the save is never refused for a mismatched pair. An answer the new value also allows is kept, a multiselect keeps only its allowed answers, and the clear carries on to a field that depends on the cleared one. A record that opens with a mismatched pair already in it, saved or prefilled, has the disallowed answer cleared as the form loads.
 
+The values a dependent answer is checked against follow the record's record type first, then the controlling value: the same values its list shows. Each form uses its own record's record type (else the object's default record type for the user, else the master values), so two forms on one page with different record types, or rows of a Table or Repeater with different record types, never clear each other's answers. When the record type changes on the form, the form checks the dependent answers again once that record type's values arrive.
+
+A saved answer whose value has since been made inactive (so the record type no longer offers it) is kept when the record opens. It is cleared only when someone changes its controlling field.
+
 ## Signature Pad
 
 {% embed url="https://vimeo.com/891254284" %}

@@ -325,6 +325,7 @@
 * [Release 4.7](release-notes/release-4.7.md)
 * [Release 4.8](release-notes/release-4.8.md)
 * [Release 4.9](release-notes/release-4.9.md)
+* [Release 5.10](release-notes/release-5.10.md)
 * [Release 5.3](release-notes/release-5.3.md)
 * [Release 5.4](release-notes/release-5.4.md)
 * [Release 5.5](release-notes/release-5.5.md)

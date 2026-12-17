@@ -2,11 +2,41 @@
 
 > The latest features and improvements in Flow Tool Kit.
 
-## Latest Release: v5.8
+## Latest Release: v5.10
 
 {% hint style="info" %}
 **Install or upgrade:** get the latest release from the [Common-Unite install page](https://install.common-unite.com/products).
 {% endhint %}
+
+**New features**
+
+- **Pre-fill a site form from the page's link or record**: each field in **Assign Pre-fill Values** can take a fixed value, a URL parameter or the page's record Id, so one form works on many pages. A form on another object's page now creates a new record.
+- **Advanced Picklist**: a searchable picklist with icons and groups for long lists such as countries, and every display type now works on a dependent picklist.
+- **Site Design Blocks**: a new **Text** type shows long text as paragraphs, an accordion or tabs; a **Heading** type gives a section a simple title; **Heading Level** (H1, H2, H3) is on every block with a title; and picking the block's **Object** gives every rich text box **Insert Field**, lookups included.
+- **Record Card colours**: the badge, tags, progress bar, countdown, strip, band, avatar and the Date Tile's badge top can each take their own colour.
+- **Flow Tool Kit: Builder Request** builds and reads forms in one call for Claude chat, and can deploy a metadata form.
+- **Page numbers in the Form Template header and footer**, and four catalog templates now sign with a printed name, the date and a signature.
+- **Form Builder option windows open in seconds** on long picklists.
+
+**Bug fixes**
+
+- **Form Builder opens when a Form Object points at a newer Salesforce object**, such as a Grantmaking object: one such Form Object no longer stops Form Builder loading for the whole org.
+- **Form (Dynamic) keeps working as a visitor moves around a site**: no more "Oops! No object assigned" in a site header, and a form on the page's own record follows the record. An answer typed and sent at once is saved.
+- **Dependent picklists clear an answer the new controlling value does not allow**, so Salesforce no longer refuses the save.
+- **Repeaters and Tables**: a reopened submission keeps every row, Save Progress holds large drafts, rows are checked before submit, a row typed just before a save is kept, and a saved Yes/No "No" stays.
+- **Site guests**: repeater rows keep what they type, a form with a hidden address section submits, and record form messages show on LWR sites.
+- **Forms keep what people type**: hiding a field in one component clears it in both, Enter no longer wipes a form, names stay filled, and a Table's New form survives a resize.
+- **Plain messages when a form cannot load**, including a Repeater, section, Table or Dynamic Repeater that cannot read its Form Component.
+- **Also fixed**: Record Card button colour overrides, File Upload custom labels, joined button bars, Form Banner Image URL, the prefill window's close button, and the NPC extension setup using the Nonprofit Cloud flows.
+
+**Documentation updates**
+
+- **Merge value formats**: a new walkthrough and fuller documentation of every format.
+- **Form Flow User can save the same submission again**, and **what to share with site guests for record Form Components**: both pages now tell admins what to expect and what to set up.
+
+See the [5.10 release notes](../release-notes/release-5.10.md) for every new feature and fix.
+
+## v5.8
 
 **New features**
 
@@ -143,6 +173,7 @@ Key highlights from recent releases:
 
 | Version | Highlights |
 |---------|-----------|
+| [v5.10](../release-notes/release-5.10.md) | Pre-fill a site form from the link or page record, Advanced Picklist, Site Design Block Text and Heading types with Heading Level and Insert Field, Record Card colours, Form (Dynamic) on every site page, Builder Request for Claude chat, page numbers in the header and footer, dependent picklists clear stale answers, Repeater and Table rows kept and checked, site guest fixes |
 | [v5.8](../release-notes/release-5.8.md) | 50 realistic starter templates, Explore Templates photo cards and one-click Use Template, import a template from JSON, Convert to Metadata straight from a custom design, Profile and Role rules for site visitors, Likert answers and cleaner Form PDFs, Repeater and Table forms fit a phone |
 | [v5.7](../release-notes/release-5.7.md) | Limit the record types a form offers from the Form Builder, the record type picked on New reaches the form, Review Form Components stay in the builder's list |
 | [v5.6](../release-notes/release-5.6.md) | Edit Form picker for Repeater and Table sections, resume links bring back every row, rows belong to the submission's owner, record component surveys save their total and answers, Table Min and Max |

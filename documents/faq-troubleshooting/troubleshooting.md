@@ -16,6 +16,24 @@
 2. **Browser cache**: Hard refresh your browser (Cmd+Shift+R on Mac, Ctrl+Shift+R on Windows).
 3. **Lightning Web Security**: If you're on an older org, check if Lightning Web Security is enabled. Go to **Setup → Session Settings** and look for "Use Lightning Web Security for Lightning web components."
 
+## "No apex action available for FlowToolKit.Form\_Controller.getForm" After an Upgrade
+
+**Symptom**: Right after a Flow Tool Kit package upgrade, every Flow Tool Kit form fails to load with the error `No apex action available for FlowToolKit.Form_Controller.getForm`. It is rare, and we have seen it once, in a sandbox, after an upgrade from 5.8.0.1.
+
+**Cause**: When a managed package is upgraded, Salesforce marks every Apex class and trigger in the org as invalid ([Salesforce Help: Deployment error "Dependent class is invalid and needs recompilation"](https://help.salesforce.com/s/articleView?id=000388111&type=1)). Until the classes are compiled again, the form cannot call the Flow Tool Kit Apex class that loads it.
+
+With **Compile on Deploy** on, Salesforce recompiles the org's Apex before a metadata deploy, package install or package upgrade completes. It is always on in production, and on by default in full sandboxes (an admin can turn it off there). It is off by default in developer, developer pro and partial copy sandboxes, in Developer Edition and trial orgs, and in scratch orgs, which is where this appears. The setting is **Perform Synchronous Compile on Deploy** under **Setup → Apex Settings**. See [Deploying Apex](https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-deploying.html) in the Apex Developer Guide.
+
+**Solution**:
+
+1. Go to **Setup → Custom Code → Apex Classes** (search Setup for "Apex Classes").
+2. Click **Compile all classes** and wait for it to finish.
+3. Reload the form. If it still fails, also open **Setup → Custom Code → Apex Triggers** and click **Compile all triggers**.
+
+Compiling changes none of your forms or submissions.
+
+**Prevent it in a sandbox**: before the next upgrade, go to **Setup → Apex Settings** and select **Perform Synchronous Compile on Deploy**, so the org compiles its Apex before the upgrade completes.
+
 ## Form Not Rendering on Flow Screen
 
 **Symptom**: The Flow Form component appears blank or shows an error when you run/debug the flow.

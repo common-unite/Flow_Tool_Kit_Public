@@ -34,7 +34,7 @@ A refused or failed request returns `isSuccess` false, the reason in plain words
 |---|---|---|
 | `INVALID_REQUEST` | The request JSON is malformed or breaks a rule (missing input, wrong type, a key the save sets itself, a 16th section) | Fix the request as the message says |
 | `UNKNOWN_OPERATION` | The operation is not one of the seven | Use an operation from the list |
-| `NOT_FOUND` | An object, field, template or component the request names does not exist, or the user cannot see it | Check the name or Id, or the user's access |
+| `NOT_FOUND` | An object, field, template or component the request names does not exist, or the user cannot see it; also an object newer than the package's API version, which the message names | Check the name or Id, or the user's access; a newer object cannot be used with this package version |
 | `ALREADY_EXISTS` | A component with that API name, or a section or field name inside it, already exists | Choose another API name |
 | `NO_PERMISSION` | The user lacks the permission the operation needs | Ask an admin for the permission set the message names |
 | `TOO_LARGE` | A value is longer than the field it is saved in, or a component's stored design would pass what a component holds | Split it, as the message says |

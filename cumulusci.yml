@@ -594,7 +594,7 @@ flows:
                 ignore_failure: True
             17.64:
                 task: execute_anon
-                description: Record type override demo (#1382), one Contract record, Harbor Linen Supply 2027
+                description: Record type override demo (#1382), one Contract record (Harbor Linen Supply 2027) and one Amendment, with Service Region and Service Level reset to values only their own record type offers (#1660)
                 options:
                     path: unpackaged/config/demo-record-type-override/seed.apex
                 ignore_failure: True
@@ -783,6 +783,94 @@ flows:
                 description: Prefill value sources guest access, each testing site's guest gets the test-only QA 1613 Ask Guest permission set so it may create a Case; the set and the Account sharing rules come from regression_fixtures (unpackaged/config/regression), and the step is skipped without them
                 options:
                     path: scripts/seed-prefill-sources-guest-1613.apex
+                ignore_failure: True
+            17.95:
+                task: execute_anon
+                description: Record Card button colour demo, the RCBTN_Card record Form Component (one Field List card whose Open button sets its own purple Background Color and pale yellow Font Color, and whose Details button sets none) in a one-page Record Card Button Colors template for Testing Aura and Testing LWR; reset on each run
+                options:
+                    path: scripts/seed-record-card-button-colors-1628.apex
+                ignore_failure: True
+            17.96:
+                task: execute_anon
+                description: Record Card date badge colour demo, the RCDATE_Card record Form Component (two Date Tile cards with a Brand button, one with its own yellow Badge Color and automatic dark text, one with neither) in a one-page Record Card Date Badge Colors template for Testing Aura and Testing LWR; reset on each run
+                options:
+                    path: scripts/seed-record-card-date-badge-colors-1629.apex
+                ignore_failure: True
+            17.97:
+                task: execute_anon
+                description: Design Block object choice demo, a four-account Riverbend chain (Partner Agency up to Partner Network) and Dana Ortiz at the agency, for Insert Field's lookup levels on the /object-choice pages; idempotent
+                options:
+                    path: scripts/seed-design-block-object-1645.apex
+                ignore_failure: True
+            17.98:
+                task: execute_anon
+                description: Design Block object choice guest rig, assigns QA_1645_Guest_Record_Merge to both Testing site guests once that rig is in the org; a separate run because a permission set assignment cannot share a transaction with the demo records; idempotent
+                options:
+                    path: scripts/seed-design-block-object-guests-1645.apex
+                ignore_failure: True
+            # Steps 17.984 to 17.987 never ignore a failure: without the rig fields the Text block and fund page
+            # demo data cannot load, and a dev org that silently lacks them is not ready.
+            17.984:
+                task: deploy
+                description: Text block demo rig (scratch-org/text-block-1639/rig, test only), three Rich Text fields on Account (Eligibility, What We Fund, How To Apply), the QA_1639_Text_Block_Fields and QA_1639_Guest_Text_Block permission sets and the guest sharing rules on the demo funds; the seeds in 17.985 to 17.987 need them; needs the test sites (steps 7 and 8); idempotent
+                options:
+                    path: scratch-org/text-block-1639/rig
+            17.985:
+                task: execute_anon
+                description: Text block demo rig access, QA_1639_Text_Block_Fields to the running admin and QA_1639_Guest_Text_Block to both Testing site guests; fails with a clear message when a permission set or a guest is missing; before the records, which need the fields; idempotent
+                options:
+                    path: scripts/seed-text-block-access-1639.apex
+            17.986:
+                task: execute_anon
+                description: Text block demo, five funds on Account (all filled, first item empty, middle item empty, all empty, not shared with guests) for the /text-blocks pages; needs step 17.984; idempotent
+                options:
+                    path: scripts/seed-text-block-1639.apex
+            17.987:
+                task: execute_anon
+                description: Showcase fund page, the fund amount on four Text block demo funds, which the /fund-example At a glance Facts merges as Total available; the page every Site Design Block video is filmed on (scratch-org/showcase/build_fund_showcase_page.py); fails with a clear message when a fund is missing; needs step 17.986; idempotent
+                options:
+                    path: scripts/seed-showcase-fund-1651.apex
+            17.988:
+                task: execute_anon
+                description: Text block line breaks demo, the Community Resilience Fund's Description (a plain Long Text Area) typed on three lines, which the /text-block-hover page merges into a Text block saved with a hover (scratch-org/showcase/build_text_block_hover_page.py); needs step 17.986; idempotent
+                options:
+                    path: scripts/seed-text-block-line-breaks-1670.apex
+                ignore_failure: True
+            17.99:
+                task: execute_anon
+                description: Record Card colour overrides demo, the RCCOLOR_Card record Form Component (a red Payment held badge with a green tag, a green Progress bar, navy Countdown tiles, a red Warning Strip, a yellow Header Band, a purple avatar, a yellow Card Background at 40%, one plain card, and a framed Media Top photo card saved with a Brand Color) in a one-page Record Card Colors template for Testing Aura and Testing LWR; reset on each run
+                options:
+                    path: scripts/seed-record-card-colors-1642.apex
+                ignore_failure: True
+            17.995:
+                task: execute_anon
+                description: Header form navigation demo, two partner accounts (Harbor Street Food Bank, Maple Grove Community Garden) for the Account page's "This partner" form, which must show the next account after a move without a reload, and a reset of the Cases the "Ask us anything" form in the theme of Testing CS and Testing LWR made (pages by scratch-org/showcase/build_header_form_pages.py)
+                options:
+                    path: scripts/seed-header-form-navigation-1630.apex
+                ignore_failure: True
+            17.996:
+                task: execute_anon
+                description: Merge value formats demo, a Workshop grant request Form Submission component (Amount, Number, Date, Date/Time, a deadline Date and a Text phone) with plain labels, where the merge value formats walkthrough types each format into a label and a value into the Form Builder preview; rebuilt on each run
+                options:
+                    path: scripts/seed-merge-formats-demo-1569.apex
+                ignore_failure: True
+            17.997:
+                task: execute_anon
+                description: Flow section page clear demo, a three-page Household Services Request Demo template whose page 1 asks First Name, Last Name, Email and "Do you live alone?", whose page 2 holds only a Flow section that keeps the Primary Contact Default component name and hides on Yes, and whose page 3 asks one more question; hiding page 2 must keep the names and Email (scripts/qa/flow-section-page-clear-1688.cjs); reset on each run
+                options:
+                    path: scripts/seed-flow-section-page-clear-1688.apex
+                ignore_failure: True
+            17.998:
+                task: execute_anon
+                description: Shown copy demo, the Shown Copy Check templates (one page, and two pages with Save Progress) where About you and the Contact card both ask First name and Email; a Boolean question hides About you's copies by a field rule and a section rule inside the component, and the Contact card's copy keeps the answer on the record and in the save; the Flow Section template needs the active QA flow in unpackaged/qa/1593 deployed first; rebuilt on each run
+                options:
+                    path: scripts/seed-template-shown-copy-1593.apex
+                ignore_failure: True
+            17.999:
+                task: execute_anon
+                description: Record Card custom colour hover demo, the RCHOV_Card record Form Component (one Field List card whose Donate button sets its own purple fill and white text, whose Volunteer button is Light with its own pale teal fill and dark teal text, and whose Details button is Light with no colours) in a one-page Record Card Custom Colour Hover template for Testing Aura and Testing LWR, where a guest hovers each button; reset on each run
+                options:
+                    path: scripts/seed-record-card-custom-colour-hover-1671.apex
                 ignore_failure: True
             18:
                 task: activate_testing_sites

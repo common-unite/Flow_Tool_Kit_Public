@@ -84,28 +84,58 @@ This video numbers three survey questions, then moves one and the numbers follow
 
 ### Formatting Merge Values
 
-Add a format prefix inside the braces to render a raw stored value in a friendlier, localized form. Dates and currency use the running user's locale, so the same form reads naturally for every audience.
+A merge field shows a value the way Salesforce stores it: `1250.5`, `2026-07-26`, `2026-07-26T22:45:00.000Z`. Add a format in front of the field name, inside the braces, and the form shows a friendly value instead: `{{$currency.Amount__c}}` shows `$1,250.50`.
 
-| Format                              | Renders                                    | Example output (en-US)      |
-| ----------------------------------- | ------------------------------------------ | --------------------------- |
-| `{{$date.Start_Date__c}}`           | Localized long date (date only)            | `July 26, 2026`             |
-| `{{$dateShort.Start_Date__c}}`      | Localized short numeric date               | `7/26/2026`                 |
-| `{{$due.Due_Date__c}}`              | How far off the date is, in words          | `Due in 3 days`, `Due today`, `Due yesterday` |
-| `{{$datetime.Created__c}}`          | Localized date and time                    | `July 26, 2026, 3:45 PM`    |
-| `{{$time.Reminder_Time__c}}`        | Localized time only                        | `3:45 PM`                   |
-| `{{$number.Attendees__c}}`          | Thousands grouping                         | `1,250`                     |
-| `{{$number.Score__c.toFixed(2)}}`   | Grouping with a fixed number of decimals   | `1,250.00`                  |
-| `{{$currency.Amount__c}}`           | Currency in the user's currency and locale | `$1,250.50`                 |
+This video types each format into a field's label in the Form Builder and shows the result live in the preview:
 
-You can also transform text with `{{Field__c.replaceAll('old','new')}}`.
-
-{% hint style="info" %}
-This video types a date and an amount, and a sentence shows them with `$date` and `$currency`:
+<!-- walkthrough: merge-value-formats (all nine formats); its Vimeo embed goes here when the release copy is published -->
 
 {% embed url="https://vimeo.com/1242117854" %}
 
-Date-only fields never shift a day: a `2026-07-26` value renders as July 26 in every timezone. Datetime and time formats display in the viewer's timezone. Currency uses the org's currency in a single-currency org, or the running user's currency in a multi-currency org.
-{% endhint %}
+#### Every format
+
+| Format | Use it on | Shows | Example (English, United States) |
+| --- | --- | --- | --- |
+| `{{$currency.Amount__c}}` | Currency and Number fields | The value as money, with the currency symbol, thousands separator and two decimals | `$1,250.50` |
+| `{{$number.Hours__c}}` | Number, Currency and Percent fields | The value with a thousands separator | `1,250.5` |
+| `{{$number.Hours__c.toFixed(2)}}` | Number, Currency and Percent fields | The value with a thousands separator and exactly that many decimals (here two) | `1,250.50` |
+| `{{$date.Event_Date__c}}` | Date and Date/Time fields | The date spelled out | `July 26, 2026` |
+| `{{$dateShort.Event_Date__c}}` | Date and Date/Time fields | The date in numbers | `7/26/2026` |
+| `{{$datetime.Starts__c}}` | Date/Time fields | The date spelled out, and the time | `July 26, 2026 at 3:45 PM` |
+| `{{$time.Starts__c}}` | Date/Time fields | The time only | `3:45 PM` |
+| `{{$due.Deadline__c}}` | Date and Date/Time fields | How far off the date is, in whole days | `Due in 3 days`, `Due tomorrow`, `Due today`, `Due yesterday`, `Due 2 days ago` |
+| `{{Phone__c.replaceAll('.','-')}}` | Text fields, or any value read as text | The value with every copy of the first text swapped for the second | `555.010.4477` shows as `555-010-4477` |
+
+The exact punctuation, month names and date order follow the viewer's language and locale, so one form reads naturally for every audience. The `$due` wording comes from custom labels (`Merge_Due_In_Days`, `Merge_Due_Tomorrow`, `Merge_Due_Today`, `Merge_Due_Yesterday`, `Merge_Due_Days_Ago`), so Translation Workbench can translate it.
+
+#### Add a format in the Form Builder
+
+1. Select the field whose value you want to show and click **Copy merge field** (the `{ }` button at the top of its editor). It copies the plain merge field, such as `{{Amount__c}}`, with no format.
+2. Select the field whose label (or help text, placeholder or prompt) should show the value; it can be the same field. Open its **Labels** tab.
+3. Paste the merge field into **Custom Label** (or the help text, placeholder or prompt).
+4. Type the format just inside the opening braces, with its dot: `{{` + `$currency.` + `Amount__c}}`. For `toFixed` and `replaceAll`, type them just before the closing braces instead.
+5. Click outside the box. The preview applies the label; type a value into the field in the preview to see it formatted.
+
+Copy merge field always copies the plain `{{Field__c}}`; the format is typed by hand.
+
+#### Where merge values work
+
+The formats work anywhere a merge field does:
+
+* Field custom labels, help text, placeholders, prompt messages, and prepend and append text
+* Display text and rich text on a form, and picklist option labels and descriptions
+* Section titles and subtitles, and header and banner text
+* On a Form Template: page titles, page details and footers, section header titles, subtitles and text, and the confirmation message
+
+#### Empty values and other rules
+
+* **An empty value shows nothing.** The merge field disappears from the text, so write the text around it to read well either way. `$number` is the one exception: an empty value shows `0`.
+* **A value the format cannot read is shown as it is.** `$currency` and `$number` leave text that is not a number unchanged; the date and time formats leave a value that is not a date unchanged; `$due` shows nothing.
+* **Time fields:** `$time` and `$datetime` read Date/Time fields. A Time field's value (`15:45:00.000Z`) is shown as stored, so use a Date/Time field when the form needs a friendly time.
+* **Date fields never shift a day:** a `2026-07-26` value shows as July 26 in every time zone. `$datetime` and `$time` show the time in the viewer's time zone.
+* **Currency** uses the org's currency in a single-currency org, or the viewer's currency in a multi-currency org.
+* **`replaceAll`** takes two pieces of text, each in single or double quotes, and neither may be empty or contain a quote. It works on a plain merge field: it cannot be combined with a format such as `$number`.
+* **One format per merge field.** To show one value two ways, use the merge field twice, as in `{{$date.Event_Date__c}} ({{$dateShort.Event_Date__c}})`.
 
 ## Prepend & Append Text
 

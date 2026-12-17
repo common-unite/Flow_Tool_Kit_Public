@@ -103,6 +103,10 @@ Schedule it as yourself, an active administrator. Full detail, including how to 
 {% endhint %}
 
 {% hint style="info" %}
+**Forms fail after an upgrade with "No apex action available for FlowToolKit.Form_Controller.getForm"?** Compile the org's Apex: Setup → **Apex Classes** → **Compile all classes**. See [Troubleshooting](../faq-troubleshooting/troubleshooting.md).
+{% endhint %}
+
+{% hint style="info" %}
 **Need a hand?** Ask questions in our [Slack community](https://common-unite.my.site.com/slack), or book a spot in our [daily office hours](https://calendly.com/common-unite/daily-office-hours).
 {% endhint %}
 

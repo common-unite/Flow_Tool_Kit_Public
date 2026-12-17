@@ -10,7 +10,7 @@ The Form (Design Block) component takes its look from three places, strongest fi
 
 1. Open the site in Experience Builder and go to the page.
 2. In the **Components** panel, search for **Design Block** and drag **Form (Design Block)** onto the page.
-3. In the block's properties, under **Choose a Section Type**, pick a type such as **Hero**, **Stats**, **Timeline**, **Cards**, **Steps** or **Pricing**. The block arrives filled with sample content.
+3. In the block's properties, under **Choose a Section Type**, pick a type such as **Heading**, **Text**, **Hero**, **Stats**, **Timeline**, **Cards**, **Steps** or **Pricing**. The block arrives filled with sample content.
 4. Click **Next Design** to cycle through other looks for the same type.
 5. Open each row under **Content** (Heading, Body, Badges, Buttons, Media, Footnote) and replace the sample content with yours. **Layout** and **Style** hold the arrangement, spacing and background.
 6. **Publish** the site.
@@ -19,13 +19,86 @@ This video adds a Hero section above a form on an LWR site, tries another design
 
 {% embed url="https://vimeo.com/1242892294" %}
 
+## Give a section a simple title
+
+Use the **Heading** type when a section needs a title and nothing else. Don't borrow a Callout, a Hero or Experience Builder's divider for it.
+
+1. Add a Form (Design Block) above the section and pick **Heading**. It opens on a left-aligned title with sample text.
+2. Under **Heading**, type the **Eyebrow**, **Title** and **Subtitle**. Leave any of them empty and it is left out, with no gap. A Heading has no body text: put paragraphs in a Text block under it.
+3. Still under **Heading**:
+   * **Heading Level** sets the title's tag and size: **H2** for a section title (the default), **H1** only for the page's own title, **H3** for a smaller title inside a section.
+   * **Number** puts a number in front of the title, as tall as the title at every Heading Level, such as 01 for the first step. Type it; leave it empty for none. **Number Color** sets its colour; empty follows the block's Accent Color.
+   * **Space Below Heading** is the only space under the heading's last line. At **None** the line sits on the block's bottom padding; lower **Padding Bottom** under **Spacing** to bring it closer to the edge.
+   * **Side Rule** draws a coloured line down the left of the block, with its own **Side Rule Color**. It is the Border pane's left side, so turning it on in either place shows in both.
+4. Under **Badges**, add pills such as "Open now" if you want them. Badge Position places them above the title or below the heading, and Badge Alignment sets their alignment.
+5. Set the background colour, width and padding under **Background** and **Spacing**, as on any block. A Heading takes a colour behind it, not a photo, gradient or texture.
+
+**Next Design** cycles three starting points: the plain title, a numbered title and a title with the Side Rule and pills.
+
+## Show the page's record in a block
+
+A block on a record page, or on a page opened with `?recordId=` in its address, can show that record's fields. Pick the object once and every rich text box offers **Insert Field**, so you pick fields from a list instead of typing them.
+
+1. Select the block. Under **Object**, just below **Next Design**, pick the object the page shows, such as **Contact**. It is optional. The list holds every object you can read, each with its API name under its label, the same list as the Object in **Visibility**. Click into the box for a short reminder of what it does.
+
+   ![The Object list open in a Design Block's properties: every object you can read, its API name under its label, with the reminder shown while the box has focus](../.gitbook/assets/1645-design-block-object-setting.png)
+
+2. Open any pane with text, such as **Heading** or **Items**. In a rich text box, place the cursor and click **Insert Field** (the merge field button in the toolbar).
+3. Pick a field. Search by its label or API name. It goes in at the cursor as a merge field, such as `{{Name}}`, with the format it needs: a currency field arrives as `{{$currency.AnnualRevenue}}`, a date as `{{$date.CloseDate}}`.
+Each field shows its label, and under it the field's API name and type, such as **Annual Revenue** over `AnnualRevenue (currency)`.
+4. To use a related record's field, click a lookup, such as **Account** (a lookup shows an arrow at its right). Its fields open, with the path shown above them (Contact > Account). Pick **Account Name** and `{{Account.Name}}` goes in. Lookups open four deep, so from a Contact you can reach the account's parent's parent's parent: `{{Account.Parent.Parent.Parent.Name}}`. A crumb in the path takes you back. A search finds a field in any lookup you have opened, such as "Account > Annual".
+5. **Publish** the site.
+
+* The record still comes from the page: the block's **Record Id** (`{!recordId}`) or the `?recordId=` in the address. The object only decides which fields Insert Field lists.
+* The object is the same one the **Visibility** rule uses. Set it in either place and it shows in both. Changing it starts the Visibility rule's conditions over, because conditions belong to their object. When the block has conditions, a warning under the Object box says how many will be cleared: choose **Change Object** to go ahead, or **Cancel** to keep the old object and its conditions. A block with no conditions changes object with no warning. Removing the Visibility rule keeps the object. To take the object off, choose **None** in the list; it is offered while the Visibility rule has no conditions.
+* Owner, and other lookups that can point at more than one object, cannot be opened. Lookups you cannot read are not offered.
+* If the page's record is another object than the one you picked, Experience Builder shows a grey line at the top of the block, such as "This page's record is an Account; the field list is for Contact." Visitors never see it. On the live site the fields that object lacks come up empty, and the block writes one line in the browser console starting `siteDesignBlock:`.
+* A visitor sees only the fields their profile can read; others come up empty. For a site guest, share the record and its parents with the guest user and grant read on the fields.
+* A block saved before the Object setting existed opens with no object and works as before. You can still type merge fields by hand.
+
+## Show long text from the record: paragraphs, an accordion or tabs
+
+Use the **Text** type for long, formatted text such as a program description, eligibility, what a fund pays for and how to apply. Each part is an item with a **Title** and a **Body**, and the same items can be shown three ways.
+
+1. Add a Form (Design Block) and pick **Text**. Set its object first (see "Show the page's record in a block" above) so each Body offers **Insert Field**.
+2. Open **Items**. Choose a **Display**:
+   * **Text**: each item's body as paragraphs, under its title if it has one. **Columns** (1 to 4) puts the items side by side.
+   * **Accordion**: each item is a row a visitor opens. **Behaviour** is **Single** (opening one row closes the one that was open) or **Multiple** (rows open and close on their own). Tick **Open on Load** on an item to have it start open. **Borders** sets the lines: **All** (above, between and below the rows), **Dividers** (between the rows only) or **None**.
+   * **Tabs**: each item is a tab. Tabs that do not fit, on a phone for example, go into a **More** menu.
+   **Columns** shows only for the Text display. Accordion and Tabs run their text full width, and a Columns value set before you switched Display is ignored. Columns step down on narrow blocks: 4 to 2 at tablet width, and every count to 1 on a phone.
+3. Add an item for each part. In its **Body**, type text, use the toolbar for lists, headings, alignment and indents, and click **Insert Field** to pull in a field, such as a Rich Text Area field, which keeps its own formatting. A plain Long Text Area or Text Area field keeps the lines it was typed on. A body can mix typed text and fields.
+4. On Accordion and Tabs, give every item a **Title**. A title is plain text there, and an item with no title is left off (its row in the list says so).
+
+Switching **Display** keeps every item and its Open on Load tick.
+
+A Text block has no **Hover** in its **Motion** pane: it is reading copy, and moving paragraphs under the pointer looks broken. **Entrance** still works. A Text block saved with a hover earlier no longer moves on the page.
+
+**An empty item is left off.** On the live page, an item whose body comes out empty for this record, because its field is blank or the visitor cannot read it, is not shown: no empty tab, no empty accordion row, no gap. A body with typed text and one blank field still shows; only a body with no text at all is left off. When every item is empty, the whole block is left off, heading included, and it takes no space on the page, the same as a block its visibility rule hides. In Experience Builder every item always shows, an empty one dimmed and tagged, so you can still find and edit it.
+
+**Guests.** A guest sees only the fields the site's guest access lets them read. An item whose field a guest cannot read is simply left off for that guest; nothing says why. Grant read on the object and the fields, and share the records with the guest user, as for forms (see Guest User Considerations).
+
+## Set a title's heading level
+
+Every block that has a title offers **Heading Level** in its **Heading** pane: Hero, Heading, Text, Cards, Steps, Callout, Facts, Timeline, Pricing, Table, Pills, Image, Gallery and Carousel, and a Call to Action block placed before that type was retired. It sets the title's tag, which screen readers and search engines read, and its size.
+
+* **H1** is the page's own title. Use one per page.
+* **H2** is a section title. It is the default for every block except the Hero.
+* **H3** is a smaller title inside a section.
+
+A Hero starts on **H1**, since its title is usually the page title. A Hero whose header sits **above** its two columns starts on **H2**, as it always drew. A block placed before Heading Level existed keeps the tag it had until you choose another.
+
+Each level steps by the same amount: an H1 is about a third larger than an H2, as an H2 is about a third larger than an H3. On a wide screen that is 53px, 40px and 30px; in a narrow column, 36px, 28px and 22px.
+
+An **Image** block takes the level at every **Caption Style**. With a caption under or over the photo, the caption's title is the block's heading and stays caption-sized: 21px at H1, 16px at H2 and 14px at H3. With **No caption**, the title sits above the photo at the full title size. A **Quote** has no title, so it has no Heading Level.
+
 ## Show a block to some people only
 
-A block's **Visibility** pane shows or hides it with a rule on the page's record, the device or the person viewing.
+A block's **Visibility** pane shows or hides it with a rule on the page's record, the device or the person viewing. Its Object is the block's object, the one under **Object** below **Next Design**.
 
 * For site visitors who are not signed in, use **User.IsGuest**, or **User.Profile** or **User.Role** equals **Guest**: a site visitor's Profile and Role both read as Guest. Use the word Guest, not the site's guest user profile name.
 * For signed-in users, use **User.Profile** or **User.Role** with the real profile or role name.
 * To target people by profile, permission or user field across a whole site, Experience Cloud's own audiences and component visibility rules may suit better. Experience Builder sets them per component, and they are kept in the site rather than in the block.
+* Experience Builder's canvas and Preview show every block, hidden or empty, so you can edit it. A site page shown inside a frame on another website is not Builder: it follows its rules and leaves empty blocks off, exactly like the live page.
 
 ## Brand every block from the Theme panel
 
@@ -66,7 +139,7 @@ Use the exact `-override` name. Each base token reads its override first, then t
 | `--ftk-site-texture-color-override` | Background texture line color | `rgba(5, 7, 15, 0.06)` |
 | `--ftk-site-scrim-override` | The tint laid over a photo behind white copy | The brand, darkened |
 
-Dark sections re-tune some ink and line colors so text stays readable on dark backgrounds; that is part of the block's design, not something site CSS changes.
+Dark sections re-tune some ink and line colors so text stays readable on dark backgrounds; that is part of the block's design, not something site CSS changes. A card with a **Card Background** reads on its own fill instead: text with no color set is dark on a light card and white on a dark one, whatever the section, while a color the editor set always wins.
 
 ## Older tokens (deprecated)
 
@@ -106,9 +179,9 @@ These are set by their own name on `:root`. Where a block's own setting covers t
 
 | Token | Controls |
 |---|---|
-| `--ftk-site-h1-size` | Hero heading |
-| `--ftk-site-h2-size` | Call-to-action and callout headings |
-| `--ftk-site-h3-size` | Section headings |
+| `--ftk-site-h1-size` | A block title at Heading Level H1 (a Hero's by default) |
+| `--ftk-site-h2-size` | A block title at Heading Level H2, the default for most blocks |
+| `--ftk-site-h3-size` | A block title at Heading Level H3, and the H2 of the compact Facts, Gallery and Timeline headers |
 | `--ftk-site-title-size` | A hero's Body Title |
 | `--ftk-site-card-title-size` | Card titles |
 | `--ftk-site-subheading-size` | Subheadings and lead paragraphs |

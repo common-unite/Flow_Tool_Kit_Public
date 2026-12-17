@@ -71,7 +71,7 @@ A tag whose text is one multi-select picklist field becomes one pill for each se
 
 1. In the Form Builder, open the **Insert New Section** menu and choose **Record Card** under Formatting.
 2. The section opens on a finished example card, with one of the package's background photographs chosen at random. Open it to edit.
-3. On the **Content** tab, set the **Section Title**, pick the **Card Type**, then work down the groups: Card, Image, Badge and Corner Tag, Text, Value, Detail Rows, Tags, Footer, Buttons and Card Link. A group appears only when the card type draws it.
+3. On the **Content** tab, set the **Section Title**, pick the **Card Type**, then work down the groups: Card, Image, Badge, Corner Tag, Text, Value, Detail Rows, Tags, Footer, Buttons and Card Link. A group appears only when the card type draws it.
 4. Use the **Style** tab for the section's width, padding and margin, as on any section.
 
 Merge fields read the form's own record, including what the respondent has typed and not yet saved, so the card updates as the form is filled in.
@@ -146,7 +146,22 @@ Each rich text input carries an **Insert Field** button in its toolbar. It lists
 
 ### Colors
 
-Text colors are set in the rich text inputs. The Card group keeps **Card Background**, and the corner tag has its own color; the tag's text turns dark or white to stay readable on it.
+Text colors are set in the rich text inputs. The Card group keeps **Card Background**, and the corner tag has its own color; the tag's text turns dark or white to stay readable on it. On a Date Tile, **Badge Color** gives the band at the top of the date badge (the month) a color of its own, so the badge can be your brand yellow while the buttons stay blue. **Badge Text Color** sets the month text; leave it empty and the text turns dark or white to read on the band. Leave both empty and the band follows the brand color, as the buttons do. One button can take its own colors: edit it, open **Overrides for this one**, and set **Background Color**, **Font Color** or both, each with an opacity. Only that button changes; the card's other buttons keep the card's colors, and an override left empty follows the button's Style. Under the pointer, a button with its own Background Color turns slightly darker, as the other buttons do, and its text keeps its color.
+
+Parts that used to follow the brand or accent color now have a color of their own, so you can change them without moving the buttons. Leave one empty and the part keeps its usual color. The text over each part turns dark or white to stay readable.
+
+| Setting | Card type | What it colors |
+| ------- | --------- | -------------- |
+| Badge Color, Badge Text Color | Any type with a Badge | The badge pill, wherever the type places it, over its Badge Style. A text color alone changes only the text |
+| Bar Color | Progress | The bar, and a faint track of the same color |
+| Tile Color | Countdown | Each tile and the ended message |
+| Strip Color | Strip | The left edge and the icon circle; the Tone still picks the icon |
+| Band Color | Header Band | The band; a Band Right Color still colors the right tag |
+| Avatar Color | Icon Lead, Centered Profile | The initials or icon circle; a photo avatar is unchanged |
+
+One tag can take its own colors too: edit it, open **Overrides for this one**, and set **Background Color**, **Font Color** or both. Only that tag changes.
+
+**Card Background** with an opacity under 100 is a pale tint over white, so a yellow card at 40% is pale yellow whatever is behind it.
 
 ## Record Card on an Experience Cloud site
 
@@ -177,7 +192,11 @@ On Icon Lead and Centered Profile the group is called Photo, and appears when **
 
 ### Colors
 
-The card follows the site theme. Brand Color and Accent Color on the block are used exactly as chosen for the band, the date tile, the progress bar, the avatar and the Brand and Accent buttons; the text over them turns dark or white to stay readable. Text colors are set in the rich text inputs, and the corner tag has its own color beside it in Card Content.
+The card follows the site theme. Brand Color and Accent Color on the block are used exactly as chosen for the band, the date tile, the progress bar, the avatar and the Brand and Accent buttons; the text over them turns dark or white to stay readable. Text colors are set in the rich text inputs, and the corner tag has its own color beside it in Card Content. On a Date Tile, **Badge Color** and **Badge Text Color** under Options color only the top of the date badge, over the block's Accent Color, without moving the buttons or pills; empty, the band follows the accent as before. One button can take its own colors: edit it, open **Overrides for this one**, and set **Background Color**, **Font Color** or both, each with an opacity. Only that button changes; the card's other buttons keep the card's colors, and an override left empty follows the button's Style. Under the pointer, a button with its own Background Color turns slightly darker, as the other buttons do, and its text keeps its color.
+
+The badge, the progress bar, the countdown tiles, the strip, the header band and the avatar each have their own color setting (Badge Color and Badge Text Color in Card Content, the others under Options), as in the Form Builder table above. A tag, and every badge on any Design Block, takes its own **Background Color** and **Font Color** under **Overrides for this one**. **Card Background** with an opacity under 100 is a tint over white, on Record Cards and on the card styles of the Cards, Facts, Table and Pricing blocks.
+
+Text with no color set reads on the card it sits on, not on the section: on a light card it is dark and on a dark card it is white, in light and dark sections alike, on Record Cards and the Cards block. A Clean or Ghost card with a white Card Background on a dark section has dark text; a navy Card Background has white text; a Clean card with no Card Background on a dark section has white text, title included. The Neutral badge follows the same rule. A color you set in the rich text, or a Title Color or Text Color on the block, always wins.
 
 ### Countdown
 
@@ -237,13 +256,13 @@ A Record Form opens an existing record. It does not start a new one.
 
 - The person clicking needs access to the flow and to the record, as they would to run the flow or open the record themselves.
 - On an LWR site the page must carry the **FlowToolKit LWR Support** component, in the site footer or on the page, and the site must be published after it is placed. Without it the button does nothing. See [LWR Sites: Setup and Considerations](../experience-cloud/lwr-site-component-support.md).
-- In Experience Builder the editor does not know which object the page is for, so it asks: type the lookup as a merge field, such as `{{AccountId}}`, and choose **Form Object** before the form.
+- In Experience Builder, pick the lookup from the list once the block's **Object** is chosen; with no object, type it as a merge field, such as `{{AccountId}}`. Either way, choose **Form Object** before the form.
 - A site page opened with `?recordId=` in its address hands that record to the record forms placed on the page. A button's window is not one of them: it opens the record the button was set to pass, the page's own or a lookup field's.
 - The buttons work in the Form Builder's preview, so you can try one as you build it. The preview has no saved record, so every button shows, a flow receives no record Id, and a Record Form opens empty and read only.
 
 ## Limits in this release
 
-- Field lists and Insert Field are available in the Form Builder. In Experience Builder, merge fields are typed, because Experience Builder does not tell the editor which object the page is for.
+- Field lists and Insert Field are available in the Form Builder, and in Experience Builder once the block's **Object** is chosen at the top of its properties (see [Styling Design Blocks](../experience-cloud/styling-design-blocks.md#show-the-pages-record-in-a-block)). In Experience Builder, Insert Field also opens lookups to their parent records' fields.
 - In the Form Builder a field list shows the fields a form can use. System date fields such as Created Date are not among them, so a Date Tile needs a date field of your own.
 - A Record Card is one record. It is not a list of records.
 - In a form, a card button is a link, a Flow or a Record Form. Form Template and Form Submission buttons are available on Experience Cloud sites, where the block resolves the template from the page's record.
