@@ -41,9 +41,28 @@ from pathlib import Path
 from cumulusci.core.exceptions import CumulusCIException
 from cumulusci.core.utils import process_list_arg
 from cumulusci.tasks.github.publish import PublishSubtree
+from cumulusci.tasks.github.util import CommitDir
 
 SFDX_PROJECT = "sfdx-project.json"
 FORCEIGNORE = ".forceignore"
+# CumulusCI's CommitDir never pushes a file whose name starts with a dot, so the copy's
+# .forceignore passed the local check and never reached GitHub (#1505, found at the 5.10 beta).
+DOT_FILES_TO_PUSH = (FORCEIGNORE,)
+
+
+class CommitDirWithDotFiles(CommitDir):
+    """CommitDir that also pushes the named dot files at the copy's root."""
+
+    def _add_new_files_to_tree(self, new_tree_list):
+        super()._add_new_files_to_tree(new_tree_list)
+        in_tree = {self._get_item_sub_path(item) for item in self.tree if item["path"].startswith(self.repo_dir)}
+        for name in DOT_FILES_TO_PUSH:
+            local_file = Path(self.local_dir, name)
+            if not local_file.is_file() or name in in_tree:
+                continue
+            new_item = {"path": f"{self.repo_dir}/{name}" if self.repo_dir else name, "mode": "100644", "type": "blob"}
+            new_item.update(self._get_content_or_sha(local_file.read_bytes(), self.dry_run))
+            new_tree_list.append(new_item)
 # Included folders whose names start with these are metadata a setup step deploys.
 DEPLOY_PREFIXES = ("force-app", "unpackaged/")
 
@@ -182,6 +201,13 @@ class PublishPublicCopy(PublishSubtree):
             commit = self._create_commit(str(target))
             if commit and self.options["create_release"]:
                 self._create_release(str(target), commit.sha)
+
+    def _create_commit(self, path):
+        committer = CommitDirWithDotFiles(self.target_repo, logger=self.logger)
+        message = f"Published content from ref {self.ref}"
+        if "tag_name" in self.options:
+            message += f"\n\nTag {self.tag_name}"
+        return committer(path, self.options["branch"], repo_dir="", commit_message=message, dry_run=self.options["dry_run"])
 
     def _prepare_copy(self, target):
         removed = trim_sfdx_project(target)

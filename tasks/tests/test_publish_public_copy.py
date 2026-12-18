@@ -17,6 +17,7 @@ from pathlib import Path
 from cumulusci.core.exceptions import CumulusCIException
 
 from tasks.publish_public_copy import (
+    CommitDirWithDotFiles,
     default_check_paths,
     find_problems,
     trim_sfdx_project,
@@ -168,3 +169,19 @@ class SfConvertTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CommitDirWithDotFilesTest(unittest.TestCase):
+    """CumulusCI's CommitDir skips dot files, so .forceignore never reached the public copy (#1505)."""
+
+    def test_pushes_forceignore_that_commitdir_would_skip(self):
+        local = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, local)
+        (local / ".forceignore").write_text("**/jsconfig.json\n")
+        (local / "README.md").write_text("copy\n")
+        committer = CommitDirWithDotFiles.__new__(CommitDirWithDotFiles)
+        committer.local_dir, committer.repo_dir, committer.tree, committer.dry_run = str(local), "", [], True
+        committer._get_content_or_sha = lambda content, dry_run: {"content": content.decode()}
+        new_tree_list = []
+        committer._add_new_files_to_tree(new_tree_list)
+        self.assertEqual(sorted(item["path"] for item in new_tree_list), [".forceignore", "README.md"])
