@@ -50,7 +50,25 @@ The most common type. Evaluate a field's value on the current record:
 * **Not Equals**: Show field when `Status__c` is not `Closed`
 * **Contains**: Show section when `Description` contains `urgent`
 * **Is Blank / Is Not Blank**: Show fields when a value is present or absent
-* **Greater Than / Less Than**: Show section when `Amount` is greater than 10000
+* **Greater Than / Less Than**: Show section when `Amount` is greater than 10000, or when `End_Date__c` is before a date
+
+### Dates, Today and Now
+
+On a Date or Date/Time field, **Value** offers:
+
+| Choice | What it compares with |
+| --- | --- |
+| **Today** (Date fields) | The current day |
+| **Now** (Date/Time fields) | The current moment |
+| **A specific date** | The date you pick |
+
+In the box beside **Today**, type a number of days: 30 means 30 days ahead, -7 means 7 days ago. Beside **Now** the box counts hours: 3 means 3 hours from now, so a block can hide 3 hours before a start time; for days, multiply by 24. Today and Now are worked out each time the page loads, so the rule stays right without an edit.
+
+The same choice is in the page and section rules of a Form Template, the **Visibility** rules of components on a site page, and the query filters of a Form (Dynamic Repeater).
+
+* **Whose day:** the Salesforce time zone of the person viewing the page. For a visitor who is not signed in, it is the time zone of the site's guest user, which an admin sets on that user. Pre-filled Today and Now values follow the same rule.
+* **Blank dates:** a blank date is never before or after anything. Use **Is Blank** to check for one.
+* **Equals:** Now is not offered with Equals, because it is an exact moment. Today works with Equals on a Date field.
 
 ### Initial and blank values
 

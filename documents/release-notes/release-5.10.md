@@ -63,7 +63,9 @@ A Text block holds a list of items, each with a **Title** and a **Body**. Under 
 
 Each Body has the usual rich text toolbar with lists, indents, alignment and headings. A field such as a Rich Text Area keeps its own formatting when merged.
 
-**Empty items are left off.** On the live page, an item whose body comes out empty for the record (a blank field, or a field the visitor cannot read) is not shown: no empty tab, no empty accordion row, no gap. A body that mixes typed text with one blank field still shows. If every item is empty, the whole block is left off, heading included. Experience Builder always shows every item, an empty one dimmed, so you can still edit it.
+A plain Long Text Area or Text Area field keeps the lines it was typed on. A Text block has no **Hover** in its **Motion** pane, since moving paragraphs under the pointer looks broken on reading copy; **Entrance** still works.
+
+**Empty items are left off.** On the live page, an item whose body comes out empty for the record (a blank field, or a field the visitor cannot read) is not shown: no empty tab, no empty accordion row, no gap. A body that mixes typed text with one blank field still shows. If every item is empty, the whole block is left off, heading included, and it takes no space on the page, the same as a block its visibility rule hides. Experience Builder always shows every item, an empty one dimmed, so you can still edit it.
 
 **Guests** see only the fields the site's guest access lets them read; nothing runs in system mode. To show a field to guests, grant read on it in the guest's permission set and share the records with the guest user.
 
@@ -132,6 +134,8 @@ A Form (Design Block) now has an optional **Object** setting in Experience Build
 Each field in the list shows its label, with its API name and type under it. Insert Field also follows lookups. Click a lookup, such as Account on a Contact, to list the account's fields, and keep going up to four lookups deep: `{{Account.Name}}`, `{{Account.Parent.Name}}`, up to `{{Account.Parent.Parent.Parent.Name}}`. The path shows above the list, and a search finds a field in any lookup you have opened. Owner and other lookups that can point at more than one object are not opened.
 
 The object is the block's Visibility rule object: set it in either place and it shows in both. The record still comes from the page (Record Id, or `?recordId=` in the address). If the page's record is another object, Experience Builder shows a grey line on the block naming both; visitors never see it.
+
+When a block already has visibility conditions, choosing another Object shows a warning under the Object box first, saying how many conditions will be cleared. **Change Object** sets the new object and clears them; **Cancel** keeps the old object and every condition. A block with no conditions changes object at once.
 
 Blocks you already built open with no object and work exactly as before. Blocks that already have a Visibility rule open with its object chosen and Insert Field ready.
 
@@ -236,6 +240,17 @@ Form Builder no longer fails to open with "Form Builder Wrapper Error" when one 
 
 The package's Apex now runs at Salesforce API version 66.0 (Spring '26), so Form Builder can read objects Salesforce added up to that release. If a Form Object points at an object newer still, Form Builder skips that one Form Object and lists all the others, instead of failing to load.
 
+### A clear message for an object newer than the package, everywhere
+
+When something in Flow Tool Kit is pointed at an object Salesforce added after the package's API version (66.0, Spring '26), it now says so in plain words and names the object, instead of showing Salesforce's raw "is not api accessible" error.
+
+Form Builder already skips a Form Object on such an object, as described above. The same clear message now comes from:
+
+- **Importing a Form Component** from its JSON (the Import button, or `FormComponentImport.createRecordComponent`).
+- **Builder Requests from Claude chat**: setting up an object for forms (`ensureFormObject`) and listing an object's fields (`objectSchema`). Both now refuse with the code `NOT_FOUND`, as they do for an object that does not exist, rather than `FAILED`. When `objectSchema` is given several objects, it names every object it cannot read, instead of stopping at the first newer one.
+
+The raw error did not say which object was the problem or why. An object that does not exist still gets the same message as before.
+
 ### Form (Dynamic) keeps working when a visitor moves around your site
 
 {% embed url="https://vimeo.com/1256069133" %}
@@ -247,6 +262,14 @@ A **Form (Dynamic Component)** now keeps working however many pages a visitor mo
 **Fixed: a form that edits the page's own record going blank.** On an LWR site, an Account form on an Account page went blank when the site moved to another Account without a reload, for example with the browser's Back button. It now shows the new account, ready to edit.
 
 Your Form (Dynamic) settings stay as they are.
+
+### Form (Dynamic): a form that moves to another record starts fresh on it
+
+{% embed url="https://vimeo.com/1256314132" %}
+
+A **Form (Dynamic)** that edits the page's own record stays on the page when an LWR site moves to another record without reloading (a link inside the site, or the browser's Back button). On a Page Section record page, the form went blank after such a move: it kept the first section's loaded state, so it never read the second section, and nothing showed until the page was reloaded.
+
+Now every move to another record goes through the same reset. The form forgets what it held for the record before, including the answers it was about to save or prefill, then loads the next record and shows it, ready to edit. A Page Section form that saves as you type still does not reload when its own save comes back.
 
 ### A Form (Dynamic) answer typed and sent at once is saved
 
@@ -279,6 +302,48 @@ Set one or both on a button and only that button changes; the card's other butto
 
 Learn more: [Record Cards: Colors](../form-configuration/record-cards.md#colors).
 
+### Buttons with their own colours change on hover again
+
+{% embed url="https://vimeo.com/1256313498" %}
+
+A button that set its own **Background Color** in "Overrides for this one" stayed exactly the same when someone pointed at it or tabbed to it, while the buttons on their style's colours changed. Nothing told the visitor the button was there to click.
+
+Now a button with its own Background Color turns slightly darker under the pointer, as the other buttons do; on a Record Card it also darkens on keyboard focus. Its text keeps its colour, and the darkening is held back where it would make the text harder to read. This applies to Record Card buttons, in a form or in a Design Block, and to a Design Block's own buttons.
+
+Badges and tags are unchanged: they are not clickable, so they have no hover. A Tag Cloud pill that links out still darkens on hover, whatever its colour.
+
+Buttons with no colours of their own look and behave as before.
+
+### Record Card: Corner Tag Color now works inside a Design Block
+
+{% embed url="https://vimeo.com/1256312443" %}
+
+A Record Card placed in a Design Block on a site page offered **Corner Tag Color**, but the tag never changed: it kept the default colours, whatever was set. The same setting already worked on a card in a form.
+
+Now the tag takes its colour, with its opacity, wherever the card draws it. Over a photo the tag is a filled chip, and its text turns dark or white to read on the colour. Elsewhere, on a Header Band or in the card's header, the tag is text in the colour.
+
+Cards you already have are unchanged when Corner Tag Color is empty, and a card in a form looks the same as before.
+
+### Card text reads on its own card, on light and dark sections
+
+{% embed url="https://vimeo.com/1256317992" %}
+
+When a card had no text colour set, its text followed the section instead of the card. A Clean or Ghost card with a white **Card Background** on a dark section showed white text on white, and a card with a dark Card Background kept its dark text. On a Record Card in a dark section, the title could stay dark on the dark section while the subtitle and description turned white.
+
+Now card text with no colour set follows the card's own background: dark on a light card, white on a dark one, on the Cards block and on the Record Card, in light and dark sections. The Record Card's Neutral badge follows the same rule, and now also takes the card's text colour when one is set.
+
+A colour you set is never changed: a Title Color or Text Color, and any colour in the rich text, keep exactly the colour you chose. Cards with no Card Background look as before, and a Gradient card keeps its own colours.
+
+### Site Design Block: a site page shown inside another website's frame behaves like the live page
+
+{% embed url="https://vimeo.com/1256316809" %}
+
+When a site page was shown inside a frame on another website, its Site Design Blocks acted as if they were in Experience Builder. Visitors saw notes meant only for the admin, such as **Empty on this record**, blocks hidden by a visibility rule showed anyway, and entrance animations did not play.
+
+Site Design Blocks and visibility rules now recognise Experience Builder by the address its canvas and Preview use, not by being in a frame. A framed page behaves exactly like the live page. Experience Builder still shows hidden and empty blocks so you can edit them.
+
+A site only shows inside another website's frame when its Clickjack Protection settings allow it.
+
 ### Customize Visual Picker: clearing an icon removes it, and icon pickers start on Utility
 
 {% embed url="https://vimeo.com/1255544029" %}
@@ -295,6 +360,19 @@ Changing a controlling picklist no longer leaves an old dependent answer behind.
 When a form had a dependent picklist, such as State or Province depending on Country, and someone chose United States, then Texas, then changed Country to Canada, the State list switched to Canadian provinces and showed nothing chosen, but Texas stayed in the form's answers out of sight. Salesforce then refused the save with "bad value for restricted picklist field". This happened with every display type, the standard dropdown included.
 
 Now, when a controlling field changes, the form clears each dependent answer the new value does not allow, and keeps one it also allows. A dependent multi-select keeps the answers the new value allows. The clear carries on down the chain: a cleared State also clears a City that depends on it. When a saved or prefilled record opens with an answer that does not belong under its controlling value, the form clears that answer as it loads.
+
+### Dependent picklists follow each record's own record type
+
+{% embed url="https://vimeo.com/1256312087" %}
+
+A form now checks a dependent picklist answer against the values its own record's record type offers, then against the controlling value. Before, every form on a page shared one list of allowed values, so a form for one record type could check its answer against another record type's values.
+
+- When two forms on one page use the same object with different record types (two forms on a page, rows in a Table or Repeater, a Button window, or moving from one record to the next), a valid answer is no longer blanked, and Save no longer stores the blank.
+- When a record's record type changes on the form, the form waits for that record type's values and then checks the dependent answers against them.
+- A saved answer whose value has since been made inactive is kept when the record opens, and cleared only when someone changes its controlling field.
+- The clearing described above still works the same way: an answer the new controlling value does not allow is cleared, and a multi-select keeps its allowed answers.
+
+Record types are the first filter on a picklist. A Contract that allows Premium and an Amendment that does not can now sit on the same page, and the Contract's Premium stays.
 
 ### A reopened submission keeps every table and repeater row
 
@@ -404,11 +482,31 @@ Now, when a rule hides a page, the form keeps any answer that a page still on sh
 
 ### Form Template: a field another section still shows keeps its answer
 
+{% embed url="https://vimeo.com/1256318613" %}
+
 On a Form Template where two sections ask the same question (First Name, say) and a rule in one of them hides it, the answer could be saved blank while the other section still showed it. It happened most when the other section was on another page: answer on page 1, look at page 2, go back and make the rule hide the question, then Save Progress. The saved submission had no First Name, and page 2 then came up empty.
 
-Now, on one Form Template, a field keeps its answer while any section on a page that is showing still shows it: in its box, on the submission and in the save, and Continue or Submit does not say it is required. It clears only when no section shows it any more, whatever hid the last copy: a page rule, a page section rule, a section rule inside the form component, or a field rule. Shown again, it gets its answer back. Forms on Flow screens work as before. A form inside a Flow section now follows that rule fully: a field its own rule hides clears in the template's other sections too and saves blank, where before the answer came back in the other section's box.
+Now, on one Form Template, a field keeps its answer while any section on a page that is showing still shows it: in its box, on the submission and in the save, and Continue or Submit does not say it is required. It clears only when no section shows it any more, whatever hid the last copy: a page rule, a page section rule, a section rule inside the form component, or a field rule. Every copy then goes blank, and it is saved blank. Shown again, it gets its answer back; a hidden field with a prefill value goes back to the prefill value, as before. A section on a page the person has not opened yet still counts as asking its questions, as page rules already did.
+
+Forms on Flow screens work as before. A form inside a Flow section now follows that rule fully: a field its own rule hides clears in the template's other sections too and saves blank, where before the answer came back in the other section's box and was saved again once the person typed in that section.
 
 Learn more: [Conditional Logic](../form-configuration/conditional-logic.md).
+
+### Hiding a page with a Flow section keeps the answers from other pages
+
+A Form Template page hidden by a page rule clears the answers to the questions on that page, so nothing a person can no longer see is saved. A page that held only a Flow section cleared answers it never asked: every new page section carries a Form Component name (Primary Contact Default unless you change it), and a section switched to Flow kept that name. Hiding the page then cleared First Name, Last Name and Email, even though the person had typed them on page 1. Next then reported First Name and Last Name as required, and the Email was lost with no message.
+
+Now only a section that shows a Form Component (Field Set, Repeater or Table) puts its fields on the page. A Flow, Lightning Web Component or Display Text section adds no fields, so hiding its page clears nothing it does not show. Pages with Field Set, Repeater or Table sections clear exactly as before.
+
+The same field list feeds the template's field inventory, which no longer lists the unused Form Component's fields under a Flow, Lightning Web Component or Display Text section.
+
+### Submissions created by your own flow or Apex keep every value
+
+A Form Submission that your own flow or Apex created, then handed to a Form Template, had no Unique Id. The form's sections match each other on it, so a record picked in a Lookup, a field shown in two sections and a recalculated formula could be lost on the way to the save.
+
+Every new submission now gets a Unique Id when it has none, and a copy of a saved submission gets its own instead of failing on a duplicate value. Submissions saved earlier without one get it the next time they are updated. To fix them all at once, update them without changing anything.
+
+A pre-fill template never gets a Unique Id, so a new submission copied from one never carries the template's.
 
 ### Pressing Enter no longer wipes a form
 
@@ -423,6 +521,17 @@ Now pressing Enter in a text box does nothing. Moving on is still Next, Continue
 On a picklist question shown as Radio Buttons (a joined button bar), a click on an answer whose value has a space in it, such as Strongly Agree or Somewhat Better, was never saved. The button looked chosen, but going back to the page showed it blank, and a required question still said it needed an answer. It happened when the question was optional, or when it was required and its answers had descriptions in a hover bubble. Answers with one word, such as Yes or Agree, were saved.
 
 Every click on a joined button bar is now saved, whatever the answer's value, and a second click on the chosen answer of an optional question clears it again as intended.
+
+### A dollar sign in merged text shows exactly as stored
+
+{% embed url="https://vimeo.com/1256315057" %}
+
+A merge field now puts its value into the text exactly as it is stored. Before, a value holding a dollar sign could come out wrong: `US$$ 5` showed as `US$ 5`, and `5$'` lost characters.
+
+- A value holding a dollar sign followed by an ampersand (`$&`) no longer stops the form with "Maximum call stack size exceeded".
+- Every merge value format works as before: `$number` (with or without `toFixed`), `$currency`, `$date`, `$dateShort`, `$datetime`, `$time`, `$due` and `replaceAll`, and a plain merge field.
+
+Labels, help text, display text, headers, footers and record cards merge answers and record fields into what people read. Prices, currency codes and notes often hold dollar signs, and they now read the same on the form as on the record.
 
 ### Form Template with several sections on one page loads again
 
@@ -527,12 +636,6 @@ A raw `1250.5` or `2026-07-26` in a label reads like a database. One word in fro
 `$time` and `$datetime` read Date/Time fields; a Time field's value is shown as stored. An empty value shows nothing, except `$number`, which shows `0`.
 
 Learn more: [Field Labels Help Text: Formatting Merge Values](../form-configuration/field-labels-help-text.md#formatting-merge-values).
-
-### Submissions created by your own flow or Apex keep every value
-
-A Form Submission that your own flow or Apex created, then handed to a Form Template, had no Unique Id. The form's sections match each other on it, so a record picked in a Lookup, a field shown in two sections and a recalculated formula could be lost on the way to the save.
-
-Every new submission now gets a Unique Id when it has none, and a copy of a saved submission gets its own instead of failing on a duplicate value. Submissions saved earlier without one get it the next time they are updated. To fix them all at once, update them without changing anything.
 
 ### Form Flow User can save the same submission again
 

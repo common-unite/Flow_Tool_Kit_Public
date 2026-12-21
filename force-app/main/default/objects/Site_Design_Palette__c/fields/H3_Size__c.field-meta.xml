@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>H3_Size__c</fullName>
+    <description>Desktop size of an H3 block title in px, 20 to 80. The phone size is worked out from it at the built-in ratio. Blank keeps 30.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Desktop size in px, 20 to 80. The phone size follows. Blank keeps 30.</inlineHelpText>
+    <label>H3 Size</label>
+    <length>255</length>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

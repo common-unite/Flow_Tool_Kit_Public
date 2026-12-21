@@ -14,7 +14,7 @@ Iframe Embed lets you place Flow Tool Kit forms on any website: your organizatio
 | ----------------- | ------------------------------------- | ------------------------------------------------------- |
 | **Flow**          | A Salesforce screen flow              | Multi-step workflows, surveys, intake processes         |
 | **Form Template** | A Flow Tool Kit Form Template         | Pre-configured multi-page forms with confirmation pages |
-| **Record Form**   | A Flow Tool Kit Record Form component | Simple single-object record creation forms              |
+| **Record Form**   | A Flow Tool Kit Record Form component | Simple single-object record creation forms; after a send it shows its Confirmation Message, or a check mark titled **Success** when none is set |
 
 ## How It Works
 

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>H2_Size__c</fullName>
+    <description>Desktop size of an H2 block title in px, 20 to 80. The phone size is worked out from it at the built-in ratio. Blank keeps 40.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Desktop size in px, 20 to 80. The phone size follows. Blank keeps 40.</inlineHelpText>
+    <label>H2 Size</label>
+    <length>255</length>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

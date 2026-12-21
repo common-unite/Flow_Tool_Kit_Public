@@ -73,7 +73,7 @@ The most common type: the target is shown/hidden based on another field's value 
 | Contains     | Substring match    | Description contains "urgent" |
 | Is Blank     | Field has no value | Email is blank                |
 | Is Not Blank | Field has a value  | Phone is not blank            |
-| Greater Than | Numeric comparison | Amount > 1000                 |
+| Greater Than | Number or date comparison | Amount > 1000, or End Date > [Today](../form-configuration/conditional-logic.md#dates-today-and-now) |
 | Less Than    | Numeric comparison | Age < 18                      |
 
 ### User-Based Conditions

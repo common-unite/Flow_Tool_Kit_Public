@@ -60,7 +60,8 @@ To change the English wording, edit the label's **Value** rather than adding a t
 | Label API Name | Display Value | Used By | Purpose |
 |---|---|---|---|
 | `Cancel` | Cancel | buttonsCustom, flowDataTable | Cancel |
-| `Confirmation_Default` | Your response has been submitted. | formTemplate | Confirmation page body used when a Form Template has no confirmation message of its own |
+| `Confirmation_Default` | Your response has been submitted. | formTemplate | Confirmation page body when a Form Template's confirmation message merges to nothing |
+| `Confirmation_Success_Title` | Success | formTemplate, lightningRecordForm | Title under the check mark shown when a Form Template, Form (Dynamic Component), Form (Component) on a page or embedded Record Form has no confirmation set |
 | `Cancel_Refresh` | Cancel/Refresh | *not currently referenced* | Cancel/Refresh |
 | `Next_Page` | Next Page | buttonsCustom | Next Page |
 | `Previous_Page` | Previous Page | buttonsCustom | Previous Page |

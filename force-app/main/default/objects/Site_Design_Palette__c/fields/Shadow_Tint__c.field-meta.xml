@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Shadow_Tint__c</fullName>
+    <description>The colour of card and button shadows, as a CSS colour. Blank keeps each shadow's built-in tint.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>A CSS colour for shadows. Blank keeps the built-in tints.</inlineHelpText>
+    <label>Shadow Tint</label>
+    <length>255</length>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

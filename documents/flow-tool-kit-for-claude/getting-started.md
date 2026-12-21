@@ -265,6 +265,34 @@ Then prove the org connection:
 
 **What you see:** a few lines with the counts (Form Components and Form Templates), the components that new forms could reuse, and anything that needs attention, such as a template section pointing at a component that no longer exists. The full map is saved as `catalog.md` in an `ftk-catalog` folder. If Claude says no org is connected, go back to step 2.
 
+### Optional: let Claude read the Flow Tool Kit docs
+
+Our published docs have their own docs server. Connect it once, and Claude searches and reads them in your conversation, then answers with a link to the page. It is public, so there is no sign-in, and it never touches your Salesforce org.
+
+The address (on any docs page, the menu next to **Copy page** copies it too):
+
+```text
+https://common-unite.gitbook.io/flow-tool-kit-or-form-and-table-builder/~gitbook/mcp
+```
+
+**In claude.ai (web or the desktop app):**
+
+1. Open **Customize > Connectors**. In some versions of the desktop app it is **Plugins** in the left sidebar, then **Connectors**.
+2. Select **Add**, then **Add custom connector**.
+3. Name it `Flow Tool Kit Docs`, paste the address and select **Continue**. Choose **No sign-in** if it asks, leave headers blank, and select **Add**.
+4. Open the connector and set its three read-only tools, **Search documentation**, **Get page content** and **Ask a question**, to **Always allow**, so Claude doesn't ask on every search. Leave the fourth set to ask: it sends us feedback about a page.
+5. Start a new chat and turn the connector on from the **+** menu, **Connectors**.
+
+On Team and Enterprise an Owner adds it once for everyone, in **Organization settings > Connectors**. On Free you have one custom connector in all: keep it for your Salesforce org.
+
+**In Claude Code,** run this in your shell, then start a new session:
+
+```bash
+claude mcp add --transport http --scope user flow-tool-kit-docs https://common-unite.gitbook.io/flow-tool-kit-or-form-and-table-builder/~gitbook/mcp
+```
+
+**Check it:** ask "How do I pre-fill a site form from the page record?" The answer links to the page in our docs it came from.
+
 ### Where to go next
 
 - Ask for a real form in plain words, for example "Convert this FormAssembly form to Flow Tool Kit" with a link or a PDF. [ftk-start](skills/ftk-start.md) is the front door: it picks the skills and runs them in order.

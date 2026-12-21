@@ -27,7 +27,7 @@ This is especially useful when:
 | `QualifiedApiName__c` | Text | Unique API name for referencing the component |
 | `ObjectApiName__c` | Text | The SObject API name this form is for |
 | `FormConfigJSON__c` | LongTextArea | A JSON copy of the form, rebuilt from the component's section, field and logic records each time it is saved |
-| `Form_Object__c` | Text | API name of the Form Object metadata record |
+| `Form_Object__c` | Text | API name of the Form Object metadata record; blank on a component built on an object that had none, which works the same |
 | `Theme__c` | Text | API name of the Form Theme |
 | `Active__c` | Checkbox | Whether this component is available for selection |
 | `Description__c` | Text | Admin description |
@@ -118,7 +118,7 @@ Use the `Version__c` and `VersionId__c` fields to track changes to form configur
 
 A form component placed on a page can start with values already filled in. In Experience Builder (or the Lightning App Builder), select the form component and click **Assign Pre-fill Values** under **Pre-fill Settings**. In **Assign Record Defaults**, search the field list (it lists the object's fields by label and API name, not the labels on the form) and add each field you want filled.
 
-For a Date or Date/Time field, turn on **Current date** (or **Current date/time**) and the field is filled with the date at the moment the form opens, not the date you picked while setting it up. An **Offset** box sets a number of days either way, for a due date a month out or a cut-off a week back.
+For a Date or Date/Time field, turn on **Current date** (or **Current date/time**) and the field is filled with the date at the moment the form opens, not the date you picked while setting it up. A box beside it moves the value either way: on a Date field, **Days from today** (30 for a due date a month out, -7 for a cut-off a week back); on a Date/Time field, **Hours from now** (-24 for a day back). Query filters and visibility rules use the same box.
 
 This video walks through adding a date field and turning on Current date:
 

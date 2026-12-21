@@ -1,6 +1,6 @@
 # Use Rich Text Message Cards
 
-> Turn any Rich Text section into a themed status card (info, warning, error, or success) with a colored left edge, a tinted fill, and a status icon, or set it apart with a Highlight rule.
+> Turn any Rich Text section into a themed status card (info, warning, error, or success) with a colored left edge, a tinted fill, and a status icon, set it apart with a Highlight rule, or show it as a dismissible alert.
 
 {% hint style="info" %}
 **Prerequisites**: A form built in the **Form Builder** with a **Rich Text** section.
@@ -52,6 +52,23 @@ Use the rich text editor to write your message. A bold first line reads as the c
 The rule sits on the same edge as the fields, so the text lines up with the inputs below it.
 
 **Form Template page sections** have the same choice. In the page section's **Customize** window, a **Display Text** section's **Message Variant** includes Highlight, and so does **Header Text Variant**, which styles the text shown with a section's header.
+
+## Display as Alert
+
+**Display as Alert** shows a Rich Text section as an alert: the Salesforce Lightning Design System's alert banner, coloured by its type, with the type's icon, your rich text as the message, and an **x** to dismiss it. Use it for a short notice that changes with the situation: a deadline, a missing document, a confirmation. Show different alerts for different situations with the section's normal conditional rules.
+
+1. Expand the **Section Rich/Plain Text** panel and click **Display as Alert**.
+2. Choose its **Type**: **Info**, **Success**, **Warning** or **Error**. Info is a blue-grey banner, Success green, Warning yellow with dark text, and Error red, each with its icon.
+3. Write the message in the rich text editor. Merge fields work in the message.
+4. The alert has no title: put anything it needs to say in the message. Turning the toggle on hides the section header; you can turn a header back on in **Section Header**.
+
+{% hint style="info" %}
+**Dismissing only hides the alert for now.** Nothing is saved: the alert shows again the next time the form loads, and when its section's conditions hide it and then show it again.
+{% endhint %}
+
+Turn **Display as Alert** off and the section goes back to its Message Variant, exactly as it was. Forms built before this option render as they always have.
+
+**Form Template page sections** have it too. In the page section's **Customize** window, the **Display Text** panel has a **Display As Alert** choice above the **Message Variant**, which is the alert's Type (Highlight and Default show as Info). While it is on, the section header is not drawn; the alert shows the text only.
 
 ## Theming
 

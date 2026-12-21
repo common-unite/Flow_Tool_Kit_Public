@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Display_As_Alert__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Shows the section's rich text as an alert: the Salesforce Lightning Design System alert banner, themed by the Message Variant as its type (Info, Success, Warning or Error, Info when none of these is chosen), with its icon, the rich text as the message (no title) and a dismiss button. Dismissing hides the alert only until the form loads again or the section's conditions show it again; nothing is saved. Off: the rich text renders exactly as before, by its Message Variant.</description>
+    <inlineHelpText>Show this section's rich text as an alert with a type icon and a dismiss button. Dismissing only hides it until the form loads again or its conditions show it again.</inlineHelpText>
+    <label>Display As Alert</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

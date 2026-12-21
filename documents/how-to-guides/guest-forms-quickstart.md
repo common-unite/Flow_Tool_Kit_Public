@@ -76,6 +76,7 @@ If your templates use a **prefill flow** or **resume links**, their overrides ne
 ## 7. Optional extras
 
 - [ ] **Bot protection:** [Add reCAPTCHA](add-recaptcha.md). Guests also need the external credential access that page lists.
+- [ ] **A live list on the page:** if guests should see a **Form (Dynamic Repeater)**, go to **Setup > UI API Access Controls** and turn off **Block GraphQL API for Guest Users** (it then reads **Allowed**). New orgs block it, and guests then see "Records could not be loaded." A card that names a record's owner shows guests that person's real name. See [Guests and a live Repeater](../experience-cloud/styling-design-blocks.md#show-the-pages-record-in-a-block).
 - [ ] **Speed:** confirm **Setup → Session Settings → Use Lightning Web Security for Lightning web components** is on.
 - [ ] **On your own website instead of the site page:** use [Iframe Embed](../advanced-topics/iframe-embed.md); steps 4 to 6 apply to that site's guest user too.
 

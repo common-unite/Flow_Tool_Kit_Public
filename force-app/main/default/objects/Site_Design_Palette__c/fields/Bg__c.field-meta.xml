@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Bg__c</fullName>
+    <description>The section background colour of a block wearing this palette, as a CSS colour such as #EEF1F4. It also sets light or dark: a dark Background gives the blocks light text and dark-background button colours; blank or light keeps dark text. Blank leaves the block see-through, as today.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>A CSS colour, such as #EEF1F4. A dark colour gives the blocks light text. Blank leaves the background see-through.</inlineHelpText>
+    <label>Background</label>
+    <length>255</length>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

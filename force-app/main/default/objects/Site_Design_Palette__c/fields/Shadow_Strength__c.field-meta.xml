@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Shadow_Strength__c</fullName>
+    <description>How strong card and button shadows are, as a percentage of the built-in strength, 0 to 200. 0 removes them. Each block's Card Style still picks which shadow a card wears. Blank keeps 100.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Percent of the built-in shadow strength, 0 to 200. 0 removes shadows. Blank keeps 100.</inlineHelpText>
+    <label>Shadow Strength</label>
+    <length>255</length>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

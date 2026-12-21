@@ -91,6 +91,7 @@ Add custom fields to the source object for each override you want to support. On
 | Start Date               | Date or DateTime               | `StartDate` (standard)                |
 | End Date                 | Date or DateTime               | `EndDate` (standard)                  |
 | Theme                    | Text (min 40 chars)            | `Theme__c`                            |
+| Banner Image             | Text (min 40 chars), or URL    | `Form_Banner_Image__c`                |
 | Pre-fill Template        | Lookup to `Form_Submission__c` | `Prefill_Template_Override__c`        |
 | Confirmation Message     | Rich Text (Html)               | `Confirmation_Page_Message__c`        |
 | Offline Message          | Rich Text (Html)               | `Offline_Message__c`                  |
@@ -112,6 +113,7 @@ Configure the mapping:
 | **Information**            | Form Template Field        | The lookup field that points to the Form Template (required)                               |
 | **Details**                | Name Field                 | Field used as the form title                                                               |
 | **Details**                | Theme Field                | Field storing the theme developer name                                                     |
+| **Details**                | Banner Image URL Field     | Field storing the banner image: a text field gets the image selector, a URL field a web address box |
 | **Availability**           | Active Field               | Checkbox controlling whether the form accepts submissions                                  |
 | **Availability**           | Start Date Field           | Date/DateTime when submissions open                                                        |
 | **Availability**           | End Date Field             | Date/DateTime when submissions close                                                       |
@@ -135,12 +137,14 @@ The component automatically detects the Form Template Source metadata for the cu
 
 Open a source record (e.g., a Campaign) and use the Form Template Source Editor to:
 
-1. **Details**: assign a Form Template, set the form name, and choose a theme
-2. **Availability**: toggle active, set start/end dates, and write an offline message
+1. **Details**: assign a Form Template, set the form name, pick a banner image when a banner field is mapped, and choose a theme
+2. **Availability**: switch the active toggle beside the section title, set the start and end dates, and write an offline message
 3. **Prefill Values**: select and configure a pre-fill template with default field values
 4. **Confirmation Message**: write the message shown after submission
 5. **Email Template**: select the confirmation email template
 6. **Preview Form**: open a live preview of the form as users will see it
+
+The banner image shows the image selector, which lists your public Asset Files, when the mapped field is a text field you can edit. A URL field shows a plain box, so you can paste in a web address of your own. Any other field, such as a formula, shows as a plain field too.
 
 Changes auto-save when switching tabs. The Save Changes button is available for manual saves and is disabled when there are no pending changes.
 
@@ -192,7 +196,7 @@ One record per source object. All field mappings use `MetadataRelationship` type
 
 ### How Source Resolution Works
 
-When the Form Template component receives a record Id that isn't a Form Template or Form Submission, it treats it as a source record. The system queries the `Form_Template_Source__mdt` metadata for the record's object type, loads the mapped Form Template, and replaces any populated override values (name, subtitle, banner image URL, submit button label, dates, theme, pre-fill template, messages). If a field isn't mapped or is blank on the source record, the Form Template's own value is used.
+When the Form Template component receives a record Id that isn't a Form Template or Form Submission, it treats it as a source record. The system queries the `Form_Template_Source__mdt` metadata for the record's object type, loads the mapped Form Template, and replaces any populated override values (name, subtitle, banner image URL, submit button label, dates, theme, pre-fill template, messages). If a field isn't mapped or is blank on the source record, the Form Template's own value is used. A banner picked with the image selector is stored as a short path (`/file-asset-public/<name>`) and reaches the form as a full address; a full web address is used as it is.
 
 ### Source Field Mappings (dynamic values from the source record)
 

@@ -36,6 +36,25 @@ The redesigned Sections tree and the Live Editor, where fields are edited, moved
 
 ## Key Features
 
+### Create a Component on Any Object
+
+<!-- Walkthrough: the Vimeo embed goes here once the release copy is published -->
+
+1. On the **Form Components** tab, click **New** and choose **Record Component**. The Form Builder opens.
+2. Open the object list and choose **More objects...**, at the top.
+3. Type at least two letters of the object's name or API name, then click the object.
+4. Click **New** and build the form as usual. You can save and use it right away.
+
+The first time an object is picked, the Form Builder also adds its [Form Object record](../form-configuration/custom-metadata-types.md#form_object__mdt-allowed-objects) in the background, so the object is in the list for everyone afterwards. You do not have to wait for it.
+
+Some objects can never have a Form Object record, because Salesforce does not let custom metadata point at them: activities such as Task and Event, setup objects such as User, and objects without Apex triggers or page layouts, such as Work Type. You can still build record Form Components on them. The Form Builder adds no Form Object record for them, so you find them again under **More objects...** each time you start a new component on them.
+
+**More objects...** shows for people with the **Form Builder (Administrator)** or **Form Builder (Manager)** permission set and Salesforce's **Modify Metadata** permission, which both sets include. It lists only objects you can read and create. Salesforce cannot show a form on a few of them, such as Solution and Idea; the search tells you when you pick one. Forms saved as metadata, on the Form Builder tab, need the Form Object record first, so that list starts with **Add New Object** instead.
+
+On a Flow screen, the form picker lists every object that has a Form Object record. Pick one with no forms yet to create its first form there.
+
+In the [free version](../getting-started/free-version.md), the object list for a record Form Component or a custom JSON form offers only Account, Contact, Case and Lead, and so does **More objects...**; a component already on another object keeps it. The same search is in the Custom form of **Form (Dynamic Component)** and **Form (Dynamic Repeater)** on Experience Cloud sites: see [Custom Form on Any Object](../experience-cloud/experience-cloud-components.md#custom-form-on-any-object).
+
 ### Find and Organize Form Components
 
 Click **Select Form Component** in the toolbar to browse form previews. Use the folder tree, **Category**, **Tags**, or the name and description search to narrow the list. Hover over a card or focus it with the keyboard to read its details, then select it to open the form.

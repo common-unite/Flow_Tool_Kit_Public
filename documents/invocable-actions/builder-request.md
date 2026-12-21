@@ -58,6 +58,12 @@ A refused or failed request returns `isSuccess` false, the reason in plain words
 
 Sets up an object for forms when the org has no Form Object for it. Returns `exists` and changes nothing when one is already there; otherwise queues the Form Object deployment and returns `queued` with its `deploymentId`. The deployment finishes a few seconds later; wait for it before creating a component on that object.
 
+Returns `skipped`, with a `reason`, and queues nothing for an object Salesforce does not let a Form Object point at: an activity (Task, Event), a setup object (User, Permission Set, Group, Role, the territory objects), a Trialforce object, or an object that is not queryable or customizable or has no Apex triggers or page layouts (Work Type, for one). Build record Form Components on those with `createFormComponent`; a metadata form (`deployMetadataForm`) needs a Form Object, so it cannot use them.
+
+The new Form Object is labelled with the object's label and named after its API name, keeping the `_c` of a custom object: `Account__c` gets `Account_c`, so it never takes the `Account` record's name. A record name cannot hold two underscores in a row, so a namespace's `__` becomes `_`, and a name longer than 40 characters is cut to 40. When the name that gives already belongs to another object's Form Object (`abc__Grant__c` and `abc_Grant__c` both come to `abc_Grant_c`), the request is refused with `ALREADY_EXISTS`, naming that record and its object, and nothing is queued: deploying it would move that record to the new object. Add that object's Form Object by hand in Setup under another name. Existing Form Objects keep their names.
+
+In the [free version](../getting-started/free-version.md), only Account, Contact, Case and Lead can be set up, as in the Form Builder's **More objects...**. Any other object is refused with `NO_PERMISSION` ("<object> Object Is Not Available Within the Free Version") and nothing is queued.
+
 ```json
 {"schemaVersion": 1, "objectApiName": "Contact"}
 ```
@@ -82,7 +88,7 @@ Creates a new Form Template with exactly the pages and sections sent, in the sha
 
 ### formCatalog
 
-Lists the reusable components, record components and the latest version of each metadata component, one page at a time, with each component's design in full. Optional inputs: `objects` (only components on these objects), `changedSince` (only components changed since then), `offset` (0 for the first page), `pageSize` (25 by default, at most 50) and `asOf` (the `serverTime` the first page returned, passed back on every later page of the same run). A page also stops before about 90,000 characters. When there is more, `nextOffset` says where the next page starts.
+Lists the reusable components, record components and the latest version of each metadata component, one page at a time, with each component's design in full. Optional inputs: `objects` (only components on these objects), `changedSince` (only components changed since then), `offset` (0 for the first page), `pageSize` (25 by default, at most 50) and `asOf` (the `serverTime` the first page returned, passed back on every later page of the same run). A page holds up to `pageSize` components, fewer only for very large forms. When there is more, `nextOffset` says where the next page starts.
 
 ```json
 {"schemaVersion": 1, "objects": ["FlowToolKit__Form_Submission__c"], "offset": 0}
@@ -98,7 +104,7 @@ Reads one Form Template with every page and section in position order, including
 
 ### objectSchema
 
-Reads the fields of the objects given, compactly: for each object its label and active record types, and for each field the user can read its `name`, `label`, `type`, `required`, `length` and, for picklists, its active `picklistValues`. Only the objects passed in come back. An object that does not exist, or that the user cannot read, refuses the request and is named in the message. Each object counts as one entry and each field as one more; a page stops before about 90,000 characters and gives `nextOffset`, and a page that starts part way through an object marks it `continued: true`. Join the pages by object name.
+Reads the fields of the objects given, compactly: for each object its label and active record types, and for each field the user can read its `name`, `label`, `type`, `required`, `length` and, for picklists, its active `picklistValues`. Only the objects passed in come back. An object that does not exist, or that the user cannot read, refuses the request and is named in the message. Each object counts as one entry and each field as one more; a page that holds as much as one request can gives `nextOffset`, and a page that starts part way through an object marks it `continued: true`. Join the pages by object name.
 
 ```json
 {"schemaVersion": 1, "objects": ["Contact", "FlowToolKit__Form_Submission__c"], "offset": 0}

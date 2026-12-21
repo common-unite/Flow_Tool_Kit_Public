@@ -31,9 +31,19 @@ Use the **Heading** type when a section needs a title and nothing else. Don't bo
    * **Space Below Heading** is the only space under the heading's last line. At **None** the line sits on the block's bottom padding; lower **Padding Bottom** under **Spacing** to bring it closer to the edge.
    * **Side Rule** draws a coloured line down the left of the block, with its own **Side Rule Color**. It is the Border pane's left side, so turning it on in either place shows in both.
 4. Under **Badges**, add pills such as "Open now" if you want them. Badge Position places them above the title or below the heading, and Badge Alignment sets their alignment.
-5. Set the background colour, width and padding under **Background** and **Spacing**, as on any block. A Heading takes a colour behind it, not a photo, gradient or texture.
+5. Set the background colour, width and padding under **Styles and palettes** and **Spacing**, as on any block. A Heading takes a colour behind it, not a photo, gradient or texture.
 
 **Next Design** cycles three starting points: the plain title, a numbered title and a title with the Side Rule and pills.
+
+## Join a block to the one above it
+
+To make two blocks read as one, select the lower block, open **Spacing** and turn on **Attach to Previous**. The block moves up against the block above it.
+
+The gap closes completely, on desktop and on a phone, whether the two blocks share a page section or each has its own. A Margin or an Overlap you set on either block still applies.
+
+**If a gap stays,** there is more than 64px between the two blocks, such as a section with large padding or another component in between. Attach to Previous then moves the block up by 24px only, so it never covers something else on the page. Lower the section's padding, or drag the lower block into the section that holds the block above it.
+
+On an LWR site, **Publish** the site to see the change on the live page.
 
 ## Show the page's record in a block
 
@@ -51,7 +61,9 @@ Each field shows its label, and under it the field's API name and type, such as 
 
 * The record still comes from the page: the block's **Record Id** (`{!recordId}`) or the `?recordId=` in the address. The object only decides which fields Insert Field lists.
 * The object is the same one the **Visibility** rule uses. Set it in either place and it shows in both. Changing it starts the Visibility rule's conditions over, because conditions belong to their object. When the block has conditions, a warning under the Object box says how many will be cleared: choose **Change Object** to go ahead, or **Cancel** to keep the old object and its conditions. A block with no conditions changes object with no warning. Removing the Visibility rule keeps the object. To take the object off, choose **None** in the list; it is offered while the Visibility rule has no conditions.
-* Owner, and other lookups that can point at more than one object, cannot be opened. Lookups you cannot read are not offered.
+* A lookup that can point at more than one object, such as the Owner of a Case (a user or a queue), opens to **Name** only, since that is the field they share. An Owner that is always a user, as on Contact, lists all the user's fields. A lookup that can point at about a hundred objects, such as What on a Task, cannot be opened. Lookups you cannot read are not offered.
+* Names follow Salesforce's own rules. A signed-in visitor who can see the record gets the name of the person its lookup points at, even with no access to that person's user record. Their other fields, such as Email, stay empty. Leave the name out when visitors should not learn it. On a site that shows nicknames, a visitor who has access to the person gets the nickname, and one who has no access gets the real name.
+* **Guests and a live Repeater.** A **Form (Dynamic Repeater)** on an Experience Cloud site loads its records through Salesforce's GraphQL API, which new orgs block for guests. To show the list to visitors who are not signed in, go to **Setup > UI API Access Controls** and turn off **Block GraphQL API for Guest Users** (it then reads **Allowed**). While it is blocked, guests see "Records could not be loaded. Check object and field access, filters, and the form configuration." Signed-in visitors are not affected. Guests still need the records shared with them. A card with `{{Owner.Name}}` shows guests the real name of the person who owns the record, even on a site that shows nicknames, so leave it off a public list unless you mean to publish it. A queue's name stays empty for guests.
 * If the page's record is another object than the one you picked, Experience Builder shows a grey line at the top of the block, such as "This page's record is an Account; the field list is for Contact." Visitors never see it. On the live site the fields that object lacks come up empty, and the block writes one line in the browser console starting `siteDesignBlock:`.
 * A visitor sees only the fields their profile can read; others come up empty. For a site guest, share the record and its parents with the guest user and grant read on the fields.
 * A block saved before the Object setting existed opens with no object and works as before. You can still type merge fields by hand.
@@ -69,13 +81,47 @@ Use the **Text** type for long, formatted text such as a program description, el
 3. Add an item for each part. In its **Body**, type text, use the toolbar for lists, headings, alignment and indents, and click **Insert Field** to pull in a field, such as a Rich Text Area field, which keeps its own formatting. A plain Long Text Area or Text Area field keeps the lines it was typed on. A body can mix typed text and fields.
 4. On Accordion and Tabs, give every item a **Title**. A title is plain text there, and an item with no title is left off (its row in the list says so).
 
-Switching **Display** keeps every item and its Open on Load tick.
+Switching **Display** keeps every item, its Open on Load tick and its eyebrow and card settings.
+
+### Highlight one item
+
+On the **Text** display, an item can stand out from the text around it, such as "This year's priority" beside the eligibility rules.
+
+1. Edit the item. Type a small label in **Eyebrow**; it shows above the title. Leave it empty for none.
+2. Tick **Display as Card**. The item goes in a padded box, and two settings appear: **Card Style** (Flat Fill to start with) and **Background Color**.
+3. To color the words, open **Overrides for this one** and set **Eyebrow Color** or **Title Color**. For every item at once, use the **Eyebrow Color** and **Title Color** under the item list.
+
+Text with no color of its own turns light or dark to read on the box. Leave **Background Color** empty to keep the Card Style's fill; **Brand Gradient** always paints its own. The edges of the box line up with the paragraphs above and below, and its words sit a little way inside.
+
+The eyebrow and the card show on the Text display only. Accordion and Tabs show the item without them, and bring them back when you switch to Text again. An item with an eyebrow but no body still counts as empty.
 
 A Text block has no **Hover** in its **Motion** pane: it is reading copy, and moving paragraphs under the pointer looks broken. **Entrance** still works. A Text block saved with a hover earlier no longer moves on the page.
 
 **An empty item is left off.** On the live page, an item whose body comes out empty for this record, because its field is blank or the visitor cannot read it, is not shown: no empty tab, no empty accordion row, no gap. A body with typed text and one blank field still shows; only a body with no text at all is left off. When every item is empty, the whole block is left off, heading included, and it takes no space on the page, the same as a block its visibility rule hides. In Experience Builder every item always shows, an empty one dimmed and tagged, so you can still find and edit it.
 
 **Guests.** A guest sees only the fields the site's guest access lets them read. An item whose field a guest cannot read is simply left off for that guest; nothing says why. Grant read on the object and the fields, and share the records with the guest user, as for forms (see Guest User Considerations).
+
+## Let a timeline follow the record's dates
+
+A milestone in a **Timeline** block, or in a Hero whose **Media** is Timeline, has a **State**. **Dynamic** works the state out from the milestone's date each time the page loads, so nobody has to come back and change it. A new milestone starts on Dynamic.
+
+| The date in Detail | Dynamic shows |
+| --- | --- |
+| After today | **Upcoming** |
+| Today | **Current** |
+| Before today | **Done** |
+
+1. Set the block's object first (see "Show the page's record in a block" above).
+2. Open the milestone. In **Detail**, click **Insert Field** and pick a **Date** or **Date/Time** field, such as `{{$date.CloseDate}}`. A date on a related record works too.
+3. Leave **State** on **Dynamic**, save the milestone and **Publish** the site.
+
+* **Detail must hold the date field and nothing else.** With anything else, Dynamic shows **Upcoming**: a date you typed, "January 2028", a range, a field with words beside it ("Closes" and the date), a text or formula field that is not a date, or a blank date. Put the words in **Title** instead.
+* **Dynamic never shows Warning.** Choose Warning yourself.
+* **A state you choose always wins.** Upcoming, Current, Done and Warning stay as you set them, whatever the date.
+* **Today** is the day in the Salesforce time zone of the person viewing the page. For a visitor who is not signed in, it is the time zone of the site's guest user. A Date/Time field counts as its day, so it is Current for that whole day.
+* A visitor who cannot read the date field sees the milestone as Upcoming. For a site guest, share the record and grant read on the field.
+* Experience Builder has no record on most pages, so a Dynamic milestone shows as Upcoming there. Check it on the live page.
+* A milestone saved before Dynamic existed keeps the state it had. To make it follow its date, open it and choose Dynamic.
 
 ## Set a title's heading level
 
@@ -97,6 +143,7 @@ A block's **Visibility** pane shows or hides it with a rule on the page's record
 
 * For site visitors who are not signed in, use **User.IsGuest**, or **User.Profile** or **User.Role** equals **Guest**: a site visitor's Profile and Role both read as Guest. Use the word Guest, not the site's guest user profile name.
 * For signed-in users, use **User.Profile** or **User.Role** with the real profile or role name.
+* To show a block only before or after a day, compare a date field with **Today**, **Now** or **A specific date**. See [Dates, Today and Now](../form-configuration/conditional-logic.md#dates-today-and-now).
 * To target people by profile, permission or user field across a whole site, Experience Cloud's own audiences and component visibility rules may suit better. Experience Builder sets them per component, and they are kept in the site rather than in the block.
 * Experience Builder's canvas and Preview show every block, hidden or empty, so you can edit it. A site page shown inside a frame on another website is not Builder: it follows its rules and leaves empty blocks off, exactly like the live page.
 
@@ -112,6 +159,116 @@ Set your site's colors and fonts in Experience Builder's **Theme** panel and eve
 | Heading font | `--dxp-g-heading-font-family` | Block headings |
 
 This is the recommended way to brand blocks. Nothing else is needed for most sites.
+
+## Palettes: one look for every block
+
+A design block wears a palette: a named set of colours, heading sizes, corners, line heights and shadow. Pick it on the block under **Styles and palettes**, on the **Styles** tab, in **Palette**, where each palette shows its description. Change a palette once and every block that wears it follows, on every site in the org.
+
+Every org starts with three palettes, installed with the package: **Primary**, the main look; **Secondary**, a soft tint; and **Contrast**, dark with light text. Add as many more as you like, for example Grantmaking Primary or Events.
+
+**Next Design** saves a palette on the block and never a color, so every sample design arrives in your palettes' colors.
+
+### Create and edit palettes in the block
+
+Editing palettes needs the **Customize Application** permission. Without it you can still pick a palette for a block, but you do not see the editing tools.
+
+1. In Experience Builder, select any design block, open **Styles and palettes** and choose the **Palettes** tab.
+2. In **Palette to edit**, choose a palette, or choose **New** beside it to start a new one with empty fields.
+3. Give it a **Label** and, if you like, a **Description**, a short line shown under the label in the Palette list. A new palette shows the **API name** it will get, made once from the label (Grantmaking Primary becomes `Grantmaking_Primary`). A new palette is saved when you leave the Label, so type the whole label first. The API name never changes, so you can rename the label later and every block keeps its palette.
+4. Fill in what you want under **Colours**, **Headings**, **Shape**, **Text rhythm** and **Shadows**. Each color has the same color picker and **Opacity %** as the block's own colors. Each number is a slider between its limits that shows its value. **Reset** beside a color or a slider puts it back to blank. Leave a field blank to keep the blocks' built-in look. A dark **Background** makes the palette dark, so its blocks use light text; a blank or light one keeps dark text.
+5. There is no Save button: each change saves itself a moment after you make it, like every other setting in the panel. A new palette joins the **Palette** list; to put it on the block, go back to the **Styles** tab and choose it there. Every block on the page that wears the palette changes at once, and every other page shows it the next time it opens.
+
+| Field | What it does | Blank means |
+|---|---|---|
+| Description | A short line on when to use the palette, shown in the Palette list | No line |
+| Background, Heading, Body text, Brand, Accent, Card | The palette's colors, picked with the color picker and an Opacity % (saved as `#032D60`, or `rgba(255, 255, 255, 0.8)` below 100 %). Captions are worked out from Body text, one step lighter. A dark Background also makes the palette dark: its blocks use light text and dark-background button colors | The built-in color |
+| Lines | One color for every border, divider and table rule | Each block's own tuned lines |
+| H1, H2, H3 size | The desktop size in px (20 to 80, in 1 px steps). The phone size follows at the built-in ratio, so titles stay responsive | 53, 40 and 30 |
+| Corners | A percentage of the built-in corners (0 to 200, in 10 % steps). Every corner scales by it, so smaller corners still sit inside bigger ones. 0 is square; pills stay pills | 100 |
+| Body and Heading line height | A percentage of the built-in line height (80 to 140, in 5 % steps) | 100 |
+| Shadow strength and tint | How strong card and button shadows are (0 to 200 %, in 10 % steps; 0 removes them) and their color. A card's **Card Style** still picks which shadow it wears | 100, and each shadow's own tint |
+
+A block whose palette has been deleted goes back to Site default, the site's Theme panel look; in Experience Builder it says **Palette X not found**.
+
+### Where palettes live, and moving them between orgs
+
+Palettes are rows of the **Site Design Palette** custom setting (`FlowToolKit__Site_Design_Palette__c`), one row per palette. The row **Name** is the API name; the fields are the ones in the table above.
+
+- **Export** and **Import**, two buttons at the foot of the Palettes tab: **Export** copies the org's palettes to the clipboard. In the other org, **Import** opens a window; paste them in and choose **Import** there to save them. Palettes are matched on API name, so importing twice updates them instead of making copies.
+- **Data tools**: export and import the custom setting's rows with Data Loader, or `sf data export tree` and `sf data import tree`, matching on Name. This also needs Customize Application.
+- **Delete** a palette in Setup: **Custom Settings**, **Site Design Palette**, **Manage**. The editor has no Delete.
+- **Upgrades** never change your palettes. Each upgrade adds Primary, Secondary or Contrast back only if that row is missing.
+
+### Set palettes in CSS instead
+
+You can also set a palette's colors with a stylesheet. A palette saved in the editor writes its values on the page, and those beat a stylesheet. So for a palette you set in CSS, either clear its fields on the **Palettes** tab (a blank field writes nothing, so your stylesheet shows), or add `!important` to your variables, or simply edit the palette in the editor instead.
+
+Set the palettes in the site's head markup, the same way on Aura and LWR sites and whatever theme the site uses. In Experience Builder open **Settings**, **Advanced**, **Edit Head Markup**, paste the example inside a `<style>` tag, save, then **Publish** the site: the blocks show a head markup change only after a publish. Copy this and change the values:
+
+```css
+:root {
+    /* Palette 1: Primary */
+    --ftk-pal-primary-bg: #FFFFFF;
+    --ftk-pal-primary-heading: #2B1B3D;
+    --ftk-pal-primary-text: #4A3F57;
+    --ftk-pal-primary-brand: #7A2E8E;
+    --ftk-pal-primary-accent: #E0A526;
+    --ftk-pal-primary-card: #FFFFFF;
+    --ftk-pal-primary-mode: light;
+
+    /* Palette 2: Secondary */
+    --ftk-pal-secondary-bg: #F6F0F9;
+    --ftk-pal-secondary-heading: #2B1B3D;
+    --ftk-pal-secondary-text: #4A3F57;
+    --ftk-pal-secondary-brand: #7A2E8E;
+    --ftk-pal-secondary-accent: #E0A526;
+    --ftk-pal-secondary-card: #FFFFFF;
+    --ftk-pal-secondary-mode: light;
+
+    /* Palette 3: Contrast */
+    --ftk-pal-contrast-bg: #2B1B3D;
+    --ftk-pal-contrast-heading: #FFFFFF;
+    --ftk-pal-contrast-text: #E4DCF2;
+    --ftk-pal-contrast-brand: #F4BE45;
+    --ftk-pal-contrast-accent: #FFB199;
+    --ftk-pal-contrast-card: #3A2850;
+    --ftk-pal-contrast-mode: dark;
+}
+```
+
+Every variable, and the sample a block shows when the site does not set it:
+
+| What it controls | Primary | Secondary | Contrast |
+|---|---|---|---|
+| The block's background, and both ends of its gradient | `--ftk-pal-primary-bg`<br>none: the page shows through | `--ftk-pal-secondary-bg`<br>`#EEF1F4` | `--ftk-pal-contrast-bg`<br>`#032D60` |
+| Headings, card titles and strong text | `--ftk-pal-primary-heading`<br>`#032D60` | `--ftk-pal-secondary-heading`<br>`#032D60` | `--ftk-pal-contrast-heading`<br>`#FFFFFF` |
+| Body text | `--ftk-pal-primary-text`<br>`#425466` | `--ftk-pal-secondary-text`<br>`#425466` | `--ftk-pal-contrast-text`<br>white at 78% |
+| Brand: buttons, links, small labels, icons, numbers and, on a light palette, the tint over a photo | `--ftk-pal-primary-brand`<br>`#2E844A` | `--ftk-pal-secondary-brand`<br>`#2A7C44` | `--ftk-pal-contrast-brand`<br>`#53B95B` |
+| Accent: the second brand color, for fills, pills and highlights. Words on an accent fill take the palette's heading color, or its background on Contrast, so pick an accent those read on | `--ftk-pal-primary-accent`<br>`#F4BE45` | `--ftk-pal-secondary-accent`<br>`#F4BE45` | `--ftk-pal-contrast-accent`<br>`#8EE39A` |
+| Cards, tables and panels inside the block | `--ftk-pal-primary-card`<br>`#FFFFFF` | `--ftk-pal-secondary-card`<br>`#FFFFFF` | `--ftk-pal-contrast-card`<br>white at 8% |
+| Whether the palette is light or dark: the word `light` or `dark` | `--ftk-pal-primary-mode`<br>`light` | `--ftk-pal-secondary-mode`<br>`light` | `--ftk-pal-contrast-mode`<br>`dark` |
+
+**Pick colors that read.** In each palette, the heading and text colors must read on both the background and the card color, and the brand must read on the background. Set the mode to `dark` whenever the background is dark: it is how a block knows to use light text. (A palette saved in the editor works its mode out from its Background, so you only set the mode word in CSS.)
+
+**What wins.** A color set on the block, then its palette, then the site's own colors.
+
+**Blocks that name no palette.** A palette applies only when a block picks one. A block left on **Site default** keeps following the site's Theme panel brand, even though Primary is installed, so an upgrade changes nothing on your pages. A color saved on the block stays.
+
+Any palette's variables follow the same pattern, `--ftk-pal-<API name>-<slot>`, for example `--ftk-pal-Grantmaking_Primary-brand`. The non-color slots are `-h1-size`, `-h2-size`, `-h3-size` (a size, such as a `clamp()`), `-radius-scale`, `-body-leading-scale`, `-heading-leading-scale` and `-shadow-strength` (each a factor, `1` for the built-in look) and `-shadow-tint` and `-lines` (colors).
+
+### One background for every block
+
+`--ftk-site-block-bg` colors the background of every block that has none of its own and wears no palette with one. Primary uses it too until `--ftk-pal-primary-bg` is set. Keep it light; for a dark look, set the Primary palette with the mode `dark`.
+
+```css
+:root {
+    --ftk-site-block-bg: #FAF7F2;
+}
+```
+
+### Clear the colors saved on an older block
+
+A block that keeps its old colors has them saved on it. Open it, go to **Styles and palettes** and choose **Clear Colors** on the **Styles** tab. It says how many colors it removes and which palette the block takes, and changes nothing until you confirm. The block gets the palette that matches how it looked, so a navy block becomes Contrast and stays dark. Colors set on its items and buttons stay.
 
 ## Site CSS: the override tokens
 

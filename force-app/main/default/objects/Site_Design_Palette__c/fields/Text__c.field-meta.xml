@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Text__c</fullName>
+    <description>Body text colour, as a CSS colour. Captions and footnotes are worked out from it, one step lighter. Blank keeps the built-in colour.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>A CSS colour for body text. Blank keeps the built-in colour.</inlineHelpText>
+    <label>Body Text</label>
+    <length>255</length>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

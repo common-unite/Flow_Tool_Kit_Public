@@ -20,6 +20,7 @@
 
 **Bug fixes**
 
+- **Form Templates keep every answer**: a field another section still shows keeps its answer when a rule hides one copy, a submission with a blank Unique Id (one your own flow or Apex created) now gets one so no value is lost, hiding a page with a Flow section no longer clears answers from other pages, and dependent picklists follow each record's own record type.
 - **Form Builder opens when a Form Object points at a newer Salesforce object**, such as a Grantmaking object: one such Form Object no longer stops Form Builder loading for the whole org.
 - **Form (Dynamic) keeps working as a visitor moves around a site**: no more "Oops! No object assigned" in a site header, and a form on the page's own record follows the record. An answer typed and sent at once is saved.
 - **Dependent picklists clear an answer the new controlling value does not allow**, so Salesforce no longer refuses the save.

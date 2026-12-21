@@ -73,6 +73,12 @@ plans:
                     - when: "tasks.check_base_installed()['is_installed']"
                       action: skip
                       message: "Flow Tool Kit is already installed, so the guest save override is not deployed again. The Form Flow (Guest User) permission set stays as you and the extension installers left it."
+            # Last in every plan, so a library that cannot turn folders on holds up no other step (#875)
+            4:
+                task: file_packaged_images
+                ui_options: &file_packaged_images_ui
+                    name: "File the Flow Tool Kit images into folders"
+                    description: "Groups the images Flow Tool Kit installs in your Asset Library under one Flow Tool Kit folder: Backgrounds, Bears, Icons, Logos and People. Turns on folders in the Asset Library if your org has never used them there. Only Flow Tool Kit images that are in no folder yet are moved; your own files, and any image you already filed, stay where they are. Safe to re-run."
 
     # AFNP / Nonprofit Cloud orgs. Everything the vanilla plan does, plus the NPC conversion
     # extension and the post-install content the packages cannot carry.
@@ -185,6 +191,9 @@ plans:
                     name: "Apply Conversion Mapping Defaults"
                     description: "Points the four Conversion Mapping Default records at the NPC conversion flows, wiring the extension engine into the form framework. This is the connection that makes conversions run the NPC logic. First install only; a re-run is skipped so your Conversion Rules dependency-matrix edits are preserved."
                 checks: *npc_first_install_only
+            12:
+                task: file_packaged_images
+                ui_options: *file_packaged_images_ui
 
     # NPSP orgs (#676). Everything the vanilla plan does, plus the NPSP conversion extension and the
     # post-install content the packages cannot carry. Mirrors the npc plan: the same first-install gate is
@@ -281,6 +290,9 @@ plans:
                     name: "Apply Conversion Mapping Defaults"
                     description: "Points the Controller, Primary Contact and Alternate Contact Conversion Mapping Default records at the NPSP conversion flows, wiring the extension into the form framework. This is the connection that makes conversions run the NPSP logic. First install only; a re-run is skipped so your customizations are preserved."
                 checks: *npsp_first_install_only
+            9:
+                task: file_packaged_images
+                ui_options: *file_packaged_images_ui
 
     upgrade:
         slug: upgrade
@@ -316,6 +328,9 @@ plans:
                 ui_options:
                     name: "Reset the Flow Tool Kit cache"
                     description: "Clears and rebuilds Flow Tool Kit's cache for every form, theme and flow, the same as Reset Form Cache in the Form Builder, so what this version adds or changes shows on the next form load. The rebuild runs in the background after the install finishes and re-saves each active form the way a Form Builder save does. Safe to re-run."
+            3:
+                task: file_packaged_images
+                ui_options: *file_packaged_images_ui
 
 flows:
 
@@ -560,6 +575,12 @@ flows:
                 description: LWR toast demo (#1062), the Harbor Light Food Bank Account the /record-cards page's inline record form saves on Testing LWR, to film and check that its success message shows; reruns put its phone back
                 options:
                     path: scripts/seed-lwr-toasts-1062.apex
+                ignore_failure: True
+            16.9996:
+                task: execute_anon
+                description: Site Design palettes (#1745), the three default palettes (Primary, Secondary, Contrast) the package's install script seeds on a subscriber org; insert only, so a rerun keeps any edit made in the block's property editor
+                options:
+                    path: scripts/seed-site-palettes-1745.apex
                 ignore_failure: True
             17:
                 flow: regression_fixtures
@@ -871,6 +892,102 @@ flows:
                 description: Record Card custom colour hover demo, the RCHOV_Card record Form Component (one Field List card whose Donate button sets its own purple fill and white text, whose Volunteer button is Light with its own pale teal fill and dark teal text, and whose Details button is Light with no colours) in a one-page Record Card Custom Colour Hover template for Testing Aura and Testing LWR, where a guest hovers each button; reset on each run
                 options:
                     path: scripts/seed-record-card-custom-colour-hover-1671.apex
+                ignore_failure: True
+            17.9999:
+                task: execute_anon
+                description: Display as Alert demo, the ZALERT_Orientation_Notices record Form Component (four Rich Text sections shown as alerts, one per Type, and one Info message card with the toggle off) in a one-page Volunteer Orientation template under a Display Text section shown as a Success alert titled by its Header Title; reset on each run
+                options:
+                    path: scripts/seed-display-as-alert-1769.apex
+                ignore_failure: True
+            17.1419:
+                task: deploy
+                description: Funding Opportunity source demo, the demo Funding Opportunity object whose Start Date and End Date carry a time, its record page and its permission set; the mapping in 17.1420 names its fields, so the object goes first
+                options:
+                    path: unpackaged/config/demo-funding-opportunity-source/object
+                ignore_failure: True
+            17.1420:
+                task: deploy
+                description: Funding Opportunity source demo, its Form Template Source mapping
+                options:
+                    path: unpackaged/config/demo-funding-opportunity-source/source
+                ignore_failure: True
+            17.1421:
+                task: execute_anon
+                description: Funding Opportunity source demo, the Funding Opportunity Demo permission set for the admin and the read-only Guest one for the Testing Aura and Testing LWR guests; its own transaction
+                options:
+                    path: unpackaged/config/demo-funding-opportunity-source/assign-demo-permission-set.apex
+                ignore_failure: True
+            17.1422:
+                task: execute_anon
+                description: Funding Opportunity source demo, one Funding Opportunity (Community Garden Grants 2027), with a picked banner image and a form, reset on each run; the Chrome checks are scripts/qa/source-editor-dates-1419.cjs and scripts/qa/source-editor-banner-1728.cjs
+                options:
+                    path: unpackaged/config/demo-funding-opportunity-source/seed.apex
+                ignore_failure: True
+            17.1728:
+                task: deploy
+                description: Funding Opportunity source demo, one guest sharing rule for each testing site, read on Community Garden Grants 2027 only, so a guest can open a form with it as the source
+                options:
+                    path: unpackaged/config/demo-funding-opportunity-source/guest
+                ignore_failure: True
+            17.9991:
+                task: deploy
+                description: Grant requests demo rig (scratch-org/owner-names-1722/rig, test only), the QA Portal Member profile its site members use and the rules that let both Testing site guests read the demo cases; needs the test sites (steps 7 and 8); idempotent
+                options:
+                    path: scratch-org/owner-names-1722/rig
+                ignore_failure: True
+            17.9992:
+                task: execute_anon
+                description: Grant requests demo, first run, the contacts and four cases the Repeater on /grant-requests shows with each case's owner (page by scratch-org/showcase/build_grant_requests_page.py); idempotent
+                options:
+                    path: scripts/seed-owner-names-1722.apex
+                ignore_failure: True
+            17.9993:
+                task: execute_anon
+                description: Grant requests demo people, the Grants Team queue and three site members (Maya Torres, Daniel Brooks, Priya Shah), so a check can sign in as a real Experience Cloud user (scripts/qa/owner-names-1722.cjs adds their profile to Testing Aura and Testing LWR); a separate run because people and cases cannot share a transaction; idempotent
+                options:
+                    path: scripts/seed-owner-names-people-1722.apex
+                ignore_failure: True
+            17.9994:
+                task: execute_anon
+                description: Grant requests demo, second run, gives each case its owner (the queue, Maya, Daniel, Priya) and shares the cases with Maya (scripts/qa/owner-names-1722.cjs); idempotent
+                options:
+                    path: scripts/seed-owner-names-1722.apex
+                ignore_failure: True
+            17.9995:
+                task: deploy
+                description: Open programs demo rig (scratch-org/relative-dates-1715/rig, test only), the rules that let both Testing site guests read the demo programs; needs the test sites (steps 7 and 8); idempotent
+                options:
+                    path: scratch-org/relative-dates-1715/rig
+                ignore_failure: True
+            17.9996:
+                task: execute_anon
+                description: Open programs demo, six programs whose end dates sit around today for /open-programs on Testing Aura and Testing LWR (page by scratch-org/showcase/build_open_programs_page.py), and the Volunteer Start Demo template whose page rule and field rule compare a date with Today (scripts/qa/relative-dates-1715.cjs); needs step 17.9993 for the site member; every run moves the dates back around today
+                options:
+                    path: scripts/seed-relative-dates-1715.apex
+                ignore_failure: True
+            17.9997:
+                task: execute_anon
+                description: Divider colour demo, a Divider Brand Colour Demo template on the packaged Form Default theme whose Style Editor makes the primary colour indigo (#3F3D8F), with a Pill and a Tag divider header that must fill in that indigo, not the theme's green (scripts/qa/divider-brand-1453.cjs); reset on each run
+                options:
+                    path: scripts/seed-divider-brand-1453.apex
+                ignore_failure: True
+            17.9998:
+                task: execute_anon
+                description: Title on border band demo, a Title on Border Band Demo template whose Style Editor sets a navy heading band and white titles, with a Classic section (paints the band) and a Title on border section, whose white title must sit on the band colour, not the white page (scripts/qa/heading-band-title-1380.cjs); reset on each run
+                options:
+                    path: scripts/seed-heading-band-1380.apex
+                ignore_failure: True
+            17.99991:
+                task: execute_anon
+                description: Record card files demo (#1752), the active Record Card Files 1752 template with two files any site user can see (Grant agreement PDF, Budget template DOCX), which the Repeater on /record-card-types lists one card per PDF on Testing Aura and Testing LWR (page by scratch-org/showcase/build_record_card_types_page.py; check scripts/qa/record-card-types-1752.cjs); every run puts the two files back
+                options:
+                    path: scripts/seed-record-card-files-1752.apex
+                ignore_failure: True
+            17.99992:
+                task: execute_anon
+                description: Record card status demo (#1752), the RC1752_Status_Card record Form Component, a Field List card whose badge reads Stage/Status, which the walkthrough opens in the Form Builder for Color by Value and the Tracker; every run puts it back
+                options:
+                    path: scripts/seed-record-card-status-1752.apex
                 ignore_failure: True
             18:
                 task: activate_testing_sites
@@ -1586,6 +1703,10 @@ tasks:
     sync_packaged_picklist_values:
         description: "Adds every picklist value the package ships (fields, record type assignments, global value sets) that the org is missing, reading the package source at the release tag. Add-only; never removes, relabels, reorders or changes defaults. New managed picklist values reach fresh installs only, so upgraded orgs need this (#696, #723)."
         class_path: tasks.sync_picklist_values.SyncPackagedPicklistValues
+        group: Flow Tool Kit installer
+    file_packaged_images:
+        description: "Files the package's public images into folders under Flow Tool Kit in the org's Asset Library, turning folders on first when the library has none (#875). Moves only packaged images still at the library's root; never an image an admin filed or a file the package did not ship. Re-running is a no-op. A new packaged image needs a line in IMAGE_FOLDERS in the task file."
+        class_path: tasks.file_packaged_images.FilePackagedImages
         group: Flow Tool Kit installer
     deploy_testing_sites:
         class_path: tasks.testing_sites.DeployTestingSites

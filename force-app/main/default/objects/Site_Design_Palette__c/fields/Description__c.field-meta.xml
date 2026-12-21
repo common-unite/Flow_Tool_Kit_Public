@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Description__c</fullName>
+    <description>A short line on when to use the palette, shown under its label in the Palette picker, for example "Grant pages: navy headings on white".</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Shown under the palette's label in the Palette picker, so people pick the right one.</inlineHelpText>
+    <label>Description</label>
+    <length>255</length>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

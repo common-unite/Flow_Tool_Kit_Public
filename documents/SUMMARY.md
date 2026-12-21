@@ -1,10 +1,9 @@
 # Table of Contents
 
-* [Picklist Value Sets](picklist-value-sets.md)
-* [Video Mapping](video-mapping.md)
 
 ## Welcome
 
+* [Welcome](README.md)
 * [Feature Overview](welcome/feature-overview.md)
 * [What's New](welcome/whats-new.md)
 
@@ -86,6 +85,7 @@
 * [Input Field Configuration](form-configuration/input-field-configuration.md)
 * [Likert Matrix Sections](form-configuration/likert-matrix-sections.md)
 * [Picklist Option Labels](form-configuration/picklist-option-labels.md)
+* [Picklist Value Sets](form-configuration/picklist-value-sets.md)
 * [Prompt Messages](form-configuration/prompt-messages.md)
 * [Question Reporting](form-configuration/question-reporting.md)
 * [reCAPTCHA & Security](form-configuration/recaptcha-security.md)
@@ -246,6 +246,7 @@
 ## Videos & Tutorials
 
 * [Video Library](videos/video-library.md)
+* [Video Mapping](videos/video-mapping.md)
 * [Videos Advanced](videos/videos-advanced.md)
 * [Videos Form Builder](videos/videos-form-builder.md)
 * [Videos Form Templates](videos/videos-form-templates.md)

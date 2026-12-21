@@ -8,17 +8,25 @@ The free version is set per org by Common-Unite. Sandboxes, scratch orgs and Dev
 
 ## What It Includes
 
-Forms and form components work on these objects:
+Forms and form components render on these objects:
 
 | Object | |
 | --- | --- |
-| Account, Contact, Lead, Case | Standard objects |
-| Form Submission, Form Template, Form Page, Form Page Section, Survey Response | Flow Tool Kit objects |
+| Account, Contact, Lead, Case, Campaign, Campaign Member | Standard objects |
+| Form Submission, Form Template, Form Template Page, Form Template Page Section | Flow Tool Kit objects |
 | Hub Request, Hub Acceptance Criterion, Hub Project | Client Hub objects (Common-Unite package) |
 
-A form built on any other object shows "Object Is Not Available Within the Free Version".
+The same list applies everywhere a form or component renders: a flow screen, a Form Template page, the **Form (Component)** record form, a Repeater or Table, **Form (Dynamic Repeater)**, a PDF and the Site Design Blocks. It covers metadata forms, record Form Components and custom JSON forms alike.
 
-Site Design Blocks can be used on pages with no record, and on record pages of Account, Contact, Case, Lead and Form Template only. On a record page of any other object, the block shows a "Not available in free version" notice instead of its content, whether or not it shows the record's fields. This holds for every visitor, including one who cannot read the record. If the block cannot tell whether the free version applies, or which object the page's record is, it tries again a few times. If it still cannot tell, it shows nothing, and the browser console says why.
+- **On screen**, a form on any other object shows a message in its place, such as "Opportunity Object Is Not Available Within the Free Version".
+- **In a PDF**, a form on any other object prints none of its questions.
+- **Site Design Blocks** can be used on pages with no record, and on record pages of the objects above. On a record page of any other object, the block shows a "Not available in free version" notice instead of its content, whether or not it shows the record's fields. This holds for every visitor, including one who cannot read the record.
+
+If a form or block cannot tell whether the free version applies, it tries again a few times. If it still cannot tell, it shows a load error (a block shows nothing), never the form, and the browser console says why.
+
+### Building in the free version
+
+The Form Builder offers Account, Contact, Case and Lead for a new record Form Component or a custom JSON form, and **More objects...** lists only those four. A component already built on another object above still opens, saves and renders.
 
 ## Form Submission Allowance
 

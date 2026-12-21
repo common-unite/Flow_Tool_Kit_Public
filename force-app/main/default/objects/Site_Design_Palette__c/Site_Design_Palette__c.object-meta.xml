@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customSettingsType>List</customSettingsType>
+    <description>Named palettes every Site Design Block in the org can wear: colours, heading sizes, corners, line heights and shadow. A dark Background makes the blocks use light text. One row per palette; the row Name is the palette's API name, set once, and Label is the name people see. A blank field keeps the blocks' built-in look. Edited in a Site Design Block's property editor, Styles and palettes, Palettes tab, by users with Customize Application; move them between orgs with the editor's Export and Import or the standard data tools.</description>
+    <enableFeeds>false</enableFeeds>
+    <label>Site Design Palette</label>
+    <visibility>Public</visibility>
+</CustomObject>

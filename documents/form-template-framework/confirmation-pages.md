@@ -22,6 +22,8 @@ The confirmation page is configured in the **Confirmation / Wrap-Up Page Setting
 
 When you create a new form template, a default confirmation message is automatically loaded. You can customize this message to explain what the user should expect after submission.
 
+If you clear the message and leave **Skip Confirmation Page** off, the confirmation page shows a large check mark titled **Success**.
+
 ### Customizing the Message
 
 1. Navigate to your Form Template record.

@@ -262,7 +262,7 @@ A Record Form opens an existing record. It does not start a new one.
 
 ## Limits in this release
 
-- Field lists and Insert Field are available in the Form Builder, and in Experience Builder once the block's **Object** is chosen at the top of its properties (see [Styling Design Blocks](../experience-cloud/styling-design-blocks.md#show-the-pages-record-in-a-block)). In Experience Builder, Insert Field also opens lookups to their parent records' fields.
+- Field lists and Insert Field are available in the Form Builder, and in Experience Builder once the block's **Object** is chosen at the top of its properties (see [Styling Design Blocks](../experience-cloud/styling-design-blocks.md#show-the-pages-record-in-a-block)). In Experience Builder, Insert Field also opens lookups to their parent records' fields. In the Form Builder, type the path, such as `{{Account.Name}}` or `{{Owner.Name}}`; in a Repeater the owner can be a person or a queue.
 - In the Form Builder a field list shows the fields a form can use. System date fields such as Created Date are not among them, so a Date Tile needs a date field of your own.
 - A Record Card is one record. It is not a list of records.
 - In a form, a card button is a link, a Flow or a Record Form. Form Template and Form Submission buttons are available on Experience Cloud sites, where the block resolves the template from the page's record.

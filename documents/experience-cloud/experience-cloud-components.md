@@ -59,6 +59,33 @@ This video checks **Hide Success Messages** on a form in Experience Builder, pub
 
 {% embed url="https://vimeo.com/1244993314" %}
 
+### Card Style
+
+When **Display Type** is `component`, the **Card** section of the property editor has a **Card Style** setting, so a form on a colored site section can look like the cards of the Site Design Blocks next to it:
+
+| Card Style        | Look                                                    |
+| ----------------- | ------------------------------------------------------- |
+| **Clean**         | The default: no background, border or shadow, as before |
+| **Simple Border** | A white card with a thin border                         |
+| **Elevated**      | A white card with a soft drop shadow                    |
+| **Flat Fill**     | A soft brand tint with no border                        |
+| **Ghost Outline** | A dashed outline on a see-through card                  |
+
+The styles are the Site Design Blocks' own, so they follow your site's design tokens (radius, shadow, card background) the way the blocks do. A form's card stays still under the pointer; only the blocks' cards lift or change on hover.
+
+The **Border** (color, opacity, width), **Radius** and **Background** settings below still apply on top of the style and win over it: pick **Elevated**, then set a border color and a radius to make the card your own. Use **Side Padding** and **Vertical Padding** to give the inputs room inside the card. A form placed before this setting existed reads as **Clean** and looks exactly as it did. On a dark section, Simple Border and Ghost Outline draw a light line that can be hard to see; set a border color there.
+
+### Custom Form on Any Object
+
+**Form (Dynamic Component)** and **Form (Dynamic Repeater)** can show a Custom form on an object that has no [Form Object record](../form-configuration/custom-metadata-types.md#form_object__mdt-allowed-objects) yet, with no trip to Setup.
+
+1. In Experience Builder, select the component and set **Form Selection Mode** to **Custom**.
+2. Open the **Object** list and choose **More objects...**, at the top.
+3. Type at least two letters of the object's name or API name, then click the object. It is selected straight away.
+4. Build the form as usual and publish the site.
+
+The object's Form Object record is added in the background, the same way the [Form Builder's More objects](../screen-components/form-builder.md#create-a-component-on-any-object) does; the form does not wait for it. An object Salesforce does not let a Form Object point at, such as Task or Work Type, gets no Form Object record; the form works the same. **More objects...** shows only in Custom mode, for people who can save in the Form Builder (the **Form Builder (Administrator)** or **Form Builder (Manager)** permission set, with Salesforce's **Modify Metadata** permission), and lists only objects you can read and create. In the [free version](../getting-started/free-version.md) it lists only Account, Contact, Case and Lead.
+
 ### Outputs
 
 This component has no Flow outputs (it operates via LDS, not Flow).
@@ -83,6 +110,10 @@ This component has no Flow outputs (it operates via LDS, not Flow).
 * **Component**: Inline form on the page
 * **Modal**: Form in a dialog
 * **Button**: Button that opens the form in a modal when clicked
+
+In a modal, the form's save button (its **Button Label**, such as **Send**) sits in the modal's footer beside **Close**, so there is one row of buttons. On the page, it stays at the end of the form.
+
+After a save, the form shows its **Confirmation Message**. With no message and **Auto Navigate** off, it shows a check mark titled **Success** instead. **Form (Component)** placed straight on a page does the same.
 
 ## Works With
 

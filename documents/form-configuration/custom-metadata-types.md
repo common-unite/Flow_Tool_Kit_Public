@@ -41,6 +41,12 @@ Controls which objects are available in the Form Builder object selector.
 
 **Admin Use**: Add a `Form_Object__mdt` record for each object you want admins to build forms for. Without a record here, the object won't appear in Form Builder's object picklist.
 
+A new Form Component **record** does not need one first. Its object list starts with **More objects...**, a search over the objects you can read and create. Picking one adds its `Form_Object__mdt` record in the background while you build. See [Create a component on any object](../screen-components/form-builder.md#create-a-component-on-any-object). An object whose record has `IsActive__c` off is not offered there.
+
+**How an added Form Object is named.** A record that **More objects...** or the Builder Request adds is labelled with the object's label and named after its API name, keeping the `_c` of a custom object (`Account__c` becomes `Account_c`, beside the `Account` record). A namespace's `__` becomes `_` and a long name is cut to 40 characters, so two objects can still come to one name; the second is then refused with a message naming the record that has it, because adding it would move that record to the second object. Add that one by hand under another name. Records added before keep their names.
+
+**Objects a Form Object cannot point at.** Salesforce limits which objects a custom metadata relationship can reference ([Custom Metadata Relationship Considerations](https://help.salesforce.com/s/articleView?id=sf.custommetadatatypes_relationships_limits.htm&type=5)): the object must be queryable, support Apex triggers, be customizable and support page layouts, and it cannot be an activity (Task, Event), a Trialforce object or a setup object (User, Permission Set, Group, Role and the territory objects). Work Type, for example, supports no Apex triggers. These objects can never have a `Form_Object__mdt` record, so they have no metadata forms. You can still build record and JSON Form Components on them with **More objects...**; no Form Object record is added for them, and **More objects...** keeps offering them each time.
+
 ### Form__mdt: Form Definition
 The top-level form record. Each form is tied to a single object.
 
